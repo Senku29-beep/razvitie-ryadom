@@ -62,28 +62,41 @@ p{color:var(--muted)}
 .nav{
   height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark {
-    height: 60px; /* Увеличили высоту */
-    width: auto; /* Ширина подстроится автоматически */
-    object-fit: contain;
-    border-radius: 10px; /* Легкое скругление углов, если нужно */
+.brand{display:flex;align-items:center;gap:16px}
+
+/* --- ОБНОВЛЕННЫЙ БЛОК ЛОГОТИПА --- */
+.brand-logo-box {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--orange); /* На случай, если картинка не загрузится */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(255, 153, 0, 0.2);
 }
 
-/* Адаптивность для мобильных (чтобы логотип не был гигантским на телефоне) */
-@media (max-width: 600px) {
-    .brand-mark {
-        height: 45px;
-    }
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет квадрат, сохраняя пропорции (края могут обрезаться) */
 }
+
 .brand-name{
-  font-size:12px;line-height:1.05;font-weight:800;
-  letter-spacing:.08em;color:var(--blue);
+  font-size:13px;line-height:1.1;font-weight:800;
+  letter-spacing:.05em;color:var(--blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .brand-name small{
-  display:block;margin-top:6px;font-size:8px;
-  letter-spacing:.13em;color:#777;text-transform:uppercase;
+  display:block;margin-top:5px;font-size:8px;
+  letter-spacing:.12em;color:#777;text-transform:uppercase;font-weight: 600;
 }
+/* ---------------------------------- */
+
 .nav-links{display:flex;align-items:center;gap:29px}
 .nav-links a{font-size:12px;font-weight:700;color:#383D40;transition:.2s}
 .nav-links a:hover{color:var(--orange)}
@@ -306,30 +319,6 @@ p{color:var(--muted)}
 
 /* contact */
 .contact{padding:105px 0}
-.contact-box{
-  background:var(--orange);border-radius:36px;padding:60px;
-  display:grid;grid-template-columns:1fr .86fr;gap:70px;align-items:center;
-}
-.contact-box h2{max-width:600px}
-.contact-box>div>p{margin-top:18px;color:#4D3D25;max-width:560px}
-.contact-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-.contact-actions .btn-light{background:#fff;border:0}
-.details{
-  background:#fff;border-radius:24px;padding:28px;
-  display:grid;gap:21px;box-shadow:0 20px 55px rgba(25,62,80,.10);
-}
-.detail{display:flex;gap:14px;align-items:flex-start}
-.detail-icon{
-  width:40px;height:40px;border-radius:13px;background:var(--orange-soft);
-  color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;
-}
-.detail b{display:block;font-size:12px;color:var(--blue)}
-.detail span,.detail a{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-.detail a{color:var(--blue);font-weight:800}
-
-
-/* contact v2 */
-.contact{padding:105px 0}
 .contact-intro{
   display:flex;justify-content:space-between;align-items:end;gap:40px;
   margin-bottom:38px
@@ -385,23 +374,6 @@ p{color:var(--muted)}
   border-top:1px solid var(--line);font-size:10px;color:var(--muted)
 }
 .map-footer a{color:var(--blue);font-weight:800;white-space:nowrap}
-@media(max-width:900px){
-  .contact-intro{display:block}
-  .contact-direct{text-align:left;margin-top:24px}
-  .contact-layout{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .contact{padding:78px 0}
-  .contact-form-card{padding:23px}
-  .form-row{grid-template-columns:1fr}
-  .map-wrap,.map-wrap iframe{min-height:320px}
-  .map-head{display:block}
-  .map-head>a{display:inline-block;margin-top:12px}
-  .map-footer{display:block}
-  .map-footer a{display:inline-block;margin-top:8px}
-  .alternative{display:block}
-  .alternative div{margin-top:10px}
-}
 
 /* footer */
 .footer{padding:25px 0 40px;color:#8A8D8E;font-size:10px}
@@ -420,7 +392,7 @@ p{color:var(--muted)}
   .nav-links.open a{padding:15px;border-bottom:1px solid var(--line)}
   .nav-links.open a:last-child{border:0}
   .nav-links.open .nav-cta{text-align:center;margin-top:8px}
-  .hero-grid,.about-grid,.approach-grid,.contact-box{grid-template-columns:1fr}
+  .hero-grid,.about-grid,.approach-grid{grid-template-columns:1fr}
   .hero-grid{gap:20px}
   .hero-visual{min-height:500px}
   .hero-frame{left:18px}
@@ -431,13 +403,20 @@ p{color:var(--muted)}
   .service{min-height:300px}
   .approach-grid{gap:40px}
   .approach-copy{border-left:0;border-top:1px solid rgba(255,255,255,.25);padding:30px 0 0}
-  .contact-box{padding:38px 25px;gap:35px}
+  .contact-intro{display:block}
+  .contact-direct{text-align:left;margin-top:24px}
+  .contact-layout{grid-template-columns:1fr}
 }
+
 @media(max-width:600px){
   .container{width:min(calc(100% - 28px),var(--max))}
   .nav{height:72px}
   .nav-links.open{inset:72px 14px auto 14px}
-  .brand-name small{display:none}
+  /* Уменьшаем логотип на мобильных */
+  .brand-logo-box { width: 46px; height: 46px; }
+  .brand-name { font-size: 11px; }
+  .brand-name small { font-size: 7px; }
+  
   .hero{padding-top:30px}
   .hero h1{font-size:49px}
   .hero-sub{font-size:16px}
@@ -458,7 +437,15 @@ p{color:var(--muted)}
   .gallery-tile:nth-child(n){grid-column:auto}
   .gallery-tile:nth-child(1){grid-column:span 2}
   .contact{padding:78px 0}
-  .contact-box{border-radius:27px}
+  .contact-form-card{padding:23px}
+  .form-row{grid-template-columns:1fr}
+  .map-wrap,.map-wrap iframe{min-height:320px}
+  .map-head{display:block}
+  .map-head>a{display:inline-block;margin-top:12px}
+  .map-footer{display:block}
+  .map-footer a{display:inline-block;margin-top:8px}
+  .alternative{display:block}
+  .alternative div{margin-top:10px}
   .footer-row{display:block}
   .footer-row div+div{margin-top:7px}
 }
@@ -469,8 +456,16 @@ p{color:var(--muted)}
 <header class="header">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="Развитие рядом">
-      <!-- Вставляем картинку логотипа -->
-      <img src="logo.jpg" alt="Логотип Развитие рядом" class="brand-mark">
+      <!-- Квадратный контейнер для логотипа -->
+      <div class="brand-logo-box">
+        <img src="logo.jpg" alt="Логотип" class="brand-logo-img">
+      </div>
+
+      <!-- Текстовая расшифровка сайта -->
+      <span class="brand-name">
+        РАЗВИТИЕ РЯДОМ
+        <small>Студия дополнительного образования</small>
+      </span>
     </a>
 
     <nav class="nav-links" id="nav">
