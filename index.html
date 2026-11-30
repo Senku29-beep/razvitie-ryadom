@@ -63,7 +63,19 @@ p{color:var(--muted)}
   height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:48px;height:48px;flex:none}
+.brand-mark {
+    height: 60px; /* Увеличили высоту */
+    width: auto; /* Ширина подстроится автоматически */
+    object-fit: contain;
+    border-radius: 10px; /* Легкое скругление углов, если нужно */
+}
+
+/* Адаптивность для мобильных (чтобы логотип не был гигантским на телефоне) */
+@media (max-width: 600px) {
+    .brand-mark {
+        height: 45px;
+    }
+}
 .brand-name{
   font-size:12px;line-height:1.05;font-weight:800;
   letter-spacing:.08em;color:var(--blue);
@@ -456,12 +468,9 @@ p{color:var(--muted)}
 <body>
 <header class="header">
   <div class="container nav">
-        <a class="brand" href="#top" aria-label="Развитие рядом">
+    <a class="brand" href="#top" aria-label="Развитие рядом">
       <!-- Вставляем картинку логотипа -->
-      <img src="logo.jpg" alt="Логотип Развитие рядом" class="brand-mark" style="border-radius: 12px; object-fit: cover;">
-      
-      <!-- Если текст рядом с логотипом не нужен (так как он уже есть на картинке), можете удалить span ниже -->
-      <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span>
+      <img src="logo.jpg" alt="Логотип Развитие рядом" class="brand-mark">
     </a>
 
     <nav class="nav-links" id="nav">
