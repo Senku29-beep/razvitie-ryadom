@@ -1,1163 +1,754 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Развитие рядом | Подготовка к школе и нейропсихолог в Ярославле</title>
-    
-    <!-- НОВАЯ ИКОНКА ДЛЯ САЙТА (FAVICON) В ВИДЕ ЛОГОТИПА -->
-    <!-- Новая иконка для сайта: только человечки с шарами, без фона -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23193E50'%3E%3Ccircle cx='38' cy='35' r='6'/%3E%3Ccircle cx='62' cy='35' r='6'/%3E%3Cpath d='M34 75V50a4 4 0 018 0v25z'/%3E%3Cpath d='M58 75V50a4 4 0 018 0v25z'/%3E%3Ccircle cx='38' cy='25' r='8'/%3E%3Ccircle cx='62' cy='25' r='8'/%3E%3C/g%3E%3C/svg%3E">
-
-    <meta name="description" content="Студия дополнительного образования «Развитие рядом» в Ярославле. Подготовка к школе, детский нейропсихолог. Занятия для детей 5-7 лет и поддержка родителей. Опыт 17+ лет.">
-    <meta name="keywords" content="Подготовка к школе в Ярославле, Детский нейропсихолог, Подготовка к школе во Фрунзенском районе">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        /* --- ФИРМЕННАЯ ПАЛИТРА ИЗ ТЗ --- */
-        :root {
-            --white: #FFFFFF;
-            --orange: #FF9900;
-            --dark-blue: #193E50;
-            --text-main: #2D3748;
-            --text-muted: #718096;
-            --bg-light: #F8F9FA;
-            --shadow-sm: 0 4px 15px rgba(25, 62, 80, 0.05);
-            --shadow-lg: 0 20px 40px rgba(25, 62, 80, 0.1);
-            --radius: 20px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Manrope', sans-serif;
-            background: var(--white);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 {
-            color: var(--dark-blue);
-            line-height: 1.2;
-            font-weight: 800;
-        }
-
-        a { text-decoration: none; transition: 0.3s; }
-        ul { list-style: none; }
-
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .section { padding: 100px 0; }
-
-        /* ИСПРАВЛЕНА ОПЕЧАТКА: "О РУКОВОДИТЕЛЕ" */
-        .section-label {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--orange);
-            margin-bottom: 16px;
-            background: rgba(255, 153, 0, 0.1);
-            padding: 6px 16px;
-            border-radius: 50px;
-        }
-
-        .section-title {
-            font-size: 42px;
-            margin-bottom: 24px;
-        }
-
-        .section-sub {
-            font-size: 18px;
-            color: var(--text-muted);
-            max-width: 600px;
-        }
-
-        /* --- КНОПКИ --- */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 36px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background: var(--orange);
-            color: var(--white);
-            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.3);
-        }
-
-        .btn-primary:hover {
-            background: #e68a00;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(255, 153, 0, 0.4);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--dark-blue);
-            border: 2px solid var(--dark-blue);
-        }
-
-        .btn-secondary:hover {
-            background: var(--dark-blue);
-            color: var(--white);
-        }
-
-        /* --- ШАПКА --- */
-        header {
-            position: absolute;
-            top: 0; left: 0; width: 100%;
-            padding: 20px 0;
-            z-index: 100;
-        }
-
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-img {
-            height: 50px;
-            width: auto;
-            border-radius: 8px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.3s ease;
-        }
-
-        .logo-link:hover .logo-img {
-            transform: scale(1.05);
-        }
-
-        .logo-text {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--dark-blue);
-            line-height: 1.1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-sub {
-            font-size: 9px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--orange);
-            margin-top: 2px;
-        }
-
-        .nav-links { display: flex; gap: 32px; }
-        .nav-links a {
-            color: var(--dark-blue);
-            font-weight: 600;
-            font-size: 15px;
-        }
-        .nav-links a:hover { color: var(--orange); }
-
-        .header-phone {
-            font-weight: 800;
-            font-size: 18px;
-            color: var(--dark-blue);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .header-phone:hover { color: var(--orange); }
-
-        /* --- ПЕРВЫЙ ЭКРАН (HERO) --- */
-        .hero {
-            padding: 160px 0 100px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, var(--white) 50%, var(--bg-light) 100%);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
-            background-image: radial-gradient(var(--orange) 1px, transparent 1px);
-            background-size: 40px 40px;
-            opacity: 0.1;
-            z-index: 0;
-        }
-
-        .hero-inner {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 60px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text h1 {
-            font-size: 56px;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-text p {
-            font-size: 20px;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            max-width: 500px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-        }
-
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 480px;
-            /* Делаем скругление 40px со всех сторон */
-            border-radius: 40px;
-            box-shadow: var(--shadow-lg);
-            object-fit: cover;
-            position: relative;
-            z-index: 2;
-            /* Добавляем легкую белую рамку, чтобы фото смотрелось как на макете */
-            border: 6px solid #FFFFFF;
-        }
-
-        .hero-image::before {
-            content: '';
-            position: absolute;
-            top: 40px;
-            left: -40px;
-            width: 300px;
-            height: 300px;
-            background: var(--orange);
-            border-radius: 50%;
-            opacity: 0.15;
-            z-index: 1;
-        }
-
-        /* --- ЦИФРЫ --- */
-        .stats {
-            padding: 0;
-            position: relative;
-            z-index: 10;
-            margin-top: -40px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            background: var(--white);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-lg);
-            padding: 40px;
-            border-bottom: 6px solid var(--orange);
-        }
-
-        .stat-item {
-            text-align: center;
-            border-right: 1px solid #eee;
-        }
-        .stat-item:last-child { border-right: none; }
-
-        .stat-number {
-            font-size: 48px;
-            font-weight: 800;
-            color: var(--dark-blue);
-            line-height: 1;
-            margin-bottom: 8px;
-        }
-
-        .stat-text {
-            font-size: 16px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* --- О РУКОВОДИТЕЛЕ --- */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .about-img-wrap {
-            position: relative;
-        }
-
-        .about-img-wrap img {
-            width: 100%;
-            border-radius: 30px;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            z-index: 2;
-        }
-
-        .experience-badge {
-            position: absolute;
-            bottom: -30px;
-            right: -30px;
-            background: var(--dark-blue);
-            color: var(--white);
-            padding: 30px;
-            border-radius: 24px;
-            text-align: center;
-            box-shadow: var(--shadow-lg);
-            z-index: 3;
-        }
-
-        .experience-badge .num {
-            font-size: 40px;
-            font-weight: 800;
-            color: var(--orange);
-            line-height: 1;
-        }
-
-        .experience-badge .txt {
-            font-size: 14px;
-            font-weight: 500;
-            margin-top: 5px;
-        }
-
-        .about-text h2 {
-            font-size: 40px;
-            margin-bottom: 24px;
-        }
-
-        .about-text p {
-            font-size: 17px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        /* --- УСЛУГИ --- */
-        .services { background: var(--bg-light); }
-
-        .services-header {
-            text-align: center;
-            margin-bottom: 60px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .service-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: var(--radius);
-            transition: all 0.4s ease;
-            border: 1px solid transparent;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255, 153, 0, 0.3);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .service-icon {
-            width: 64px;
-            height: 64px;
-            background: rgba(255, 153, 0, 0.1);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            color: var(--orange);
-        }
-
-        .service-icon svg { width: 32px; height: 32px; }
-
-        .service-card h3 {
-            font-size: 22px;
-            margin-bottom: 16px;
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 30px;
-            flex-grow: 1;
-        }
-
-        .service-link {
-            color: var(--dark-blue);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .service-card:hover .service-link { color: var(--orange); }
-
-        /* --- ПОДХОД (ЦИТАТА) --- */
-        .approach {
-            background: var(--dark-blue);
-            color: var(--white);
-            text-align: center;
-            padding: 100px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .approach::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 30px 30px;
-            opacity: 0.5;
-        }
-
-        .approach .container { position: relative; z-index: 1; }
-
-        .approach h2 {
-            color: var(--white);
-            font-size: 36px;
-            max-width: 900px;
-            margin: 0 auto 24px;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .approach p {
-            color: rgba(255,255,255,0.7);
-            font-size: 20px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* --- ГАЛЕРЕЯ --- */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: var(--radius);
-            overflow: hidden;
-            height: 300px;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        /* --- ОТЗЫВЫ --- */
-        .reviews { background: var(--bg-light); }
-
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .review-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-            position: relative;
-        }
-
-        .review-card::before {
-            content: '“';
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 80px;
-            font-family: serif;
-            color: rgba(255, 153, 0, 0.15);
-            line-height: 1;
-        }
-
-        .review-text {
-            font-size: 16px;
-            color: var(--text-main);
-            font-style: italic;
-            margin-bottom: 24px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .review-author {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .review-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--orange);
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 18px;
-        }
-
-        .review-name {
-            font-weight: 700;
-            color: var(--dark-blue);
-        }
-
-        .review-role {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* --- КОНТАКТЫ (50/50) --- */
-        .contact-section {
-            padding: 0;
-            background: var(--white);
-        }
-
-        .contact-split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 700px;
-        }
-
-        .contact-left {
-            padding: 80px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: var(--white);
-            max-width: 600px;
-            margin-left: auto;
-        }
-
-        .contact-left h2 {
-            font-size: 42px;
-            margin-bottom: 16px;
-        }
-
-        .contact-left p {
-            color: var(--text-muted);
-            font-size: 17px;
-            margin-bottom: 40px;
-        }
-
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .contact-detail-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .contact-icon {
-            width: 44px;
-            height: 44px;
-            background: rgba(255, 153, 0, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--orange);
-            flex-shrink: 0;
-        }
-
-        .contact-icon svg { width: 22px; height: 22px; }
-
-        .contact-text {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--dark-blue);
-            line-height: 1.4;
-        }
-
-        .contact-text a { color: var(--dark-blue); }
-        .contact-text a:hover { color: var(--orange); }
-
-        .contact-subtext {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 400;
-            display: block;
-            margin-top: 4px;
-        }
-
-        .form-inline {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* ИСПРАВЛЕНЫ ПЛЕЙСХОЛДЕРЫ В ФОРМЕ */
-        .form-inline input,
-        .form-inline textarea {
-            width: 100%;
-            padding: 16px 20px;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            font-size: 16px;
-            font-family: inherit;
-            background: var(--bg-light);
-            transition: 0.3s;
-        }
-
-        .form-inline input:focus,
-        .form-inline textarea:focus {
-            outline: none;
-            border-color: var(--orange);
-            background: var(--white);
-            box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.1);
-        }
-
-        .form-inline .btn {
-            width: 100%;
-            margin-top: 8px;
-        }
-
-        .privacy-note {
-            font-size: 13px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: 12px;
-        }
-
-        .contact-right {
-            position: relative;
-            background: var(--bg-light);
-            height: 100%;
-            min-height: 400px;
-        }
-
-        .contact-right iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            filter: grayscale(20%) contrast(110%);
-            transition: filter 0.3s ease;
-        }
-
-        .contact-right:hover iframe {
-            filter: grayscale(0%) contrast(100%);
-        }
-
-        /* --- ПОДВАЛ --- */
-        footer {
-            background: var(--dark-blue);
-            color: var(--white);
-            padding: 60px 0 30px;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 40px;
-            margin-bottom: 30px;
-        }
-
-        .footer-logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .footer-logo-img {
-            height: 50px;
-            width: auto;
-            border-radius: 8px;
-        }
-
-        .footer-logo-text {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--white);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .footer-logo-text span {
-            display: block;
-            font-size: 9px;
-            color: var(--orange);
-            letter-spacing: 0.2em;
-            margin-top: 4px;
-            text-transform: uppercase;
-        }
-
-        .footer-socials {
-            display: flex;
-            gap: 16px;
-        }
-
-        .footer-socials a {
-            color: var(--white);
-            opacity: 0.7;
-            transition: 0.3s;
-        }
-
-        .footer-socials a:hover { opacity: 1; color: var(--orange); }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-            color: rgba(255,255,255,0.5);
-        }
-
-        .footer-bottom a { color: rgba(255,255,255,0.5); }
-        .footer-bottom a:hover { color: var(--white); }
-
-        /* --- АНИМАЦИИ --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- АДАПТИВНОСТЬ --- */
-        @media (max-width: 1024px) {
-            .hero-text h1 { font-size: 46px; }
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .stats-grid { padding: 30px; }
-            .stat-number { font-size: 36px; }
-
-            .contact-split { grid-template-columns: 1fr; }
-            .contact-left { padding: 60px 24px; max-width: 100%; margin: 0 auto; text-align: center; }
-            .contact-detail-item { flex-direction: column; align-items: center; text-align: center; }
-            .contact-right { min-height: 500px; }
-        }
-
-        @media (max-width: 768px) {
-            .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
-            .hero-text p { margin: 0 auto 30px; }
-            .hero-buttons { justify-content: center; flex-direction: column; }
-            .hero-image { order: -1; }
-            .hero-image img { max-width: 100%; }
-            .hero-image::before { display: none; }
-            .about-content { grid-template-columns: 1fr; }
-            .experience-badge { bottom: 20px; right: 20px; padding: 20px; }
-            .services-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .reviews-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr; gap: 30px; }
-            .stat-item { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 20px; }
-            .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-            .nav-links, .header-phone { display: none; }
-            .logo-img { height: 40px; }
-            .logo-text { font-size: 16px; }
-            .section-title { font-size: 32px; }
-
-            .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
-            .footer-logo-wrap { flex-direction: column; }
-            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
-        }
-        
-                /* --- СТИЛИ ДЛЯ ВРЕМЕННЫХ ЗАГЛУШЕК ФОТО --- */
-        .photo-placeholder, .photo-placeholder-about {
-            background: var(--bg-light);
-            border: 2px dashed #CBD5E0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 18px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Настройки для заглушки на первом экране */
-        .photo-placeholder {
-            width: 100%;
-            max-width: 480px;
-            height: 600px; /* Примерная высота, чтобы сохранить пропорции */
-            border-radius: 40px;
-            box-shadow: var(--shadow-lg);
-            background: linear-gradient(135deg, #F8F9FA 0%, #EDF2F7 100%);
-        }
-
-        /* Настройки для заглушки в блоке "О руководителе" */
-        .photo-placeholder-about {
-            width: 100%;
-            height: 600px;
-            border-radius: 30px;
-            box-shadow: var(--shadow-lg);
-            background: linear-gradient(135deg, #F8F9FA 0%, #EDF2F7 100%);
-        }
-
-        /* Адаптивность для заглушек */
-        @media (max-width: 768px) {
-            .photo-placeholder, .photo-placeholder-about {
-                height: 400px;
-            }
-        }
-        
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Развитие рядом — студия дополнительного образования в Ярославле. Подготовка к школе, диагностика трудностей обучения и поддержка родителей.">
+<meta name="keywords" content="подготовка к школе в Ярославле, детский нейропсихолог, подготовка к школе во Фрунзенском районе">
+<meta name="theme-color" content="#193E50">
+<title>Развитие рядом — студия дополнительного образования</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+  --cream:#FBFAF7;
+  --paper:#FFFFFF;
+  --ink:#151719;
+  --muted:#6D7275;
+  --orange:#FF9900;
+  --orange-soft:#FFF0D5;
+  --blue:#193E50;
+  --blue-2:#244F63;
+  --line:#E8E6E0;
+  --shadow:0 24px 70px rgba(25,62,80,.11);
+  --r:28px;
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--cream);
+  font-family:Manrope,Arial,sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body.menu-open{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{display:block;max-width:100%}
+.container{width:min(calc(100% - 40px),var(--max));margin:auto}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--blue);font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.kicker:before{content:"";width:28px;height:2px;background:var(--orange)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.03}
+p{color:var(--muted)}
+::selection{background:var(--orange);color:var(--ink)}
+
+/* header */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(251,250,247,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(232,230,224,.8);
+}
+.nav{
+  height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:48px;height:48px;flex:none}
+.brand-name{
+  font-size:12px;line-height:1.05;font-weight:800;
+  letter-spacing:.08em;color:var(--blue);
+}
+.brand-name small{
+  display:block;margin-top:6px;font-size:8px;
+  letter-spacing:.13em;color:#777;text-transform:uppercase;
+}
+.nav-links{display:flex;align-items:center;gap:29px}
+.nav-links a{font-size:12px;font-weight:700;color:#383D40;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-phone{
+  color:var(--blue)!important;font-size:13px!important;
+  border-bottom:1px solid var(--orange);
+  padding-bottom:3px;
+}
+.nav-cta{
+  background:var(--blue);color:#fff!important;
+  padding:12px 18px;border-radius:999px;
+}
+.menu{
+  display:none;border:0;background:transparent;color:var(--blue);
+  width:44px;height:44px;font-size:23px;cursor:pointer;
+}
+
+/* hero */
+.hero{padding:42px 0 74px}
+.hero-grid{
+  display:grid;grid-template-columns:1.04fr .96fr;
+  min-height:650px;align-items:center;gap:64px;
+}
+.hero-copy{padding:26px 0}
+.hero h1{
+  font-size:clamp(48px,6.7vw,82px);
+  line-height:.97;margin-top:21px;max-width:690px;
+}
+.hero h1 em{
+  color:var(--blue);font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-weight:600;
+}
+.hero-sub{
+  max-width:540px;font-size:18px;line-height:1.7;margin-top:26px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{
+  min-height:52px;padding:0 23px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;transition:.25s;
+}
+.btn-primary{background:var(--orange);color:#111}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(255,153,0,.24)}
+.btn-light{border:1px solid #D9D8D2;background:#fff;color:var(--blue)}
+.btn-light:hover{border-color:var(--blue);transform:translateY(-2px)}
+
+.hero-visual{position:relative;min-height:570px}
+.hero-frame{
+  position:absolute;inset:30px 0 0 48px;
+  border-radius:38px;overflow:hidden;
+  background:#EEDFC9;
+  box-shadow:var(--shadow);
+}
+.hero-frame:before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.2),transparent 40%),
+    radial-gradient(circle at 75% 17%,rgba(255,255,255,.55) 0 12%,transparent 13%),
+    linear-gradient(155deg,#F1D9B6 0%,#EBA347 55%,#193E50 100%);
+}
+.portrait-card{
+  position:absolute;left:11%;right:11%;bottom:0;height:88%;
+  border-radius:34px 34px 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.44));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.portrait-card:after{
+  content:"";width:230px;height:330px;border-radius:120px 120px 0 0;
+  background:linear-gradient(180deg,#f5d2b2 0 31%,#F2C6A7 31% 42%,#EEE 42% 100%);
+  opacity:.86;transform:translateY(35px);
+}
+.portrait-label{
+  position:absolute;z-index:2;bottom:32px;left:32px;
+  background:#fff;padding:16px 19px;border-radius:16px;
+  box-shadow:0 14px 40px rgba(25,62,80,.12);
+}
+.portrait-label strong{display:block;font-size:15px;color:var(--blue)}
+.portrait-label span{font-size:11px;color:var(--muted)}
+.float-note{
+  position:absolute;z-index:3;left:0;top:6%;
+  background:var(--blue);color:#fff;border-radius:20px;
+  padding:17px 19px;box-shadow:0 18px 40px rgba(25,62,80,.2);
+  max-width:190px;font-size:11px;font-weight:700;line-height:1.45;
+}
+.float-note b{display:block;color:var(--orange);font-size:22px;margin-bottom:3px}
+.float-badge{
+  position:absolute;z-index:3;right:-4px;bottom:11%;
+  width:112px;height:112px;border-radius:50%;
+  background:var(--orange);display:grid;place-items:center;
+  color:var(--blue);text-align:center;font-size:10px;font-weight:800;
+  transform:rotate(-8deg);
+}
+.float-badge span{display:block;font-size:24px;line-height:1}
+
+/* trust */
+.trust{background:var(--blue);color:#fff}
+.trust-grid{
+  min-height:132px;display:grid;grid-template-columns:repeat(3,1fr);
+  align-items:center;
+}
+.trust-item{text-align:center;border-right:1px solid rgba(255,255,255,.16)}
+.trust-item:last-child{border:0}
+.trust-item strong{display:block;font-size:32px;color:var(--orange);letter-spacing:-.03em}
+.trust-item span{font-size:11px;color:rgba(255,255,255,.72);font-weight:600}
+
+/* sections */
+.section{padding:112px 0}
+.section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:52px}
+.section-head .copy{max-width:620px}
+.section-head p{max-width:470px;margin-top:20px;font-size:16px}
+.services{background:#fff}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{
+  min-height:365px;border:1px solid var(--line);border-radius:var(--r);
+  padding:30px;display:flex;flex-direction:column;position:relative;
+  overflow:hidden;background:#fff;transition:.25s;
+}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.service:after{
+  content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+  right:-75px;top:-75px;background:var(--orange-soft);
+}
+.service-num{font-size:11px;font-weight:800;color:#9B9D9E;position:relative;z-index:2}
+.service-icon{
+  width:54px;height:54px;border-radius:17px;background:var(--orange-soft);
+  color:var(--blue);display:grid;place-items:center;
+  font-size:18px;font-weight:800;margin:31px 0 22px;position:relative;z-index:2;
+}
+.service h3{font-size:24px;line-height:1.1;max-width:280px;position:relative;z-index:2}
+.service p{font-size:14px;line-height:1.65;margin-top:14px;max-width:320px}
+.service-link{margin-top:auto;padding-top:24px;color:var(--blue);font-size:12px;font-weight:800}
+
+/* about */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:82px;align-items:center}
+.about-photo{
+  min-height:600px;border-radius:36px;overflow:hidden;position:relative;
+  background:linear-gradient(145deg,#FFF0D4,#F4B35D 48%,#193E50);
+}
+.about-photo:before{
+  content:"";position:absolute;width:330px;height:330px;border-radius:50%;
+  background:rgba(255,255,255,.26);top:-90px;right:-90px;
+}
+.about-photo:after{
+  content:"";position:absolute;inset:48px;border:1px solid rgba(255,255,255,.55);
+  border-radius:28px;
+}
+.about-person{
+  position:absolute;z-index:2;left:15%;right:15%;bottom:0;height:77%;
+  border-radius:160px 160px 0 0;background:rgba(255,255,255,.66);
+}
+.about-tag{
+  position:absolute;z-index:3;left:28px;bottom:28px;
+  background:#fff;border-radius:16px;padding:14px 16px;
+}
+.about-tag strong{display:block;color:var(--blue);font-size:14px}
+.about-tag span{font-size:10px;color:var(--muted)}
+.about-copy h2{margin-top:17px}
+.about-copy .intro{font-size:17px;line-height:1.75;margin-top:24px;max-width:610px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.fact{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.fact b{display:block;font-size:12px;color:var(--blue)}
+.fact span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+
+/* quote */
+.approach{background:var(--blue);color:#fff;overflow:hidden;position:relative}
+.approach:before{
+  content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;right:-200px;top:-180px;
+}
+.approach-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center;position:relative}
+.approach h2{max-width:680px;margin-top:18px}
+.approach h2 em{font-family:"Playfair Display",Georgia,serif;color:var(--orange);font-style:normal}
+.approach-copy{border-left:1px solid rgba(255,255,255,.25);padding-left:34px}
+.approach-copy p{color:rgba(255,255,255,.72);font-size:16px}
+.points{margin-top:28px;display:grid;gap:15px}
+.point{display:flex;gap:12px;align-items:flex-start;color:#fff;font-size:13px}
+.point i{
+  width:24px;height:24px;border-radius:50%;background:var(--orange);
+  color:#111;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none;
+}
+
+/* gallery */
+.gallery{background:#fff}
+.gallery-grid{
+  display:grid;grid-template-columns:1.2fr .8fr .8fr;
+  grid-template-rows:230px 230px;gap:14px;
+}
+.gallery-tile{
+  position:relative;border-radius:23px;overflow:hidden;
+  background:linear-gradient(145deg,#F7E7CF,#E6EFF0);
+  display:flex;align-items:end;padding:23px;
+}
+.gallery-tile:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,rgba(25,62,80,.72));
+}
+.gallery-tile:nth-child(1){grid-row:span 2}
+.gallery-tile:nth-child(2){background:linear-gradient(145deg,#FFF2D8,#F6C47B)}
+.gallery-tile:nth-child(3){background:linear-gradient(145deg,#DDE9E7,#B7CBD1)}
+.gallery-tile:nth-child(4){background:linear-gradient(145deg,#EEDCCF,#C9D8E0)}
+.gallery-tile:nth-child(5){background:linear-gradient(145deg,#FFE7BA,#D7E2D9)}
+.gallery-tile span{position:relative;z-index:2;color:#fff;font-size:13px;font-weight:800}
+.gallery-note{
+  margin-top:17px;padding:15px 18px;border-radius:14px;
+  background:var(--orange-soft);color:#5d5a54;font-size:11px;
+}
+
+/* reviews */
+.reviews{background:var(--cream)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:25px;padding:28px;
+  min-height:270px;display:flex;flex-direction:column;
+}
+.stars{color:var(--orange);font-size:12px;letter-spacing:3px}
+.review p{font-size:14px;line-height:1.7;margin-top:20px;color:#414547}
+.review-author{margin-top:auto;padding-top:22px;font-size:11px;font-weight:800;color:var(--blue)}
+
+/* contact */
+.contact{padding:105px 0}
+.contact-box{
+  background:var(--orange);border-radius:36px;padding:60px;
+  display:grid;grid-template-columns:1fr .86fr;gap:70px;align-items:center;
+}
+.contact-box h2{max-width:600px}
+.contact-box>div>p{margin-top:18px;color:#4D3D25;max-width:560px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+.contact-actions .btn-light{background:#fff;border:0}
+.details{
+  background:#fff;border-radius:24px;padding:28px;
+  display:grid;gap:21px;box-shadow:0 20px 55px rgba(25,62,80,.10);
+}
+.detail{display:flex;gap:14px;align-items:flex-start}
+.detail-icon{
+  width:40px;height:40px;border-radius:13px;background:var(--orange-soft);
+  color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;
+}
+.detail b{display:block;font-size:12px;color:var(--blue)}
+.detail span,.detail a{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.detail a{color:var(--blue);font-weight:800}
+
+
+/* contact v2 */
+.contact{padding:105px 0}
+.contact-intro{
+  display:flex;justify-content:space-between;align-items:end;gap:40px;
+  margin-bottom:38px
+}
+.contact-intro p{max-width:620px;margin-top:18px;font-size:16px}
+.contact-direct{text-align:right}
+.contact-direct a{display:block;color:var(--blue);font-size:20px;font-weight:800}
+.contact-direct span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.contact-layout{
+  display:grid;grid-template-columns:.86fr 1.14fr;gap:18px;align-items:stretch
+}
+.contact-form-card,.map-card{
+  background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden
+}
+.contact-form-card{padding:31px}
+.form-title{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--blue)}
+.form-subtitle{font-size:12px;color:var(--muted);margin:7px 0 25px}
+.contact-form-card form{display:grid;gap:15px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-form-card label{display:grid;gap:7px}
+.contact-form-card label span{font-size:10px;font-weight:800;color:#5E6365;text-transform:uppercase;letter-spacing:.08em}
+.contact-form-card input,.contact-form-card textarea{
+  width:100%;border:1px solid #E1E0DB;background:#FBFAF7;border-radius:13px;
+  padding:13px 14px;outline:none;font:inherit;font-size:12px;color:var(--ink);
+  transition:.2s;resize:vertical
+}
+.contact-form-card input:focus,.contact-form-card textarea:focus{
+  border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,153,0,.10)
+}
+.form-submit{border:0;cursor:pointer;width:100%;margin-top:2px}
+.form-note{font-size:9px;color:#929594;line-height:1.45}
+.alternative{
+  margin-top:23px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:15px;align-items:center
+}
+.alternative span{font-size:10px;color:var(--muted)}
+.alternative div{display:flex;gap:9px}
+.alternative a{
+  color:var(--blue);font-size:10px;font-weight:800;
+  padding:8px 11px;border:1px solid #DAD9D4;border-radius:999px
+}
+.map-card{display:flex;flex-direction:column}
+.map-head{
+  padding:24px 25px;display:flex;justify-content:space-between;gap:20px;align-items:center
+}
+.map-label{font-size:9px;font-weight:800;color:#8B8D8D;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.map-head strong{font-size:13px;color:var(--blue)}
+.map-head>a{font-size:10px;font-weight:800;color:var(--blue);white-space:nowrap}
+.map-wrap{min-height:390px;background:#E9E8E3}
+.map-wrap iframe{width:100%;height:100%;min-height:390px;border:0;display:block}
+.map-footer{
+  padding:17px 25px;display:flex;justify-content:space-between;gap:15px;
+  border-top:1px solid var(--line);font-size:10px;color:var(--muted)
+}
+.map-footer a{color:var(--blue);font-weight:800;white-space:nowrap}
+@media(max-width:900px){
+  .contact-intro{display:block}
+  .contact-direct{text-align:left;margin-top:24px}
+  .contact-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .contact{padding:78px 0}
+  .contact-form-card{padding:23px}
+  .form-row{grid-template-columns:1fr}
+  .map-wrap,.map-wrap iframe{min-height:320px}
+  .map-head{display:block}
+  .map-head>a{display:inline-block;margin-top:12px}
+  .map-footer{display:block}
+  .map-footer a{display:inline-block;margin-top:8px}
+  .alternative{display:block}
+  .alternative div{margin-top:10px}
+}
+
+/* footer */
+.footer{padding:25px 0 40px;color:#8A8D8E;font-size:10px}
+.footer-row{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px}
+
+/* mobile */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .menu{display:block}
+  .nav-links.open{
+    display:flex;position:fixed;inset:82px 20px auto 20px;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:13px;box-shadow:var(--shadow);
+  }
+  .nav-links.open a{padding:15px;border-bottom:1px solid var(--line)}
+  .nav-links.open a:last-child{border:0}
+  .nav-links.open .nav-cta{text-align:center;margin-top:8px}
+  .hero-grid,.about-grid,.approach-grid,.contact-box{grid-template-columns:1fr}
+  .hero-grid{gap:20px}
+  .hero-visual{min-height:500px}
+  .hero-frame{left:18px}
+  .float-note{left:0}
+  .section-head{display:block}
+  .section-head p{margin-top:20px}
+  .service-grid,.review-grid{grid-template-columns:1fr}
+  .service{min-height:300px}
+  .approach-grid{gap:40px}
+  .approach-copy{border-left:0;border-top:1px solid rgba(255,255,255,.25);padding:30px 0 0}
+  .contact-box{padding:38px 25px;gap:35px}
+}
+@media(max-width:600px){
+  .container{width:min(calc(100% - 28px),var(--max))}
+  .nav{height:72px}
+  .nav-links.open{inset:72px 14px auto 14px}
+  .brand-name small{display:none}
+  .hero{padding-top:30px}
+  .hero h1{font-size:49px}
+  .hero-sub{font-size:16px}
+  .hero-visual{min-height:430px}
+  .hero-frame{inset:25px 0 0 25px}
+  .float-badge{width:86px;height:86px;font-size:8px}
+  .float-badge span{font-size:19px}
+  .portrait-label{left:18px;bottom:18px}
+  .trust-grid{min-height:auto;grid-template-columns:1fr;padding:12px 0}
+  .trust-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.16);padding:17px 0}
+  .trust-item:last-child{border-bottom:0}
+  .section{padding:78px 0}
+  h2{font-size:40px}
+  .facts{grid-template-columns:1fr}
+  .about-photo{min-height:480px}
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .gallery-tile:nth-child(1){grid-row:span 1;grid-column:span 2}
+  .gallery-tile:nth-child(n){grid-column:auto}
+  .gallery-tile:nth-child(1){grid-column:span 2}
+  .contact{padding:78px 0}
+  .contact-box{border-radius:27px}
+  .footer-row{display:block}
+  .footer-row div+div{margin-top:7px}
+}
+</style>
 </head>
+
 <body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Развитие рядом">
+      <svg class="brand-mark" viewBox="0 0 60 60" aria-hidden="true">
+        <circle cx="18" cy="12" r="4" fill="#193E50"/>
+        <circle cx="42" cy="12" r="4" fill="#193E50"/>
+        <path d="M18 16v18M42 16v18M18 25h10M42 25H32M23 39l-5 9M37 39l5 9" stroke="#193E50" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="30" cy="31" r="4" fill="#FF9900"/>
+        <path d="M30 35v11M30 40l-6 7M30 40l6 7" stroke="#193E50" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M18 9C13 5 13 1 17 1c3 0 4 3 1 8M42 9c5-4 5-8 1-8-3 0-4 3-1 8" fill="none" stroke="#FF9900" stroke-width="1.8"/>
+      </svg>
+      <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span>
+    </a>
 
-    <!-- ШАПКА -->
-    <header>
-        <div class="container header-inner">
-            <a href="#" class="logo-link">
-                <!-- Убедитесь, что файл называется logo.jpg и лежит в корне -->
-                <img src="logo.jpg" alt="Логотип Развитие рядом" class="logo-img">
-                <div class="logo-text">
-                    РАЗВИТИЕ РЯДОМ
-                    <span class="logo-sub">Студия Марины Алексеевой</span>
-                </div>
-            </a>
+    <nav class="nav-links" id="nav">
+      <a href="#services">Направления</a>
+      <a href="#about">О студии</a>
+      <a href="#approach">Подход</a>
+      <a href="#gallery">Занятия</a>
+      <a href="#reviews">Отзывы</a>
+      <a class="nav-phone" href="tel:+79103759192">+7 910 375-91-92</a>
+      <a class="nav-cta" href="#contacts">Связаться</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Меню">☰</button>
+  </div>
+</header>
 
-            <nav class="nav-links">
-                <a href="#about">Обо мне</a>
-                <a href="#services">Направления</a>
-                <a href="#gallery">Занятия</a>
-                <a href="#reviews">Отзывы</a>
-                <a href="#contact">Контакты</a>
-            </nav>
-            <a href="tel:+79103759192" class="header-phone">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                +7 910 375-91-92
-            </a>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">Ярославль · Фрунзенский район</div>
+        <h1>К школе — с подготовкой.<br>В учёбе — с <em>поддержкой.</em></h1>
+        <p class="hero-sub">Занятия для детей, поддержка родителей. Помогаем ребёнку освоить новые знания, развивать самостоятельность и учиться в своём темпе.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contacts">Подобрать занятия для ребёнка</a>
+          <a class="btn btn-light" href="#services">Посмотреть направления</a>
         </div>
-    </header>
+      </div>
 
-    <!-- ПЕРВЫЙ ЭКРАН -->
-    <section class="hero">
-        <div class="container hero-inner">
-            <div class="hero-text reveal">
-                <h1>К школе — с подготовкой.<br>В учёбе — с поддержкой</h1>
-                <p>Занятия для детей, поддержка родителей. Помогаю детям осваивать новые знания и учиться с удовольствием.</p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary">Подобрать занятия</a>
-                    <a href="#about" class="btn btn-secondary">Узнать обо мне</a>
-                </div>
-            </div>
-            <div class="hero-image reveal">
-    <!-- Временная заглушка вместо фото Марины -->
-    <div class="photo-placeholder">
-        <span>Фото руководителя</span>
+      <div class="hero-visual" aria-label="Фотография руководителя студии">
+        <!-- Здесь можно заменить визуальный блок на реальную фотографию Марины -->
+        <div class="hero-frame">
+          <div class="portrait-card"></div>
+          <div class="portrait-label">
+            <strong>Марина Алексеева</strong>
+            <span>Учитель · педагог-нейропсихолог</span>
+          </div>
+        </div>
+        <div class="float-note"><b>17+</b>лет практики с детьми</div>
+        <div class="float-badge"><div><span>500+</span>учеников</div></div>
+      </div>
     </div>
-</div>
-        </div>
-    </section>
+  </section>
 
-    <!-- ЦИФРЫ -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid reveal">
-                <div class="stat-item">
-                    <div class="stat-number">17+</div>
-                    <div class="stat-text">лет практики с детьми</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">500+</div>
-                    <div class="stat-text">учеников</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">20 000+</div>
-                    <div class="stat-text">проведённых занятий</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- О РУКОВОДИТЕЛЕ -->
-    <section id="about" class="section">
-        <div class="container about-content">
-            <div class="about-img-wrap reveal">
-    <!-- Временная заглушка вместо фото -->
-    <div class="photo-placeholder-about">
-        <span>Фото в студии</span>
+  <div class="trust">
+    <div class="container trust-grid">
+      <div class="trust-item"><strong>17+</strong><span>лет практики с детьми</span></div>
+      <div class="trust-item"><strong>500+</strong><span>учеников</span></div>
+      <div class="trust-item"><strong>20 000+</strong><span>проведённых занятий</span></div>
     </div>
-    <div class="experience-badge">
-        <div class="num">17+</div>
-        <div class="txt">лет опыта</div>
+  </div>
+
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="copy">
+          <div class="kicker">Направления работы</div>
+          <h2 style="margin-top:16px">Помогаем ребёнку разобраться с учёбой</h2>
+        </div>
+        <p>Работаем не только с навыками, но и с тем, что стоит за трудностями ребёнка.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service">
+          <span class="service-num">01</span>
+          <div class="service-icon">↗</div>
+          <h3>Готовимся к школе</h3>
+          <p>Занятия для детей 5–7 лет. Чтобы ребёнку было легче в первом классе и он постепенно привыкал учиться самостоятельно.</p>
+          <a class="service-link" href="#contacts">Узнать подробнее →</a>
+        </article>
+
+        <article class="service">
+          <span class="service-num">02</span>
+          <div class="service-icon">⌕</div>
+          <h3>Понимаем трудности ребёнка</h3>
+          <p>Диагностика готовности к школе и трудностей в обучении. Разбираемся, почему ребёнку трудно и как ему помочь.</p>
+          <a class="service-link" href="#contacts">Обсудить ситуацию →</a>
+        </article>
+
+        <article class="service">
+          <span class="service-num">03</span>
+          <div class="service-icon">♡</div>
+          <h3>Поддерживаем родителей</h3>
+          <p>Консультации и встречи для родителей. Понятные и выполнимые решения для повседневной жизни.</p>
+          <a class="service-link" href="#contacts">Задать вопрос →</a>
+        </article>
+      </div>
     </div>
-</div>
-            <div class="about-text reveal">
-                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "О ГОЛОДИТЕЛЕ" -->
-                <span class="section-label">О руководителе</span>
-                <h2>Марина Алексеева</h2>
-                <p><strong>Учитель, педагог-нейропсихолог.</strong></p>
-                <p>Помогаю детям осваивать новые знания, развивать внимание, память, мышление и самостоятельность.</p>
-                <p>Моя задача — не просто научить ребёнка читать, писать и считать, а учить его учиться. Каждый ребёнок получает внимание, поддержку и возможность двигаться в своём темпе.</p>
-            </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-photo">
+        <!-- Заменить на реальную профессиональную фотографию -->
+        <div class="about-person"></div>
+        <div class="about-tag">
+          <strong>Марина Алексеева</strong>
+          <span>Учитель · педагог-нейропсихолог</span>
         </div>
-    </section>
+      </div>
 
-    <!-- НАПРАВЛЕНИЯ РАБОТЫ -->
-    <section id="services" class="section services">
-        <div class="container">
-            <div class="services-header reveal">
-                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "НАПРАВИЯ" -->
-                <span class="section-label">Направления</span>
-                <h2 class="section-title">Чем я могу помочь</h2>
-                <p class="section-sub">Комплексный подход к развитию и обучению вашего ребёнка.</p>
-            </div>
+      <div class="about-copy">
+        <div class="kicker">О руководителе студии</div>
+        <h2>Развитие рядом — это про ребёнка, а не только про результат</h2>
+        <p class="intro">Помогаю детям осваивать новые знания, развивать внимание, память, мышление и самостоятельность. Важно увидеть, что именно мешает ребёнку учиться, и подобрать понятный путь поддержки.</p>
 
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <div class="service-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                    </div>
-                    <h3>Готовимся к школе</h3>
-                    <p>Занятия для детей 5–7 лет. Чтобы ребёнку было легче в первом классе и он привыкал учиться самостоятельно.</p>
-                    <a href="#contact" class="service-link">Записаться <span>&rarr;</span></a>
-                </div>
-                <div class="service-card reveal" style="transition-delay: 0.1s;">
-                    <div class="service-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                    </div>
-                    <h3>Понимаем трудности</h3>
-                    <p>Диагностика готовности к школе и трудностей в обучении. Разбираемся, почему ребёнку трудно учиться и как ему помочь.</p>
-                    <a href="#contact" class="service-link">Записаться <span>&rarr;</span></a>
-                </div>
-                <div class="service-card reveal" style="transition-delay: 0.2s;">
-                    <div class="service-icon">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                    </div>
-                    <h3>Поддерживаем родителей</h3>
-                    <p>Консультации и встречи для родителей. Понятные и выполнимые решения для повседневной жизни.</p>
-                    <a href="#contact" class="service-link">Записаться <span>&rarr;</span></a>
-                </div>
-            </div>
+        <div class="facts">
+          <div class="fact"><b>Образование</b><span>Сведения об образовании и специализации</span></div>
+          <div class="fact"><b>Опыт</b><span>17+ лет практики с детьми</span></div>
+          <div class="fact"><b>Дипломы</b><span>Подтверждающие документы специалиста</span></div>
+          <div class="fact"><b>Повышение квалификации</b><span>Актуальные программы и направления</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- НАШ ПОДХОД -->
-    <section class="approach reveal">
-        <div class="container">
-            <h2>«Наша задача — не просто научить ребёнка читать, писать и считать, а учить его учиться».</h2>
-            <p>Очные занятия в мини-группах по 4–6 детей. Каждый ребёнок получает внимание, поддержку и возможность двигаться в своём темпе.</p>
+  <section class="section approach" id="approach">
+    <div class="container approach-grid">
+      <div>
+        <div class="kicker" style="color:#fff">Наш подход</div>
+        <h2>«Не просто научить читать, писать и считать, а <em>учить учиться.</em>»</h2>
+      </div>
+      <div class="approach-copy">
+        <p>Очные занятия проходят в мини-группах по 4–6 детей. Каждый ребёнок получает внимание, поддержку и возможность двигаться в своём темпе.</p>
+        <div class="points">
+          <div class="point"><i>✓</i><span>Внимание к индивидуальным особенностям ребёнка</span></div>
+          <div class="point"><i>✓</i><span>Развитие внимания, памяти, мышления и самостоятельности</span></div>
+          <div class="point"><i>✓</i><span>Понятные задания и поддержка в процессе обучения</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ГАЛЕРЕЯ -->
-    <section id="gallery" class="section">
-        <div class="container">
-            <div class="services-header reveal">
-                <span class="section-label">Галерея</span>
-                <h2 class="section-title">Как проходят занятия</h2>
-                <p class="section-sub">Атмосфера тепла, игры и познания нового.</p>
-            </div>
-            <div class="gallery-grid reveal">
-                <!-- ЗАМЕНИТЕ НА РЕАЛЬНЫЕ ФОТО ЗАНЯТИЙ (из ВК Марины) -->
-                <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+1" alt="Занятие"></div>
-                <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+2" alt="Занятие"></div>
-                <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+3" alt="Занятие"></div>
-            </div>
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div class="copy">
+          <div class="kicker">Как проходят занятия</div>
+          <h2 style="margin-top:16px">Живой процесс, в котором ребёнок включён</h2>
         </div>
-    </section>
+        <p>Чтение, письмо, счёт, задания на мышление, игровые и двигательные упражнения.</p>
+      </div>
 
-    <!-- ОТЗЫВЫ -->
-    <section id="reviews" class="section reviews">
-        <div class="container">
-            <div class="services-header reveal">
-                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "ЮНОША" -->
-                <span class="section-label">Отзывы</span>
-                <h2 class="section-title">Слова благодарности</h2>
-                <p class="section-sub">Что говорят родители о занятиях в студии «Развитие рядом».</p>
-            </div>
+      <div class="gallery-grid">
+        <!-- После получения оригинальных фотографий замените фоновые блоки на img -->
+        <div class="gallery-tile"><span>Занятия по чтению</span></div>
+        <div class="gallery-tile"><span>Письмо и подготовка руки</span></div>
+        <div class="gallery-tile"><span>Счёт и логические задания</span></div>
+        <div class="gallery-tile"><span>Развитие мышления</span></div>
+        <div class="gallery-tile"><span>Игровые и двигательные упражнения</span></div>
+      </div>
 
-            <div class="reviews-grid">
-                <div class="review-card reveal">
-                    <div class="review-text">«Хочу выразить огромную благодарность Марине Вячеславовне! За полгода занятий сын стал гораздо увереннее, научился читать и считать. Самое главное — он полюбил сам процесс обучения!»</div>
-                    <div class="review-author">
-                        <div class="review-avatar">Е</div>
-                        <div>
-                            <div class="review-name">Екатерина</div>
-                            <div class="review-role">мама Артёма</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card reveal" style="transition-delay: 0.1s;">
-                    <div class="review-text">«Обратились с проблемой невнимательности у дочки. Марина провела диагностику, всё подробно объяснила. Занятия проходят интересно, с играми. Видим огромный прогресс в школе.»</div>
-                    <div class="review-author">
-                        <div class="review-avatar" style="background: var(--dark-blue);">А</div>
-                        <div>
-                            <div class="review-name">Анна</div>
-                            <div class="review-role">мама Софии</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="gallery-note">Для публикации фотографий детей на сайте используются только материалы с необходимыми согласиями.</div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div class="copy">
+          <div class="kicker">Отзывы родителей</div>
+          <h2 style="margin-top:16px">Доверие складывается из реального опыта</h2>
         </div>
-    </section>
+        <p>В этот блок можно перенести реальные отзывы из сообщества студии, сохранив их смысл и получив необходимые согласия.</p>
+      </div>
 
-    <!-- КОНТАКТЫ -->
-    <section id="contact" class="contact-section">
-        <div class="contact-split">
+      <div class="review-grid">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
+          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
+          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
+          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-            <div class="contact-left reveal">
-                <span class="section-label">Контакты</span>
-                <h2>Не знаете, с чего начать?</h2>
-                <p>Напишите возраст ребёнка и что вас беспокоит. Подскажу, с какого формата начать.</p>
-
-                <div class="contact-details">
-                    <div class="contact-detail-item">
-                        <div class="contact-icon">
-                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        </div>
-                        <div>
-                            <div class="contact-text">г. Ярославль, ул. Колмогорова, 14</div>
-                            <span class="contact-subtext">Очные занятия в мини-группах</span>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <div class="contact-icon">
-                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                        </div>
-                        <div>
-                            <a href="tel:+79103759192" class="contact-text">+7 910 375-91-92</a>
-                            <span class="contact-subtext">Звонки и сообщения</span>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <div class="contact-icon">
-                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.35 2.389z"/></svg>
-                        </div>
-                        <div>
-                            <a href="https://vk.ru/razvitieryadom" target="_blank" class="contact-text">ВКонтакте</a>
-                            <span class="contact-subtext">Фото и новости студии</span>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <div class="contact-icon">
-                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                        </div>
-                        <div>
-                            <a href="https://max.ru/join/IFEm73pmlnZJiNwKORY5CoIMdl4fGCEydq06lV0MHKo" target="_blank" class="contact-text">Написать в MAX</a>
-                            <span class="contact-subtext">Быстрый ответ в мессенджере</span>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="form-inline" action="https://formspree.io/f/ВАШ_ID" method="POST">
-                    <!-- ИСПРАВЛЕНЫ ПЛЕЙСХОЛДЕРЫ -->
-                    <input type="text" name="name" placeholder="Ваше имя" required>
-                    <input type="tel" name="phone" placeholder="Телефон" required>
-                    <textarea name="message" rows="3" placeholder="Возраст ребёнка и что вас беспокоит" required></textarea>
-                    <button type="submit" class="btn btn-primary">Связаться со мной</button>
-                    <div class="privacy-note">Нажимая кнопку, вы соглашаетесь с <a href="#" style="text-decoration: underline;">политикой конфиденциальности</a></div>
-                </form>
-            </div>
-
-            <div class="contact-right reveal">
-                <iframe src="https://yandex.ru/map-widget/v1/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014&z=16" allowfullscreen="true"></iframe>
-            </div>
-
+  <section class="contact" id="contacts">
+    <div class="container">
+      <div class="contact-intro">
+        <div>
+          <div class="kicker">Обратная связь</div>
+          <h2 style="margin-top:17px">Не знаете, с чего начать?</h2>
+          <p>Напишите возраст ребёнка и что вас беспокоит. Подскажу, с какого формата начать.</p>
         </div>
-    </section>
-
-    <!-- ПОДВАЛ -->
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-logo-wrap">
-                    <img src="logo.jpg" alt="Развитие рядом" class="footer-logo-img">
-                    <div class="footer-logo-text">
-                        РАЗВИТИЕ РЯДОМ
-                        <span>Студия Марины Алексеевой</span>
-                    </div>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://vk.ru/razvitieryadom" target="_blank" aria-label="ВКонтакте">
-                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.35 2.389z"/></svg>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Студия «Развитие рядом». Все права защищены.</p>
-                <a href="#">Политика конфиденциальности</a>
-            </div>
+        <div class="contact-direct">
+          <a href="tel:+79103759192">+7 910 375-91-92</a>
+          <span>Ярославль · Фрунзенский район</span>
         </div>
-    </footer>
+      </div>
 
-    <script>
-        function initScrollAnimations() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
+      <div class="contact-layout">
+        <div class="contact-form-card">
+          <div class="form-title">Расскажите о ситуации</div>
+          <div class="form-subtitle">Оставьте контакты — так будет проще продолжить разговор.</div>
 
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        }
+          <!-- Для реальной отправки формы замените YOUR_FORM_ID на ID Formspree -->
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-row">
+              <label>
+                <span>Ваше имя</span>
+                <input type="text" name="name" autocomplete="name" placeholder="Например, Анна" required>
+              </label>
+              <label>
+                <span>Телефон</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+              </label>
+            </div>
 
-        initScrollAnimations();
-    </script>
+            <label>
+              <span>Сообщение</span>
+              <textarea name="message" rows="5" placeholder="Возраст ребёнка и что вас беспокоит" required></textarea>
+            </label>
+
+            <button class="btn btn-primary form-submit" type="submit">Связаться со мной</button>
+            <div class="form-note">Нажимая кнопку, вы отправляете сообщение студии.</div>
+          </form>
+
+          <div class="alternative">
+            <span>Или напишите напрямую:</span>
+            <div>
+              <a href="https://vk.ru/razvitieryadom" target="_blank" rel="noopener">ВКонтакте</a>
+              <a href="https://max.ru/join/IFEm73pmlnZJiNwKORY5CoIMdl4fGCEydq06lV0MHKo" target="_blank" rel="noopener">MAX</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-head">
+            <div>
+              <div class="map-label">Где мы находимся</div>
+              <strong>Ярославль, ул. Колмогорова, 14</strong>
+            </div>
+            <a href="https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014" target="_blank" rel="noopener">Открыть карту ↗</a>
+          </div>
+          <div class="map-wrap">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014&z=16"
+              title="Карта: Ярославль, улица Колмогорова, 14"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="map-footer">
+            <span>Студия дополнительного образования «Развитие рядом»</span>
+            <a href="tel:+79103759192">Позвонить →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div>© «Развитие рядом» · Студия дополнительного образования</div>
+    <div>Ярославль · ул. Колмогорова, 14</div>
+  </div>
+</footer>
+
+<script>
+const menu = document.getElementById('menu');
+const nav = document.getElementById('nav');
+
+menu.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  document.body.classList.toggle('menu-open');
+  menu.textContent = nav.classList.contains('open') ? '×' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  document.body.classList.remove('menu-open');
+  menu.textContent = '☰';
+}));
+</script>
 </body>
 </html>
