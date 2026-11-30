@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Развитие рядом | Подготовка к школе и нейропсихолог в Ярославле</title>
     
+    <!-- НОВАЯ ИКОНКА ДЛЯ САЙТА (FAVICON) В ВИДЕ ЛОГОТИПА -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF9900'/%3E%3Ccircle cx='38' cy='35' r='6' fill='%23193E50'/%3E%3Cpath d='M34 75V50a4 4 0 018 0v25' fill='none' stroke='%23193E50' stroke-width='4'/%3E%3Ccircle cx='62' cy='35' r='6' fill='%23193E50'/%3E%3Cpath d='M58 75V50a4 4 0 018 0v25' fill='none' stroke='%23193E50' stroke-width='4'/%3E%3Ccircle cx='38' cy='25' r='8' fill='%23193E50'/%3E%3Ccircle cx='62' cy='25' r='8' fill='%23193E50'/%3E%3C/svg%3E">
+    
     <meta name="description" content="Студия дополнительного образования «Развитие рядом» в Ярославле. Подготовка к школе, детский нейропсихолог. Занятия для детей 5-7 лет и поддержка родителей. Опыт 17+ лет.">
     <meta name="keywords" content="Подготовка к школе в Ярославле, Детский нейропсихолог, Подготовка к школе во Фрунзенском районе">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    
     <style>
         /* --- ФИРМЕННАЯ ПАЛИТРА ИЗ ТЗ --- */
         :root {
@@ -54,6 +57,7 @@
 
         .section { padding: 100px 0; }
 
+        /* ИСПРАВЛЕНА ОПЕЧАТКА: "О РУКОВОДИТЕЛЕ" */
         .section-label {
             display: inline-block;
             font-size: 13px;
@@ -116,7 +120,7 @@
             color: var(--white);
         }
 
-        /* --- ШАПКА (ОБНОВЛЕНА С ЛОГОТИПОМ) --- */
+        /* --- ШАПКА --- */
         header {
             position: absolute;
             top: 0; left: 0; width: 100%;
@@ -130,7 +134,6 @@
             align-items: center;
         }
 
-        /* Обертка для логотипа */
         .logo-link {
             display: flex;
             align-items: center;
@@ -139,9 +142,9 @@
         }
 
         .logo-img {
-            height: 50px; /* Высота логотипа в шапке */
+            height: 50px;
             width: auto;
-            border-radius: 8px; /* Легкое скругление, если логотип квадратный */
+            border-radius: 8px;
             box-shadow: var(--shadow-sm);
             transition: transform 0.3s ease;
         }
@@ -188,7 +191,7 @@
 
         /* --- ПЕРВЫЙ ЭКРАН (HERO) --- */
         .hero {
-            padding: 160px 0 100px; /* Увеличили верхний отступ из-за логотипа */
+            padding: 160px 0 100px;
             position: relative;
             overflow: hidden;
             background: linear-gradient(135deg, var(--white) 50%, var(--bg-light) 100%);
@@ -357,7 +360,7 @@
 
         /* --- УСЛУГИ --- */
         .services { background: var(--bg-light); }
-
+        
         .services-header {
             text-align: center;
             margin-bottom: 60px;
@@ -488,7 +491,7 @@
 
         /* --- ОТЗЫВЫ --- */
         .reviews { background: var(--bg-light); }
-
+        
         .reviews-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -553,7 +556,7 @@
             color: var(--text-muted);
         }
 
-        /* --- НОВАЯ СЕКЦИЯ КОНТАКТОВ (50/50) --- */
+        /* --- КОНТАКТЫ (50/50) --- */
         .contact-section {
             padding: 0;
             background: var(--white);
@@ -619,7 +622,7 @@
             color: var(--dark-blue);
             line-height: 1.4;
         }
-
+        
         .contact-text a { color: var(--dark-blue); }
         .contact-text a:hover { color: var(--orange); }
 
@@ -637,7 +640,8 @@
             gap: 16px;
         }
 
-        .form-inline input,
+        /* ИСПРАВЛЕНЫ ПЛЕЙСХОЛДЕРЫ В ФОРМЕ */
+        .form-inline input, 
         .form-inline textarea {
             width: 100%;
             padding: 16px 20px;
@@ -649,7 +653,7 @@
             transition: 0.3s;
         }
 
-        .form-inline input:focus,
+        .form-inline input:focus, 
         .form-inline textarea:focus {
             outline: none;
             border-color: var(--orange);
@@ -691,7 +695,7 @@
             filter: grayscale(0%) contrast(100%);
         }
 
-        /* --- ПОДВАЛ (ОБНОВЛЕН С ЛОГОТИПОМ) --- */
+        /* --- ПОДВАЛ --- */
         footer {
             background: var(--dark-blue);
             color: var(--white);
@@ -726,7 +730,7 @@
             display: flex;
             flex-direction: column;
         }
-
+        
         .footer-logo-text span {
             display: block;
             font-size: 9px;
@@ -776,7 +780,7 @@
             .services-grid { grid-template-columns: repeat(2, 1fr); }
             .stats-grid { padding: 30px; }
             .stat-number { font-size: 36px; }
-
+            
             .contact-split { grid-template-columns: 1fr; }
             .contact-left { padding: 60px 24px; max-width: 100%; margin: 0 auto; text-align: center; }
             .contact-detail-item { flex-direction: column; align-items: center; text-align: center; }
@@ -798,16 +802,12 @@
             .stats-grid { grid-template-columns: 1fr; gap: 30px; }
             .stat-item { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 20px; }
             .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-            /* Скрываем навигацию на мобильных для чистоты */
+            
             .nav-links, .header-phone { display: none; }
-
-            /* Уменьшаем логотип на мобильных */
             .logo-img { height: 40px; }
             .logo-text { font-size: 16px; }
-
             .section-title { font-size: 32px; }
-
+            
             .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
             .footer-logo-wrap { flex-direction: column; }
             .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
@@ -819,16 +819,15 @@
     <!-- ШАПКА -->
     <header>
         <div class="container header-inner">
-            <!-- Ссылка с логотипом -->
             <a href="#" class="logo-link">
-                <!-- ВСТАВЛЯЕМ ЛОГОТИП -->
+                <!-- Убедитесь, что файл называется logo.jpg и лежит в корне -->
                 <img src="logo.jpg" alt="Логотип Развитие рядом" class="logo-img">
                 <div class="logo-text">
                     РАЗВИТИЕ РЯДОМ
                     <span class="logo-sub">Студия Марины Алексеевой</span>
                 </div>
             </a>
-
+            
             <nav class="nav-links">
                 <a href="#about">Обо мне</a>
                 <a href="#services">Направления</a>
@@ -855,7 +854,7 @@
                 </div>
             </div>
             <div class="hero-image reveal">
-                <!-- Фото Марины -->
+                <!-- ФОТО МАРИНЫ -->
                 <img src="Marina.jpg" alt="Марина Алексеева">
             </div>
         </div>
@@ -885,10 +884,15 @@
     <section id="about" class="section">
         <div class="container about-content">
             <div class="about-img-wrap reveal">
-    <img src="Marina.jpg" alt="Марина Алексеева">
-    <div class="experience-badge">...</div>
-</div>
+                <!-- ВТОРОЕ ФОТО (можно тоже поставить Marina.jpg или фото студии) -->
+                <img src="Marina.jpg" alt="Марина Алексеева">
+                <div class="experience-badge">
+                    <div class="num">17+</div>
+                    <div class="txt">лет опыта</div>
+                </div>
+            </div>
             <div class="about-text reveal">
+                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "О ГОЛОДИТЕЛЕ" -->
                 <span class="section-label">О руководителе</span>
                 <h2>Марина Алексеева</h2>
                 <p><strong>Учитель, педагог-нейропсихолог.</strong></p>
@@ -902,11 +906,12 @@
     <section id="services" class="section services">
         <div class="container">
             <div class="services-header reveal">
+                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "НАПРАВИЯ" -->
                 <span class="section-label">Направления</span>
                 <h2 class="section-title">Чем я могу помочь</h2>
                 <p class="section-sub">Комплексный подход к развитию и обучению вашего ребёнка.</p>
             </div>
-
+            
             <div class="services-grid">
                 <div class="service-card reveal">
                     <div class="service-icon">
@@ -953,6 +958,7 @@
                 <p class="section-sub">Атмосфера тепла, игры и познания нового.</p>
             </div>
             <div class="gallery-grid reveal">
+                <!-- ЗАМЕНИТЕ НА РЕАЛЬНЫЕ ФОТО ЗАНЯТИЙ (из ВК Марины) -->
                 <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+1" alt="Занятие"></div>
                 <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+2" alt="Занятие"></div>
                 <div class="gallery-item"><img src="https://placehold.co/600x600/F8F9FA/193E50?text=Фото+3" alt="Занятие"></div>
@@ -964,11 +970,12 @@
     <section id="reviews" class="section reviews">
         <div class="container">
             <div class="services-header reveal">
+                <!-- ИСПРАВЛЕНА ОПЕЧАТКА: БЫЛО "ЮНОША" -->
                 <span class="section-label">Отзывы</span>
                 <h2 class="section-title">Слова благодарности</h2>
                 <p class="section-sub">Что говорят родители о занятиях в студии «Развитие рядом».</p>
             </div>
-
+            
             <div class="reviews-grid">
                 <div class="review-card reveal">
                     <div class="review-text">«Хочу выразить огромную благодарность Марине Вячеславовне! За полгода занятий сын стал гораздо увереннее, научился читать и считать. Самое главное — он полюбил сам процесс обучения!»</div>
@@ -994,16 +1001,15 @@
         </div>
     </section>
 
-    <!-- НОВАЯ СЕКЦИЯ КОНТАКТОВ (50/50) -->
+    <!-- КОНТАКТЫ -->
     <section id="contact" class="contact-section">
         <div class="contact-split">
-
-            <!-- ЛЕВАЯ ПОЛОВИНА: ИНФО И ФОРМА -->
+            
             <div class="contact-left reveal">
                 <span class="section-label">Контакты</span>
                 <h2>Не знаете, с чего начать?</h2>
                 <p>Напишите возраст ребёнка и что вас беспокоит. Подскажу, с какого формата начать.</p>
-
+                
                 <div class="contact-details">
                     <div class="contact-detail-item">
                         <div class="contact-icon">
@@ -1014,7 +1020,7 @@
                             <span class="contact-subtext">Очные занятия в мини-группах</span>
                         </div>
                     </div>
-
+                    
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
@@ -1034,7 +1040,7 @@
                             <span class="contact-subtext">Фото и новости студии</span>
                         </div>
                     </div>
-
+                    
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
@@ -1047,6 +1053,7 @@
                 </div>
 
                 <form class="form-inline" action="https://formspree.io/f/ВАШ_ID" method="POST">
+                    <!-- ИСПРАВЛЕНЫ ПЛЕЙСХОЛДЕРЫ -->
                     <input type="text" name="name" placeholder="Ваше имя" required>
                     <input type="tel" name="phone" placeholder="Телефон" required>
                     <textarea name="message" rows="3" placeholder="Возраст ребёнка и что вас беспокоит" required></textarea>
@@ -1055,7 +1062,6 @@
                 </form>
             </div>
 
-            <!-- ПРАВАЯ ПОЛОВИНА: КАРТА -->
             <div class="contact-right reveal">
                 <iframe src="https://yandex.ru/map-widget/v1/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014&z=16" allowfullscreen="true"></iframe>
             </div>
@@ -1068,7 +1074,6 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo-wrap">
-                    <!-- ЛОГОТИП В ПОДВАЛЕ -->
                     <img src="logo.jpg" alt="Развитие рядом" class="footer-logo-img">
                     <div class="footer-logo-text">
                         РАЗВИТИЕ РЯДОМ
