@@ -9,7 +9,7 @@
 <title>Развитие рядом — студия дополнительного образования</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
 
 :root{
   --cream:#FBFAF7;
@@ -31,7 +31,7 @@ body{
   margin:0;
   color:var(--ink);
   background:var(--cream);
-  font-family:Manrope,Arial,sans-serif;
+  font-family:"Playfair Display", Georgia, serif; /* Основной шрифт сайта */
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
@@ -44,11 +44,12 @@ img{display:block;max-width:100%}
   display:inline-flex;align-items:center;gap:10px;
   color:var(--blue);font-size:11px;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;
+  font-family:Manrope, sans-serif; /* Мелкий текст в Manrope */
 }
 .kicker:before{content:"";width:28px;height:2px;background:var(--orange)}
 h1,h2,h3,p{margin:0}
-h1,h2{letter-spacing:-.045em}
-h2{font-size:clamp(38px,5vw,62px);line-height:1.03}
+h1,h2{letter-spacing:-.02em; font-weight: 700;} /* Для Playfair лучше 700 */
+h2{font-size:clamp(38px,5vw,62px);line-height:1.1}
 p{color:var(--muted)}
 ::selection{background:var(--orange);color:var(--ink)}
 
@@ -64,14 +65,14 @@ p{color:var(--muted)}
 }
 .brand{display:flex;align-items:center;gap:16px}
 
-/* --- ОБНОВЛЕННЫЙ БЛОК ЛОГОТИПА --- */
+/* --- БЛОК ЛОГОТИПА --- */
 .brand-logo-box {
     width: 56px;
     height: 56px;
     flex: none;
     border-radius: 12px;
     overflow: hidden;
-    background-color: var(--orange); /* На случай, если картинка не загрузится */
+    background-color: var(--orange);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -81,7 +82,7 @@ p{color:var(--muted)}
 .brand-logo-img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Заполняет квадрат, сохраняя пропорции (края могут обрезаться) */
+    object-fit: cover;
 }
 
 .brand-name{
@@ -90,15 +91,18 @@ p{color:var(--muted)}
   display: flex;
   flex-direction: column;
   justify-content: center;
+  font-family:Manrope, sans-serif; /* Текст логотипа в Manrope */
 }
 .brand-name small{
   display:block;margin-top:5px;font-size:8px;
   letter-spacing:.12em;color:#777;text-transform:uppercase;font-weight: 600;
 }
-/* ---------------------------------- */
 
 .nav-links{display:flex;align-items:center;gap:29px}
-.nav-links a{font-size:12px;font-weight:700;color:#383D40;transition:.2s}
+.nav-links a{
+  font-size:12px;font-weight:700;color:#383D40;transition:.2s;
+  font-family:Manrope, sans-serif; /* Меню в Manrope */
+}
 .nav-links a:hover{color:var(--orange)}
 .nav-phone{
   color:var(--blue)!important;font-size:13px!important;
@@ -123,11 +127,12 @@ p{color:var(--muted)}
 .hero-copy{padding:26px 0}
 .hero h1{
   font-size:clamp(48px,6.7vw,82px);
-  line-height:.97;margin-top:21px;max-width:690px;
+  line-height:1.05;margin-top:21px;max-width:690px;
 }
 .hero h1 em{
-  color:var(--blue);font-family:"Playfair Display",Georgia,serif;
-  font-style:italic;font-weight:600;
+  color:var(--blue);
+  font-style:italic;
+  font-weight:600;
 }
 .hero-sub{
   max-width:540px;font-size:18px;line-height:1.7;margin-top:26px;
@@ -137,6 +142,7 @@ p{color:var(--muted)}
   min-height:52px;padding:0 23px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:800;transition:.25s;
+  font-family:Manrope, sans-serif; /* Кнопки в Manrope */
 }
 .btn-primary{background:var(--orange);color:#111}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(255,153,0,.24)}
@@ -173,6 +179,7 @@ p{color:var(--muted)}
   position:absolute;z-index:2;bottom:32px;left:32px;
   background:#fff;padding:16px 19px;border-radius:16px;
   box-shadow:0 14px 40px rgba(25,62,80,.12);
+  font-family:Manrope, sans-serif; /* Подпись в Manrope */
 }
 .portrait-label strong{display:block;font-size:15px;color:var(--blue)}
 .portrait-label span{font-size:11px;color:var(--muted)}
@@ -181,6 +188,7 @@ p{color:var(--muted)}
   background:var(--blue);color:#fff;border-radius:20px;
   padding:17px 19px;box-shadow:0 18px 40px rgba(25,62,80,.2);
   max-width:190px;font-size:11px;font-weight:700;line-height:1.45;
+  font-family:Manrope, sans-serif; /* Плашка в Manrope */
 }
 .float-note b{display:block;color:var(--orange);font-size:22px;margin-bottom:3px}
 .float-badge{
@@ -189,6 +197,7 @@ p{color:var(--muted)}
   background:var(--orange);display:grid;place-items:center;
   color:var(--blue);text-align:center;font-size:10px;font-weight:800;
   transform:rotate(-8deg);
+  font-family:Manrope, sans-serif; /* Бейдж в Manrope */
 }
 .float-badge span{display:block;font-size:24px;line-height:1}
 
@@ -200,8 +209,8 @@ p{color:var(--muted)}
 }
 .trust-item{text-align:center;border-right:1px solid rgba(255,255,255,.16)}
 .trust-item:last-child{border:0}
-.trust-item strong{display:block;font-size:32px;color:var(--orange);letter-spacing:-.03em}
-.trust-item span{font-size:11px;color:rgba(255,255,255,.72);font-weight:600}
+.trust-item strong{display:block;font-size:32px;color:var(--orange);letter-spacing:-.03em; font-family:Manrope, sans-serif;}
+.trust-item span{font-size:11px;color:rgba(255,255,255,.72);font-weight:600; font-family:Manrope, sans-serif;}
 
 /* sections */
 .section{padding:112px 0}
@@ -220,7 +229,7 @@ p{color:var(--muted)}
   content:"";position:absolute;width:170px;height:170px;border-radius:50%;
   right:-75px;top:-75px;background:var(--orange-soft);
 }
-.service-num{font-size:11px;font-weight:800;color:#9B9D9E;position:relative;z-index:2}
+.service-num{font-size:11px;font-weight:800;color:#9B9D9E;position:relative;z-index:2; font-family:Manrope, sans-serif;}
 .service-icon{
   width:54px;height:54px;border-radius:17px;background:var(--orange-soft);
   color:var(--blue);display:grid;place-items:center;
@@ -228,7 +237,7 @@ p{color:var(--muted)}
 }
 .service h3{font-size:24px;line-height:1.1;max-width:280px;position:relative;z-index:2}
 .service p{font-size:14px;line-height:1.65;margin-top:14px;max-width:320px}
-.service-link{margin-top:auto;padding-top:24px;color:var(--blue);font-size:12px;font-weight:800}
+.service-link{margin-top:auto;padding-top:24px;color:var(--blue);font-size:12px;font-weight:800; font-family:Manrope, sans-serif;}
 
 /* about */
 .about{background:var(--cream)}
@@ -252,6 +261,7 @@ p{color:var(--muted)}
 .about-tag{
   position:absolute;z-index:3;left:28px;bottom:28px;
   background:#fff;border-radius:16px;padding:14px 16px;
+  font-family:Manrope, sans-serif;
 }
 .about-tag strong{display:block;color:var(--blue);font-size:14px}
 .about-tag span{font-size:10px;color:var(--muted)}
@@ -259,8 +269,8 @@ p{color:var(--muted)}
 .about-copy .intro{font-size:17px;line-height:1.75;margin-top:24px;max-width:610px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
 .fact{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
-.fact b{display:block;font-size:12px;color:var(--blue)}
-.fact span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.fact b{display:block;font-size:12px;color:var(--blue); font-family:Manrope, sans-serif;}
+.fact span{display:block;font-size:12px;color:var(--muted);margin-top:5px; font-family:Manrope, sans-serif;}
 
 /* quote */
 .approach{background:var(--blue);color:#fff;overflow:hidden;position:relative}
@@ -270,11 +280,11 @@ p{color:var(--muted)}
 }
 .approach-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center;position:relative}
 .approach h2{max-width:680px;margin-top:18px}
-.approach h2 em{font-family:"Playfair Display",Georgia,serif;color:var(--orange);font-style:normal}
+.approach h2 em{color:var(--orange);font-style:italic;}
 .approach-copy{border-left:1px solid rgba(255,255,255,.25);padding-left:34px}
 .approach-copy p{color:rgba(255,255,255,.72);font-size:16px}
 .points{margin-top:28px;display:grid;gap:15px}
-.point{display:flex;gap:12px;align-items:flex-start;color:#fff;font-size:13px}
+.point{display:flex;gap:12px;align-items:flex-start;color:#fff;font-size:13px; font-family:Manrope, sans-serif;}
 .point i{
   width:24px;height:24px;border-radius:50%;background:var(--orange);
   color:#111;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none;
@@ -300,10 +310,10 @@ p{color:var(--muted)}
 .gallery-tile:nth-child(3){background:linear-gradient(145deg,#DDE9E7,#B7CBD1)}
 .gallery-tile:nth-child(4){background:linear-gradient(145deg,#EEDCCF,#C9D8E0)}
 .gallery-tile:nth-child(5){background:linear-gradient(145deg,#FFE7BA,#D7E2D9)}
-.gallery-tile span{position:relative;z-index:2;color:#fff;font-size:13px;font-weight:800}
+.gallery-tile span{position:relative;z-index:2;color:#fff;font-size:13px;font-weight:800; font-family:Manrope, sans-serif;}
 .gallery-note{
   margin-top:17px;padding:15px 18px;border-radius:14px;
-  background:var(--orange-soft);color:#5d5a54;font-size:11px;
+  background:var(--orange-soft);color:#5d5a54;font-size:11px; font-family:Manrope, sans-serif;
 }
 
 /* reviews */
@@ -315,7 +325,7 @@ p{color:var(--muted)}
 }
 .stars{color:var(--orange);font-size:12px;letter-spacing:3px}
 .review p{font-size:14px;line-height:1.7;margin-top:20px;color:#414547}
-.review-author{margin-top:auto;padding-top:22px;font-size:11px;font-weight:800;color:var(--blue)}
+.review-author{margin-top:auto;padding-top:22px;font-size:11px;font-weight:800;color:var(--blue); font-family:Manrope, sans-serif;}
 
 /* contact */
 .contact{padding:105px 0}
@@ -324,7 +334,7 @@ p{color:var(--muted)}
   margin-bottom:38px
 }
 .contact-intro p{max-width:620px;margin-top:18px;font-size:16px}
-.contact-direct{text-align:right}
+.contact-direct{text-align:right; font-family:Manrope, sans-serif;}
 .contact-direct a{display:block;color:var(--blue);font-size:20px;font-weight:800}
 .contact-direct span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .contact-layout{
@@ -335,24 +345,24 @@ p{color:var(--muted)}
 }
 .contact-form-card{padding:31px}
 .form-title{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--blue)}
-.form-subtitle{font-size:12px;color:var(--muted);margin:7px 0 25px}
+.form-subtitle{font-size:12px;color:var(--muted);margin:7px 0 25px; font-family:Manrope, sans-serif;}
 .contact-form-card form{display:grid;gap:15px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .contact-form-card label{display:grid;gap:7px}
-.contact-form-card label span{font-size:10px;font-weight:800;color:#5E6365;text-transform:uppercase;letter-spacing:.08em}
+.contact-form-card label span{font-size:10px;font-weight:800;color:#5E6365;text-transform:uppercase;letter-spacing:.08em; font-family:Manrope, sans-serif;}
 .contact-form-card input,.contact-form-card textarea{
   width:100%;border:1px solid #E1E0DB;background:#FBFAF7;border-radius:13px;
-  padding:13px 14px;outline:none;font:inherit;font-size:12px;color:var(--ink);
-  transition:.2s;resize:vertical
+  padding:13px 14px;outline:none;font-size:12px;color:var(--ink);
+  transition:.2s;resize:vertical; font-family:Manrope, sans-serif;
 }
 .contact-form-card input:focus,.contact-form-card textarea:focus{
   border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,153,0,.10)
 }
 .form-submit{border:0;cursor:pointer;width:100%;margin-top:2px}
-.form-note{font-size:9px;color:#929594;line-height:1.45}
+.form-note{font-size:9px;color:#929594;line-height:1.45; font-family:Manrope, sans-serif;}
 .alternative{
   margin-top:23px;padding-top:20px;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:15px;align-items:center
+  display:flex;justify-content:space-between;gap:15px;align-items:center; font-family:Manrope, sans-serif;
 }
 .alternative span{font-size:10px;color:var(--muted)}
 .alternative div{display:flex;gap:9px}
@@ -362,7 +372,7 @@ p{color:var(--muted)}
 }
 .map-card{display:flex;flex-direction:column}
 .map-head{
-  padding:24px 25px;display:flex;justify-content:space-between;gap:20px;align-items:center
+  padding:24px 25px;display:flex;justify-content:space-between;gap:20px;align-items:center; font-family:Manrope, sans-serif;
 }
 .map-label{font-size:9px;font-weight:800;color:#8B8D8D;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
 .map-head strong{font-size:13px;color:var(--blue)}
@@ -371,12 +381,12 @@ p{color:var(--muted)}
 .map-wrap iframe{width:100%;height:100%;min-height:390px;border:0;display:block}
 .map-footer{
   padding:17px 25px;display:flex;justify-content:space-between;gap:15px;
-  border-top:1px solid var(--line);font-size:10px;color:var(--muted)
+  border-top:1px solid var(--line);font-size:10px;color:var(--muted); font-family:Manrope, sans-serif;
 }
 .map-footer a{color:var(--blue);font-weight:800;white-space:nowrap}
 
 /* footer */
-.footer{padding:25px 0 40px;color:#8A8D8E;font-size:10px}
+.footer{padding:25px 0 40px;color:#8A8D8E;font-size:10px; font-family:Manrope, sans-serif;}
 .footer-row{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px}
 
 /* mobile */
@@ -412,7 +422,7 @@ p{color:var(--muted)}
   .container{width:min(calc(100% - 28px),var(--max))}
   .nav{height:72px}
   .nav-links.open{inset:72px 14px auto 14px}
-  /* Уменьшаем логотип на мобильных */
+  
   .brand-logo-box { width: 46px; height: 46px; }
   .brand-name { font-size: 11px; }
   .brand-name small { font-size: 7px; }
