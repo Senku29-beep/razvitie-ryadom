@@ -31,7 +31,7 @@ body{
   margin:0;
   color:var(--ink);
   background:var(--cream);
-  font-family:"Playfair Display", Georgia, serif; /* Основной шрифт сайта */
+  font-family:"Playfair Display", Georgia, serif;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
   display:inline-flex;align-items:center;gap:10px;
   color:var(--blue);font-size:11px;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;
-  font-family:Manrope, sans-serif; /* Мелкий текст в Manrope */
+  font-family:Manrope, sans-serif;
 }
 .kicker:before{content:"";width:28px;height:2px;background:var(--orange)}
 h1,h2,h3,p{margin:0}
@@ -219,50 +219,98 @@ p{color:var(--muted)}
 .section-head p{max-width:470px;margin-top:20px;font-size:16px}
 .services{background:#fff}
 
-/* --- ОБНОВЛЕННЫЕ КАРТОЧКИ УСЛУГ --- */
+/* --- КАРТОЧКИ УСЛУГ (ПЕРЕКРАШЕНЫ В СИНИЙ) --- */
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service{
-  min-height:365px;border:1px solid var(--line);border-radius:var(--r);
-  padding:30px;display:flex;flex-direction:column;position:relative;
-  overflow:hidden;background:#fff;transition:.25s;
-}
-.service:hover{transform:translateY(-5px);box-shadow:var(--shadow); border-color: var(--orange);}
 
+.service{
+  min-height:365px;
+  border:1px solid var(--blue); /* Рамка в цвет фона, чтобы не было контраста */
+  border-radius:var(--r);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  background:var(--blue); /* САМ ФОН КАРТОЧКИ СТАЛ СИНИМ */
+  transition:.25s;
+}
+
+.service:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 40px rgba(25,62,80,0.3); /* Тень становится более выраженной */
+  background:var(--blue-2); /* При наведении фон чуть светлеет */
+}
+
+/* Декоративный круг в углу (делаем полупрозрачным белым, чтобы выделялся на синем) */
 .service:after{
-  content:"";position:absolute;width:170px;height:170px;border-radius:50%;
-  right:-75px;top:-75px;
-  background:var(--orange-soft);
-  opacity: 0.7; 
+  content:"";
+  position:absolute;
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  right:-75px;
+  top:-75px;
+  background:rgba(255, 255, 255, 0.1); /* Полупрозрачный белый */
 }
 
 .service-num{
-  font-size:11px;font-weight:800;color:#9B9D9E;position:relative;z-index:2; 
+  font-size:11px;
+  font-weight:800;
+  color:rgba(255, 255, 255, 0.6); /* Светло-серый текст для номера */
+  position:relative;
+  z-index:2; 
   font-family:Manrope, sans-serif;
 }
 
+/* Иконки: оранжевый фон, синяя иконка */
 .service-icon{
-  width:54px;height:54px;border-radius:17px;
-  background:var(--blue);
-  color:var(--orange);
-  display:grid;place-items:center;
-  font-size:18px;font-weight:800;margin:31px 0 22px;position:relative;z-index:2;
-  box-shadow: 0 8px 16px rgba(25, 62, 80, 0.2);
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  background:var(--orange); /* Оранжевый фон */
+  color:var(--blue); /* Синяя иконка */
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-weight:800;
+  margin:31px 0 22px;
+  position:relative;
+  z-index:2;
 }
 
-.service h3{font-size:24px;line-height:1.1;max-width:280px;position:relative;z-index:2; color: var(--blue);}
-.service p{font-size:14px;line-height:1.65;margin-top:14px;max-width:320px; color: var(--muted);}
+.service h3{
+  font-size:24px;
+  line-height:1.1;
+  max-width:280px;
+  position:relative;
+  z-index:2; 
+  color:#ffffff; /* БЕЛЫЙ ТЕКСТ */
+}
+
+.service p{
+  font-size:14px;
+  line-height:1.65;
+  margin-top:14px;
+  max-width:320px; 
+  color:rgba(255, 255, 255, 0.8); /* Светло-серый текст */
+}
 
 .service-link{
-  margin-top:auto;padding-top:24px;color:var(--blue);font-size:12px;font-weight:800; 
+  margin-top:auto;
+  padding-top:24px;
+  color:#ffffff; /* Белая ссылка */
+  font-size:12px;
+  font-weight:800; 
   font-family:Manrope, sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   transition: all 0.3s;
 }
+
 .service:hover .service-link {
   gap: 10px;
-  color: var(--orange);
+  color: var(--orange); /* Оранжевая ссылка при наведении */
 }
 /* ---------------------------------- */
 
