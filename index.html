@@ -456,16 +456,34 @@ p{color:var(--muted)}
 <body>
 <header class="header">
   <div class="container nav">
-    <a class="brand" href="#top" aria-label="Развитие рядом">
-      <svg class="brand-mark" viewBox="0 0 60 60" aria-hidden="true">
-        <circle cx="18" cy="12" r="4" fill="#193E50"/>
-        <circle cx="42" cy="12" r="4" fill="#193E50"/>
-        <path d="M18 16v18M42 16v18M18 25h10M42 25H32M23 39l-5 9M37 39l5 9" stroke="#193E50" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="30" cy="31" r="4" fill="#FF9900"/>
-        <path d="M30 35v11M30 40l-6 7M30 40l6 7" stroke="#193E50" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M18 9C13 5 13 1 17 1c3 0 4 3 1 8M42 9c5-4 5-8 1-8-3 0-4 3-1 8" fill="none" stroke="#FF9900" stroke-width="1.8"/>
+        <a class="brand" href="#top" aria-label="Развитие рядом">
+      <!-- Новый логотип -->
+      <svg class="brand-mark" viewBox="0 0 120 120" style="width: 60px; height: 60px; border-radius: 12px;" aria-hidden="true">
+        <!-- Оранжевый фон -->
+        <rect width="120" height="120" rx="12" fill="#FF9900"/>
+        
+        <!-- Человечки и шарики -->
+        <!-- Левый ребенок (девочка) -->
+        <circle cx="50" cy="40" r="7" fill="#000"/>
+        <path d="M38 80 v-15 a12 12 0 0 1 24 0 v15 z" fill="#000"/>
+        <!-- Рука с шариком -->
+        <path d="M50 50 L35 35" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="35" cy="25" r="7" fill="#000"/>
+        
+        <!-- Правый ребенок (мальчик) -->
+        <circle cx="70" cy="40" r="7" fill="#000"/>
+        <path d="M62 80 v-15 a8 8 0 0 1 16 0 v15 z" fill="#000"/>
+        <!-- Рука с шариком -->
+        <path d="M70 50 L85 35" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="85" cy="25" r="7" fill="#000"/>
+
+        <!-- Текст -->
+        <text x="60" y="100" font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="800" fill="#000" text-anchor="middle" letter-spacing="1">РАЗВИТИЕ</text>
+        <text x="60" y="112" font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="800" fill="#000" text-anchor="middle" letter-spacing="1">РЯДОМ</text>
       </svg>
-      <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span>
+      
+      <!-- Если вы хотите, чтобы текст "РАЗВИТИЕ РЯДОМ" не дублировался рядом, просто удалите или скройте span -->
+      <!-- <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span> -->
     </a>
 
     <nav class="nav-links" id="nav">
