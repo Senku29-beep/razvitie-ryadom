@@ -219,29 +219,29 @@ p{color:var(--muted)}
 .section-head p{max-width:470px;margin-top:20px;font-size:16px}
 .services{background:#fff}
 
-/* --- КАРТОЧКИ УСЛУГ (ПЕРЕКРАШЕНЫ В СИНИЙ) --- */
+/* --- КАРТОЧКИ УСЛУГ (ЛЕГКИЕ, С СИНИМИ АКЦЕНТАМИ) --- */
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 
 .service{
   min-height:365px;
-  border:1px solid var(--blue); /* Рамка в цвет фона, чтобы не было контраста */
+  border:1px solid var(--line); /* Легкая серая рамка */
   border-radius:var(--r);
   padding:30px;
   display:flex;
   flex-direction:column;
   position:relative;
   overflow:hidden;
-  background:var(--blue); /* САМ ФОН КАРТОЧКИ СТАЛ СИНИМ */
+  background:#fff; /* Белый фон */
   transition:.25s;
 }
 
 .service:hover{
   transform:translateY(-5px);
-  box-shadow:0 20px 40px rgba(25,62,80,0.3); /* Тень становится более выраженной */
-  background:var(--blue-2); /* При наведении фон чуть светлеет */
+  box-shadow:var(--shadow);
+  border-color:var(--blue); /* Рамка становится синей при наведении */
 }
 
-/* Декоративный круг в углу (делаем полупрозрачным белым, чтобы выделялся на синем) */
+/* Декоративный круг в углу (нежно-голубой или очень светлый) */
 .service:after{
   content:"";
   position:absolute;
@@ -250,25 +250,25 @@ p{color:var(--muted)}
   border-radius:50%;
   right:-75px;
   top:-75px;
-  background:rgba(255, 255, 255, 0.1); /* Полупрозрачный белый */
+  background:rgba(25, 62, 80, 0.04); /* Едва заметный синий оттенок */
 }
 
 .service-num{
   font-size:11px;
   font-weight:800;
-  color:rgba(255, 255, 255, 0.6); /* Светло-серый текст для номера */
+  color:#9B9D9E;
   position:relative;
-  z-index:2;
+  z-index:2; 
   font-family:Manrope, sans-serif;
 }
 
-/* Иконки: оранжевый фон, синяя иконка */
+/* Иконка: синий фон, оранжевая иконка */
 .service-icon{
   width:54px;
   height:54px;
   border-radius:17px;
-  background:var(--orange); /* Оранжевый фон */
-  color:var(--blue); /* Синяя иконка */
+  background:var(--blue); /* Синий фон */
+  color:var(--orange); /* Оранжевая иконка */
   display:grid;
   place-items:center;
   font-size:18px;
@@ -276,6 +276,7 @@ p{color:var(--muted)}
   margin:31px 0 22px;
   position:relative;
   z-index:2;
+  box-shadow: 0 8px 16px rgba(25, 62, 80, 0.2);
 }
 
 .service h3{
@@ -283,24 +284,24 @@ p{color:var(--muted)}
   line-height:1.1;
   max-width:280px;
   position:relative;
-  z-index:2;
-  color:#ffffff; /* БЕЛЫЙ ТЕКСТ */
+  z-index:2; 
+  color:var(--blue); /* Синий заголовок */
 }
 
 .service p{
   font-size:14px;
   line-height:1.65;
   margin-top:14px;
-  max-width:320px;
-  color:rgba(255, 255, 255, 0.8); /* Светло-серый текст */
+  max-width:320px; 
+  color:var(--muted);
 }
 
 .service-link{
   margin-top:auto;
   padding-top:24px;
-  color:#ffffff; /* Белая ссылка */
+  color:var(--blue);
   font-size:12px;
-  font-weight:800;
+  font-weight:800; 
   font-family:Manrope, sans-serif;
   display: inline-flex;
   align-items: center;
@@ -310,7 +311,7 @@ p{color:var(--muted)}
 
 .service:hover .service-link {
   gap: 10px;
-  color: var(--orange); /* Оранжевая ссылка при наведении */
+  color: var(--orange); /* Ссылка становится оранжевой при наведении */
 }
 /* ---------------------------------- */
 
