@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Развитие рядом | Подготовка к школе и нейропсихолог в Ярославле</title>
     
-    <!-- SEO из ТЗ -->
     <meta name="description" content="Студия дополнительного образования «Развитие рядом» в Ярославле. Подготовка к школе, детский нейропсихолог. Занятия для детей 5-7 лет и поддержка родителей. Опыт 17+ лет.">
     <meta name="keywords" content="Подготовка к школе в Ярославле, Детский нейропсихолог, Подготовка к школе во Фрунзенском районе">
 
-    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +17,7 @@
         :root {
             --white: #FFFFFF;
             --orange: #FF9900;
-            --dark-blue: #193E50; /* Темный морской */
+            --dark-blue: #193E50;
             --text-main: #2D3748;
             --text-muted: #718096;
             --bg-light: #F8F9FA;
@@ -118,11 +116,11 @@
             color: var(--white);
         }
 
-        /* --- ШАПКА --- */
+        /* --- ШАПКА (ОБНОВЛЕНА С ЛОГОТИПОМ) --- */
         header {
             position: absolute;
             top: 0; left: 0; width: 100%;
-            padding: 24px 0;
+            padding: 20px 0;
             z-index: 100;
         }
 
@@ -132,22 +130,42 @@
             align-items: center;
         }
 
+        /* Обертка для логотипа */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px; /* Высота логотипа в шапке */
+            width: auto;
+            border-radius: 8px; /* Легкое скругление, если логотип квадратный */
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-link:hover .logo-img {
+            transform: scale(1.05);
+        }
+
         .logo-text {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--dark-blue);
-            line-height: 1;
+            line-height: 1.1;
             display: flex;
             flex-direction: column;
         }
 
         .logo-sub {
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.15em;
             color: var(--orange);
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .nav-links { display: flex; gap: 32px; }
@@ -170,7 +188,7 @@
 
         /* --- ПЕРВЫЙ ЭКРАН (HERO) --- */
         .hero {
-            padding: 180px 0 100px;
+            padding: 160px 0 100px; /* Увеличили верхний отступ из-за логотипа */
             position: relative;
             overflow: hidden;
             background: linear-gradient(135deg, var(--white) 50%, var(--bg-light) 100%);
@@ -547,7 +565,6 @@
             min-height: 700px;
         }
 
-        /* Левая половина - Инфо и Форма */
         .contact-left {
             padding: 80px 60px;
             display: flex;
@@ -614,7 +631,6 @@
             margin-top: 4px;
         }
 
-        /* Форма в новой секции */
         .form-inline {
             display: flex;
             flex-direction: column;
@@ -653,7 +669,6 @@
             margin-top: 12px;
         }
 
-        /* Правая половина - Карта */
         .contact-right {
             position: relative;
             background: var(--bg-light);
@@ -668,15 +683,15 @@
             width: 100%;
             height: 100%;
             border: none;
-            filter: grayscale(20%) contrast(110%); /* Легкий фильтр для стиля */
+            filter: grayscale(20%) contrast(110%);
             transition: filter 0.3s ease;
         }
 
         .contact-right:hover iframe {
-            filter: grayscale(0%) contrast(100%); /* Оживает при наведении */
+            filter: grayscale(0%) contrast(100%);
         }
 
-        /* --- ПОДВАЛ --- */
+        /* --- ПОДВАЛ (ОБНОВЛЕН С ЛОГОТИПОМ) --- */
         footer {
             background: var(--dark-blue);
             color: var(--white);
@@ -692,18 +707,33 @@
             margin-bottom: 30px;
         }
 
-        .footer-logo {
-            font-size: 24px;
+        .footer-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .footer-logo-text {
+            font-size: 20px;
             font-weight: 800;
             color: var(--white);
+            display: flex;
+            flex-direction: column;
         }
         
-        .footer-logo span {
+        .footer-logo-text span {
             display: block;
-            font-size: 10px;
+            font-size: 9px;
             color: var(--orange);
             letter-spacing: 0.2em;
             margin-top: 4px;
+            text-transform: uppercase;
         }
 
         .footer-socials {
@@ -747,7 +777,6 @@
             .stats-grid { padding: 30px; }
             .stat-number { font-size: 36px; }
             
-            /* Контакты */
             .contact-split { grid-template-columns: 1fr; }
             .contact-left { padding: 60px 24px; max-width: 100%; margin: 0 auto; text-align: center; }
             .contact-detail-item { flex-direction: column; align-items: center; text-align: center; }
@@ -769,9 +798,18 @@
             .stats-grid { grid-template-columns: 1fr; gap: 30px; }
             .stat-item { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 20px; }
             .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+            
+            /* Скрываем навигацию на мобильных для чистоты */
             .nav-links, .header-phone { display: none; }
+            
+            /* Уменьшаем логотип на мобильных */
+            .logo-img { height: 40px; }
+            .logo-text { font-size: 16px; }
+            
             .section-title { font-size: 32px; }
+            
             .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-logo-wrap { flex-direction: column; }
             .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
         }
     </style>
@@ -781,10 +819,16 @@
     <!-- ШАПКА -->
     <header>
         <div class="container header-inner">
-            <a href="#" class="logo-text">
-                РАЗВИТИЕ РЯДОМ
-                <span class="logo-sub">Студия Марины Алексеевой</span>
+            <!-- Ссылка с логотипом -->
+            <a href="#" class="logo-link">
+                <!-- ВСТАВЛЯЕМ ЛОГОТИП -->
+                <img src="logo.jpg" alt="Логотип Развитие рядом" class="logo-img">
+                <div class="logo-text">
+                    РАЗВИТИЕ РЯДОМ
+                    <span class="logo-sub">Студия Марины Алексеевой</span>
+                </div>
             </a>
+            
             <nav class="nav-links">
                 <a href="#about">Обо мне</a>
                 <a href="#services">Направления</a>
@@ -965,7 +1009,6 @@
                 <p>Напишите возраст ребёнка и что вас беспокоит. Подскажу, с какого формата начать.</p>
                 
                 <div class="contact-details">
-                    <!-- Адрес -->
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -976,7 +1019,6 @@
                         </div>
                     </div>
                     
-                    <!-- Телефон -->
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
@@ -987,7 +1029,6 @@
                         </div>
                     </div>
 
-                    <!-- Соцсети (ВК и MAX) -->
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="currentColor" viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.35 2.389z"/></svg>
@@ -998,7 +1039,6 @@
                         </div>
                     </div>
                     
-                    <!-- Мессенджер MAX (по ТЗ) -->
                     <div class="contact-detail-item">
                         <div class="contact-icon">
                             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
@@ -1010,7 +1050,6 @@
                     </div>
                 </div>
 
-                <!-- Форма -->
                 <form class="form-inline" action="https://formspree.io/f/ВАШ_ID" method="POST">
                     <input type="text" name="name" placeholder="Ваше имя" required>
                     <input type="tel" name="phone" placeholder="Телефон" required>
@@ -1022,7 +1061,6 @@
 
             <!-- ПРАВАЯ ПОЛОВИНА: КАРТА -->
             <div class="contact-right reveal">
-                <!-- Карта Яндекса с точной меткой по адресу: Ярославль, ул. Колмогорова, 14 -->
                 <iframe src="https://yandex.ru/map-widget/v1/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014&z=16" allowfullscreen="true"></iframe>
             </div>
 
@@ -1033,9 +1071,13 @@
     <footer>
         <div class="container">
             <div class="footer-inner">
-                <div class="footer-logo">
-                    РАЗВИТИЕ РЯДОМ
-                    <span>Студия Марины Алексеевой</span>
+                <div class="footer-logo-wrap">
+                    <!-- ЛОГОТИП В ПОДВАЛЕ -->
+                    <img src="logo.jpg" alt="Развитие рядом" class="footer-logo-img">
+                    <div class="footer-logo-text">
+                        РАЗВИТИЕ РЯДОМ
+                        <span>Студия Марины Алексеевой</span>
+                    </div>
                 </div>
                 <div class="footer-socials">
                     <a href="https://vk.ru/razvitieryadom" target="_blank" aria-label="ВКонтакте">
@@ -1051,13 +1093,12 @@
     </footer>
 
     <script>
-        // Анимация появления элементов при скролле
         function initScrollAnimations() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
-                        observer.unobserve(entry.target); // Анимируем только один раз
+                        observer.unobserve(entry.target);
                     }
                 });
             }, { threshold: 0.15 });
