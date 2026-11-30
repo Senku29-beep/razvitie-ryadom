@@ -457,33 +457,11 @@ p{color:var(--muted)}
 <header class="header">
   <div class="container nav">
         <a class="brand" href="#top" aria-label="Развитие рядом">
-      <!-- Новый логотип -->
-      <svg class="brand-mark" viewBox="0 0 120 120" style="width: 60px; height: 60px; border-radius: 12px;" aria-hidden="true">
-        <!-- Оранжевый фон -->
-        <rect width="120" height="120" rx="12" fill="#FF9900"/>
-        
-        <!-- Человечки и шарики -->
-        <!-- Левый ребенок (девочка) -->
-        <circle cx="50" cy="40" r="7" fill="#000"/>
-        <path d="M38 80 v-15 a12 12 0 0 1 24 0 v15 z" fill="#000"/>
-        <!-- Рука с шариком -->
-        <path d="M50 50 L35 35" stroke="#000" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="35" cy="25" r="7" fill="#000"/>
-        
-        <!-- Правый ребенок (мальчик) -->
-        <circle cx="70" cy="40" r="7" fill="#000"/>
-        <path d="M62 80 v-15 a8 8 0 0 1 16 0 v15 z" fill="#000"/>
-        <!-- Рука с шариком -->
-        <path d="M70 50 L85 35" stroke="#000" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="85" cy="25" r="7" fill="#000"/>
-
-        <!-- Текст -->
-        <text x="60" y="100" font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="800" fill="#000" text-anchor="middle" letter-spacing="1">РАЗВИТИЕ</text>
-        <text x="60" y="112" font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="800" fill="#000" text-anchor="middle" letter-spacing="1">РЯДОМ</text>
-      </svg>
+      <!-- Вставляем картинку логотипа -->
+      <img src="logo.jpg" alt="Логотип Развитие рядом" class="brand-mark" style="border-radius: 12px; object-fit: cover;">
       
-      <!-- Если вы хотите, чтобы текст "РАЗВИТИЕ РЯДОМ" не дублировался рядом, просто удалите или скройте span -->
-      <!-- <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span> -->
+      <!-- Если текст рядом с логотипом не нужен (так как он уже есть на картинке), можете удалить span ниже -->
+      <span class="brand-name">РАЗВИТИЕ РЯДОМ<small>Студия дополнительного образования</small></span>
     </a>
 
     <nav class="nav-links" id="nav">
