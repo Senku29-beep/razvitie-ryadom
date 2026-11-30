@@ -816,6 +816,48 @@
             .footer-logo-wrap { flex-direction: column; }
             .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
         }
+        
+                /* --- СТИЛИ ДЛЯ ВРЕМЕННЫХ ЗАГЛУШЕК ФОТО --- */
+        .photo-placeholder, .photo-placeholder-about {
+            background: var(--bg-light);
+            border: 2px dashed #CBD5E0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Настройки для заглушки на первом экране */
+        .photo-placeholder {
+            width: 100%;
+            max-width: 480px;
+            height: 600px; /* Примерная высота, чтобы сохранить пропорции */
+            border-radius: 40px;
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #F8F9FA 0%, #EDF2F7 100%);
+        }
+
+        /* Настройки для заглушки в блоке "О руководителе" */
+        .photo-placeholder-about {
+            width: 100%;
+            height: 600px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #F8F9FA 0%, #EDF2F7 100%);
+        }
+
+        /* Адаптивность для заглушек */
+        @media (max-width: 768px) {
+            .photo-placeholder, .photo-placeholder-about {
+                height: 400px;
+            }
+        }
+        
     </style>
 </head>
 <body>
