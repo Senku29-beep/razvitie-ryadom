@@ -48,7 +48,7 @@ img{display:block;max-width:100%}
 }
 .kicker:before{content:"";width:28px;height:2px;background:var(--orange)}
 h1,h2,h3,p{margin:0}
-h1,h2{letter-spacing:-.02em; font-weight: 700;} 
+h1,h2{letter-spacing:-.02em; font-weight: 700;}
 h2{font-size:clamp(38px,5vw,62px);line-height:1.1}
 p{color:var(--muted)}
 ::selection{background:var(--orange);color:var(--ink)}
@@ -61,15 +61,15 @@ p{color:var(--muted)}
   border-bottom:1px solid rgba(232,230,224,.8);
 }
 .nav{
-  height:82px; 
+  height:82px;
   display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
 .brand{display:flex;align-items:center;gap:16px}
 
 /* --- ИДЕАЛЬНЫЙ БЛОК ЛОГОТИПА --- */
 .brand-logo-box {
-    width: 60px;  
-    height: 60px; 
+    width: 60px;
+    height: 60px;
     flex: none;
     border-radius: 14px;
     overflow: hidden;
@@ -81,7 +81,7 @@ p{color:var(--muted)}
     width: 100%;
     height: 100%;
     /* Заполняем квадрат, сохраняя пропорции. Центрируем. */
-    object-fit: cover; 
+    object-fit: cover;
     object-position: center;
 }
 
@@ -93,7 +93,7 @@ p{color:var(--muted)}
 
 .brand-title {
     font-family: Manrope, sans-serif;
-    font-size: 18px; 
+    font-size: 18px;
     font-weight: 800;
     color: var(--blue);
     letter-spacing: 0.05em;
@@ -142,10 +142,11 @@ p{color:var(--muted)}
   font-size:clamp(48px,6.7vw,82px);
   line-height:1.05;margin-top:21px;max-width:690px;
 }
-.hero h1 em{
-  color:var(--blue);
-  font-style:italic;
-  font-weight:600;
+.hero h1 em {
+  font-family: inherit; /* Наследует Playfair Display */
+  font-style: normal; /* Убирает курсив */
+  font-weight: 700; /* Тот же вес, что и у остального заголовка */
+  color: var(--blue); /* Оставляем синий цвет, чтобы слово выделялось только цветом */
 }
 .hero-sub{
   max-width:540px;font-size:18px;line-height:1.7;margin-top:26px;
@@ -244,14 +245,14 @@ p{color:var(--muted)}
   flex-direction:column;
   position:relative;
   overflow:hidden;
-  background:#fff; 
+  background:#fff;
   transition:.25s;
 }
 
 .service:hover{
   transform:translateY(-5px);
   box-shadow:var(--shadow);
-  border-color:var(--blue); 
+  border-color:var(--blue);
 }
 
 .service:after{
@@ -262,7 +263,7 @@ p{color:var(--muted)}
   border-radius:50%;
   right:-75px;
   top:-75px;
-  background:rgba(25, 62, 80, 0.04); 
+  background:rgba(25, 62, 80, 0.04);
 }
 
 .service-num{
@@ -270,7 +271,7 @@ p{color:var(--muted)}
   font-weight:800;
   color:#9B9D9E;
   position:relative;
-  z-index:2; 
+  z-index:2;
   font-family:Manrope, sans-serif;
 }
 
@@ -295,15 +296,15 @@ p{color:var(--muted)}
   line-height:1.1;
   max-width:280px;
   position:relative;
-  z-index:2; 
-  color:var(--blue); 
+  z-index:2;
+  color:var(--blue);
 }
 
 .service p{
   font-size:14px;
   line-height:1.65;
   margin-top:14px;
-  max-width:320px; 
+  max-width:320px;
   color:var(--muted);
 }
 
@@ -312,7 +313,7 @@ p{color:var(--muted)}
   padding-top:24px;
   color:var(--blue);
   font-size:12px;
-  font-weight:800; 
+  font-weight:800;
   font-family:Manrope, sans-serif;
   display: inline-flex;
   align-items: center;
@@ -322,7 +323,7 @@ p{color:var(--muted)}
 
 .service:hover .service-link {
   gap: 10px;
-  color: var(--orange); 
+  color: var(--orange);
 }
 
 /* about */
@@ -480,7 +481,7 @@ p{color:var(--muted)}
   .nav-links{display:none}
   .menu{display:block}
   .nav-links.open{
-    display:flex;position:fixed;inset:82px 20px auto 20px; 
+    display:flex;position:fixed;inset:82px 20px auto 20px;
     flex-direction:column;align-items:stretch;gap:0;
     background:#fff;border:1px solid var(--line);border-radius:22px;
     padding:13px;box-shadow:var(--shadow);
@@ -508,11 +509,11 @@ p{color:var(--muted)}
   .container{width:min(calc(100% - 28px),var(--max))}
   .nav{height:72px}
   .nav-links.open{inset:72px 14px auto 14px}
-  
+
   .brand-logo-box { width: 48px; height: 48px; }
   .brand-title { font-size: 15px; }
   .brand-subtitle { font-size: 8px; }
-  
+
   .hero{padding-top:30px}
   .hero h1{font-size:49px}
   .hero-sub{font-size:16px}
