@@ -828,14 +828,22 @@ p{color:var(--muted)}
           <span>Ярославль · Фрунзенский район</span>
         </div>
       </div>
-
       <div class="contact-layout">
+        <!-- ЛЕВАЯ КОЛОНКА: ФОРМА -->
         <div class="contact-form-card">
           <div class="form-title">Расскажите о ситуации</div>
           <div class="form-subtitle">Оставьте контакты — так будет проще продолжить разговор.</div>
 
-          <!-- Для реальной отправки формы замените YOUR_FORM_ID на ID Formspree -->
-          <form action="https://formspree.io/f/mnpvaqqw" method="POST">
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <!-- ВАШ КЛЮЧ ДОСТУПА (замените на реальный) -->
+            <input type="hidden" name="access_key" value="3a112853-778f-4540-ae40-5328e29787fd">
+
+            <!-- Тема письма, которая придет Марине -->
+            <input type="hidden" name="subject" value="🌸 Новая заявка с сайта «Развитие рядом»">
+
+            <!-- Откуда пришло (для порядка) -->
+            <input type="hidden" name="from_name" value="Сайт Развитие рядом">
+
             <div class="form-row">
               <label>
                 <span>Ваше имя</span>
@@ -853,8 +861,8 @@ p{color:var(--muted)}
             </label>
 
             <label class="checkbox-label">
-              <input type="checkbox" name="consent" required>
-              <span>Я согласен(а) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a> и даю согласие на обработку моих персональных данных.</span>
+                <input type="checkbox" name="consent" required>
+                <span>Я согласен(а) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a> и даю согласие на обработку моих персональных данных.</span>
             </label>
 
             <button class="btn btn-primary form-submit" type="submit">Связаться со мной</button>
@@ -871,6 +879,7 @@ p{color:var(--muted)}
           </div>
         </div>
 
+        <!-- ПРАВАЯ КОЛОНКА: КАРТА -->
         <div class="map-card">
           <div class="map-head">
             <div>
@@ -879,14 +888,17 @@ p{color:var(--muted)}
             </div>
             <a href="https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014" target="_blank" rel="noopener">Открыть карту ↗</a>
           </div>
+
+          <!-- ИСПРАВЛЕН: закрыт тег div и iframe -->
           <div class="map-wrap">
             <iframe
-  src="https://yandex.ru/map-widget/v1/?ll=39.912917%2C57.585193&z=17&pt=39.912917,57.585193,pm2rdm"
-  title="Карта: Ярославль, улица Колмогорова, 14"
-  loading="lazy"
-  allowfullscreen>
-</iframe>
+              src="https://yandex.ru/map-widget/v1/?ll=39.912917%2C57.585193&z=17&pt=39.912917,57.585193,pm2rdm"
+              title="Карта: Ярославль, улица Колмогорова, 14"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
           </div>
+
           <div class="map-footer">
             <span>Студия дополнительного образования «Развитие рядом»</span>
             <a href="tel:+79103759192">Позвонить →</a>
