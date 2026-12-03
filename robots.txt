@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://senku29-beep.github.io/razvitie-ryadom/sitemap.xml
