@@ -550,24 +550,25 @@ p{color:var(--muted)}
 /* Стили для галочки согласия */
 .checkbox-label {
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: flex-start; /* Выравниваем по верхнему краю */
+    gap: 12px; /* Расстояние между галочкой и текстом */
     cursor: pointer;
-    margin-top: 5px;
-    margin-bottom: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
+/* Сама галочка (квадратик) */
 .checkbox-label input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
+    width: 20px;  /* Чуть увеличили для удобства */
+    height: 20px;
     border: 1px solid #DAD9D4;
     border-radius: 4px;
     background: #fff;
     cursor: pointer;
-    flex-shrink: 0;
-    margin-top: 2px;
+    flex-shrink: 0; /* ЗАПРЕЩАЕМ галочке сжиматься */
+    margin-top: 2px; /* Небольшой сдвиг вниз, чтобы выровнять с первой строкой текста */
     position: relative;
     transition: 0.2s;
 }
@@ -584,20 +585,26 @@ p{color:var(--muted)}
     left: 50%;
     transform: translate(-50%, -50%);
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
 }
 
+/* Текст рядом с галочкой */
 .checkbox-label span {
-    font-size: 11px;
+    font-family: Manrope, sans-serif; /* Вернули правильный шрифт */
+    font-size: 11px; /* Сделали текст мелким */
     color: var(--muted);
     line-height: 1.4;
-    font-family: Manrope, sans-serif;
+    font-weight: 400; /* Убрали жирность */
+    text-transform: none; /* Убрали капс, чтобы текст не орал */
+    letter-spacing: 0; /* Убрали разрядку */
 }
 
+/* Ссылка внутри текста */
 .checkbox-label a {
     color: var(--blue);
     text-decoration: underline;
+    font-weight: 600;
 }
 
 .checkbox-label a:hover {
