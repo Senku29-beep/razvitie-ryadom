@@ -546,6 +546,64 @@ p{color:var(--muted)}
   .footer-row{display:block}
   .footer-row div+div{margin-top:7px}
 }
+
+/* Стили для галочки согласия */
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #DAD9D4;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.checkbox-label span {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+    font-family: Manrope, sans-serif;
+}
+
+.checkbox-label a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+.checkbox-label a:hover {
+    color: var(--orange);
+}
+
 </style>
 </head>
 
@@ -779,6 +837,11 @@ p{color:var(--muted)}
             <label>
               <span>Сообщение</span>
               <textarea name="message" rows="5" placeholder="Возраст ребёнка и что вас беспокоит" required></textarea>
+            </label>
+
+            <label class="checkbox-label">
+              <input type="checkbox" name="consent" required>
+              <span>Я согласен(а) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a> и даю согласие на обработку моих персональных данных.</span>
             </label>
 
             <button class="btn btn-primary form-submit" type="submit">Связаться со мной</button>
