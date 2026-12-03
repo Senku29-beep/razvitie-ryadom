@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - name: "main"
+        label: "Главная страница"
+        file: "data/content.json"
+        fields:
+          - label: "Первый экран"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Заголовок", name: "title", widget: "string"}
+              - {label: "Подзаголовок", name: "subtitle", widget: "text"}
+          - label: "Услуги"
+            name: "services"
+            widget: "list"
+            fields:
+              - {label: "Название", name: "title", widget: "string"}
+              - {label: "Описание", name: "description", widget: "text"}
