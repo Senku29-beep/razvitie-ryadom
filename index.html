@@ -547,28 +547,32 @@ p{color:var(--muted)}
   .footer-row div+div{margin-top:7px}
 }
 
-/* Стили для галочки согласия */
+/* Обертка для галочки и текста */
 .checkbox-label {
-    display: flex;
-    align-items: flex-start; /* Выравниваем по верхнему краю */
-    gap: 12px; /* Расстояние между галочкой и текстом */
+    display: flex !important; /* Принудительно делаем флекс-контейнером */
+    flex-direction: row !important; /* Строго в строку */
+    align-items: flex-start !important; /* Выравниваем по верхнему краю */
+    justify-content: flex-start !important;
+    gap: 12px !important; /* Отступ между ними */
     cursor: pointer;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: 100%;
 }
 
-/* Сама галочка (квадратик) */
+/* Сам квадратик */
 .checkbox-label input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 20px;  /* Чуть увеличили для удобства */
-    height: 20px;
+    width: 20px !important;
+    height: 20px !important;
     border: 1px solid #DAD9D4;
     border-radius: 4px;
     background: #fff;
     cursor: pointer;
-    flex-shrink: 0; /* ЗАПРЕЩАЕМ галочке сжиматься */
-    margin-top: 2px; /* Небольшой сдвиг вниз, чтобы выровнять с первой строкой текста */
+    flex-shrink: 0 !important; /* Запрещаем сжиматься */
+    margin: 2px 0 0 0 !important; /* Убираем лишние отступы */
+    padding: 0 !important;
     position: relative;
     transition: 0.2s;
 }
@@ -589,26 +593,28 @@ p{color:var(--muted)}
     font-weight: bold;
 }
 
-/* Текст рядом с галочкой */
+/* Текст */
 .checkbox-label span {
-    font-family: Manrope, sans-serif; /* Вернули правильный шрифт */
-    font-size: 11px; /* Сделали текст мелким */
-    color: var(--muted);
-    line-height: 1.4;
-    font-weight: 400; /* Убрали жирность */
-    text-transform: none; /* Убрали капс, чтобы текст не орал */
-    letter-spacing: 0; /* Убрали разрядку */
+    font-family: Manrope, sans-serif !important;
+    font-size: 11px !important;
+    color: var(--muted) !important;
+    line-height: 1.4 !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    display: inline-block;
+    max-width: 100%;
 }
 
-/* Ссылка внутри текста */
+/* Ссылка */
 .checkbox-label a {
-    color: var(--blue);
-    text-decoration: underline;
-    font-weight: 600;
+    color: var(--blue) !important;
+    text-decoration: underline !important;
+    font-weight: 600 !important;
 }
 
 .checkbox-label a:hover {
-    color: var(--orange);
+    color: var(--orange) !important;
 }
 
 </style>
