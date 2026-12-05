@@ -19,9 +19,46 @@ collections:
             fields:
               - {label: "Заголовок", name: "title", widget: "string"}
               - {label: "Подзаголовок", name: "subtitle", widget: "text"}
+              - {label: "Текст кнопки", name: "button", widget: "string"}
+          - label: "Цифры (Опыт)"
+            name: "stats"
+            widget: "object"
+            fields:
+              - {label: "Цифра 1", name: "stat1_num", widget: "string"}
+              - {label: "Текст 1", name: "stat1_text", widget: "string"}
+              - {label: "Цифра 2", name: "stat2_num", widget: "string"}
+              - {label: "Текст 2", name: "stat2_text", widget: "string"}
+              - {label: "Цифра 3", name: "stat3_num", widget: "string"}
+              - {label: "Текст 3", name: "stat3_text", widget: "string"}
+          - label: "О руководителе"
+            name: "about"
+            widget: "object"
+            fields:
+              - {label: "Заголовок", name: "title", widget: "string"}
+              - {label: "Текст", name: "text", widget: "text"}
+              - {label: "Факт 1 (Заголовок)", name: "fact1_title", widget: "string"}
+              - {label: "Факт 1 (Текст)", name: "fact1_text", widget: "string"}
+              - {label: "Факт 2 (Заголовок)", name: "fact2_title", widget: "string"}
+              - {label: "Факт 2 (Текст)", name: "fact2_text", widget: "string"}
+          - label: "Наш подход"
+            name: "approach"
+            widget: "object"
+            fields:
+              - {label: "Цитата", name: "title", widget: "string"}
+              - {label: "Текст", name: "text", widget: "text"}
+              - {label: "Пункт 1", name: "point1", widget: "string"}
+              - {label: "Пункт 2", name: "point2", widget: "string"}
+              - {label: "Пункт 3", name: "point3", widget: "string"}
           - label: "Услуги"
             name: "services"
             widget: "list"
             fields:
               - {label: "Название", name: "title", widget: "string"}
               - {label: "Описание", name: "description", widget: "text"}
+              - {label: "Текст ссылки", name: "link_text", widget: "string"}
+          - label: "Отзывы"
+            name: "reviews"
+            widget: "list"
+            fields:
+              - {label: "Текст отзыва", name: "text", widget: "text"}
+              - {label: "Автор", name: "author", widget: "string"}
