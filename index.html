@@ -8,6 +8,16 @@
 <meta name="theme-color" content="#193E50">
 <title>Развитие рядом — студия дополнительного образования</title>
 
+<!-- Open Graph -->
+<meta property="og:title" content="Развитие рядом — подготовка к школе в Ярославле">
+<meta property="og:description" content="Занятия для детей 5-7 лет, диагностика и поддержка нейропсихолога.">
+<meta property="og:image" content="https://senku29-beep.github.io/razvitie-ryadom/Marina.jpg">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
 
@@ -66,7 +76,6 @@ p{color:var(--muted)}
 }
 .brand{display:flex;align-items:center;gap:16px}
 
-/* --- ИДЕАЛЬНЫЙ БЛОК ЛОГОТИПА --- */
 .brand-logo-box {
     width: 60px;
     height: 60px;
@@ -74,13 +83,12 @@ p{color:var(--muted)}
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(25, 62, 80, 0.15);
-    background-color: var(--orange); /* Подложка на случай, если фото с прозрачностью */
+    background-color: var(--orange);
 }
 
 .brand-logo-img {
     width: 100%;
     height: 100%;
-    /* Заполняем квадрат, сохраняя пропорции. Центрируем. */
     object-fit: cover;
     object-position: center;
 }
@@ -109,7 +117,6 @@ p{color:var(--muted)}
     letter-spacing: 0.1em;
     margin-top: 4px;
 }
-/* ---------------------------------- */
 
 .nav-links{display:flex;align-items:center;gap:29px}
 .nav-links a{
@@ -143,10 +150,10 @@ p{color:var(--muted)}
   line-height:1.05;margin-top:21px;max-width:690px;
 }
 .hero h1 em {
-  font-family: inherit; /* Наследует Playfair Display */
-  font-style: normal; /* Убирает курсив */
-  font-weight: 700; /* Тот же вес, что и у остального заголовка */
-  color: var(--blue); /* Оставляем синий цвет, чтобы слово выделялось только цветом */
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--blue);
 }
 .hero-sub{
   max-width:540px;font-size:18px;line-height:1.7;margin-top:26px;
@@ -476,6 +483,73 @@ p{color:var(--muted)}
 .footer{padding:25px 0 40px;color:#8A8D8E;font-size:10px; font-family:Manrope, sans-serif;}
 .footer-row{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px}
 
+/* checkbox */
+.checkbox-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px !important;
+    height: 20px !important;
+    border: 1px solid #DAD9D4;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0 !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 !important;
+    position: relative;
+    transition: 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.checkbox-label span {
+    font-family: Manrope, sans-serif !important;
+    font-size: 11px !important;
+    color: var(--muted) !important;
+    line-height: 1.4 !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.checkbox-label a {
+    color: var(--blue) !important;
+    text-decoration: underline !important;
+    font-weight: 600 !important;
+}
+
+.checkbox-label a:hover {
+    color: var(--orange) !important;
+}
+
 /* mobile */
 @media(max-width:900px){
   .nav-links{display:none}
@@ -546,77 +620,6 @@ p{color:var(--muted)}
   .footer-row{display:block}
   .footer-row div+div{margin-top:7px}
 }
-
-/* Обертка для галочки и текста */
-.checkbox-label {
-    display: flex !important; /* Принудительно делаем флекс-контейнером */
-    flex-direction: row !important; /* Строго в строку */
-    align-items: flex-start !important; /* Выравниваем по верхнему краю */
-    justify-content: flex-start !important;
-    gap: 12px !important; /* Отступ между ними */
-    cursor: pointer;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    width: 100%;
-}
-
-/* Сам квадратик */
-.checkbox-label input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 20px !important;
-    height: 20px !important;
-    border: 1px solid #DAD9D4;
-    border-radius: 4px;
-    background: #fff;
-    cursor: pointer;
-    flex-shrink: 0 !important; /* Запрещаем сжиматься */
-    margin: 2px 0 0 0 !important; /* Убираем лишние отступы */
-    padding: 0 !important;
-    position: relative;
-    transition: 0.2s;
-}
-
-.checkbox-label input[type="checkbox"]:checked {
-    background: var(--orange);
-    border-color: var(--orange);
-}
-
-.checkbox-label input[type="checkbox"]:checked::after {
-    content: '✓';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #fff;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* Текст */
-.checkbox-label span {
-    font-family: Manrope, sans-serif !important;
-    font-size: 11px !important;
-    color: var(--muted) !important;
-    line-height: 1.4 !important;
-    font-weight: 400 !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
-    display: inline-block;
-    max-width: 100%;
-}
-
-/* Ссылка */
-.checkbox-label a {
-    color: var(--blue) !important;
-    text-decoration: underline !important;
-    font-weight: 600 !important;
-}
-
-.checkbox-label a:hover {
-    color: var(--orange) !important;
-}
-
 </style>
 </head>
 
@@ -624,15 +627,14 @@ p{color:var(--muted)}
 <header class="header">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="Развитие рядом">
-  <div class="brand-logo-box">
-    <img src="logo.jpg" alt="Логотип" class="brand-logo-img">
-  </div>
-
-  <div class="brand-text-box">
-    <span class="brand-title">РАЗВИТИЕ РЯДОМ</span>
-    <span class="brand-subtitle">Студия дополнительного образования</span>
-  </div>
-</a>
+      <div class="brand-logo-box">
+        <img src="logo.jpg" alt="Логотип" class="brand-logo-img">
+      </div>
+      <div class="brand-text-box">
+        <span class="brand-title">РАЗВИТИЕ РЯДОМ</span>
+        <span class="brand-subtitle">Студия дополнительного образования</span>
+      </div>
+    </a>
 
     <nav class="nav-links" id="nav">
       <a href="#services">Направления</a>
@@ -652,16 +654,15 @@ p{color:var(--muted)}
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="kicker">Ярославль · Фрунзенский район</div>
-        <h1>К школе — с подготовкой.<br>В учёбе — с <em>поддержкой.</em></h1>
-        <p class="hero-sub">Занятия для детей, поддержка родителей. Помогаем ребёнку освоить новые знания, развивать самостоятельность и учиться в своём темпе.</p>
+        <h1 id="hero-title">К школе — с подготовкой.<br>В учёбе — с <em>поддержкой.</em></h1>
+        <p class="hero-sub" id="hero-subtitle">Занятия для детей, поддержка родителей. Помогаем ребёнку освоить новые знания, развивать самостоятельность и учиться в своём темпе.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contacts">Подобрать занятия для ребёнка</a>
+          <a class="btn btn-primary" id="hero-btn" href="#contacts">Подобрать занятия для ребёнка</a>
           <a class="btn btn-light" href="#services">Посмотреть направления</a>
         </div>
       </div>
 
       <div class="hero-visual" aria-label="Фотография руководителя студии">
-        <!-- Здесь можно заменить визуальный блок на реальную фотографию Марины -->
         <div class="hero-frame">
           <div class="portrait-card"></div>
           <div class="portrait-label">
@@ -669,17 +670,17 @@ p{color:var(--muted)}
             <span>Учитель · педагог-нейропсихолог</span>
           </div>
         </div>
-        <div class="float-note"><b>17+</b>лет практики с детьми</div>
-        <div class="float-badge"><div><span>500+</span>учеников</div></div>
+        <div class="float-note"><b id="stat1-num">17+</b><span id="stat1-text">лет практики с детьми</span></div>
+        <div class="float-badge"><div><span id="stat2-num">500+</span><span id="stat2-text">учеников</span></div></div>
       </div>
     </div>
   </section>
 
   <div class="trust">
     <div class="container trust-grid">
-      <div class="trust-item"><strong>17+</strong><span>лет практики с детьми</span></div>
-      <div class="trust-item"><strong>500+</strong><span>учеников</span></div>
-      <div class="trust-item"><strong>20 000+</strong><span>проведённых занятий</span></div>
+      <div class="trust-item"><strong id="trust-stat1">17+</strong><span id="trust-text1">лет практики с детьми</span></div>
+      <div class="trust-item"><strong id="trust-stat2">500+</strong><span id="trust-text2">учеников</span></div>
+      <div class="trust-item"><strong id="trust-stat3">20 000+</strong><span id="trust-text3">проведённых занятий</span></div>
     </div>
   </div>
 
@@ -693,30 +694,8 @@ p{color:var(--muted)}
         <p>Работаем не только с навыками, но и с тем, что стоит за трудностями ребёнка.</p>
       </div>
 
-      <div class="service-grid">
-        <article class="service">
-          <span class="service-num">01</span>
-          <div class="service-icon">↗</div>
-          <h3>Готовимся к школе</h3>
-          <p>Занятия для детей 5–7 лет. Чтобы ребёнку было легче в первом классе и он постепенно привыкал учиться самостоятельно.</p>
-          <a class="service-link" href="#contacts">Узнать подробнее →</a>
-        </article>
-
-        <article class="service">
-          <span class="service-num">02</span>
-          <div class="service-icon">⌕</div>
-          <h3>Понимаем трудности ребёнка</h3>
-          <p>Диагностика готовности к школе и трудностей в обучении. Разбираемся, почему ребёнку трудно и как ему помочь.</p>
-          <a class="service-link" href="#contacts">Обсудить ситуацию →</a>
-        </article>
-
-        <article class="service">
-          <span class="service-num">03</span>
-          <div class="service-icon">♡</div>
-          <h3>Поддерживаем родителей</h3>
-          <p>Консультации и встречи для родителей. Понятные и выполнимые решения для повседневной жизни.</p>
-          <a class="service-link" href="#contacts">Задать вопрос →</a>
-        </article>
+      <div class="service-grid" id="services-container">
+        <!-- Сюда будут вставляться карточки из JSON -->
       </div>
     </div>
   </section>
@@ -724,7 +703,6 @@ p{color:var(--muted)}
   <section class="section about" id="about">
     <div class="container about-grid">
       <div class="about-photo">
-        <!-- Заменить на реальную профессиональную фотографию -->
         <div class="about-person"></div>
         <div class="about-tag">
           <strong>Марина Алексеева</strong>
@@ -734,12 +712,12 @@ p{color:var(--muted)}
 
       <div class="about-copy">
         <div class="kicker">О руководителе студии</div>
-        <h2>Развитие рядом — это про ребёнка, а не только про результат</h2>
-        <p class="intro">Помогаю детям осваивать новые знания, развивать внимание, память, мышление и самостоятельность. Важно увидеть, что именно мешает ребёнку учиться, и подобрать понятный путь поддержки.</p>
+        <h2 id="about-title">Развитие рядом — это про ребёнка, а не только про результат</h2>
+        <p class="intro" id="about-text">Помогаю детям осваивать новые знания...</p>
 
         <div class="facts">
-          <div class="fact"><b>Образование</b><span>Сведения об образовании и специализации</span></div>
-          <div class="fact"><b>Опыт</b><span>17+ лет практики с детьми</span></div>
+          <div class="fact"><b id="fact1-title">Образование</b><span id="fact1-text">Сведения об образовании и специализации</span></div>
+          <div class="fact"><b id="fact2-title">Опыт</b><span id="fact2-text">17+ лет практики с детьми</span></div>
         </div>
       </div>
     </div>
@@ -749,14 +727,14 @@ p{color:var(--muted)}
     <div class="container approach-grid">
       <div>
         <div class="kicker" style="color:#fff">Наш подход</div>
-        <h2>«Не просто научить читать, писать и считать, а <em>учить учиться.</em>»</h2>
+        <h2 id="approach-title">«Не просто научить читать, писать и считать, а учить учиться.»</h2>
       </div>
       <div class="approach-copy">
-        <p>Очные занятия проходят в мини-группах по 4–6 детей. Каждый ребёнок получает внимание, поддержку и возможность двигаться в своём темпе.</p>
+        <p id="approach-text">Очные занятия проходят в мини-группах по 4–6 детей...</p>
         <div class="points">
-          <div class="point"><i>✓</i><span>Внимание к индивидуальным особенностям ребёнка</span></div>
-          <div class="point"><i>✓</i><span>Развитие внимания, памяти, мышления и самостоятельности</span></div>
-          <div class="point"><i>✓</i><span>Понятные задания и поддержка в процессе обучения</span></div>
+          <div class="point"><i>✓</i><span id="approach-point1">Внимание к индивидуальным особенностям ребёнка</span></div>
+          <div class="point"><i>✓</i><span id="approach-point2">Развитие внимания, памяти, мышления и самостоятельности</span></div>
+          <div class="point"><i>✓</i><span id="approach-point3">Понятные задания и поддержка в процессе обучения</span></div>
         </div>
       </div>
     </div>
@@ -773,7 +751,6 @@ p{color:var(--muted)}
       </div>
 
       <div class="gallery-grid">
-        <!-- После получения оригинальных фотографий замените фоновые блоки на img -->
         <div class="gallery-tile"><span>Занятия по чтению</span></div>
         <div class="gallery-tile"><span>Письмо и подготовка руки</span></div>
         <div class="gallery-tile"><span>Счёт и логические задания</span></div>
@@ -795,22 +772,8 @@ p{color:var(--muted)}
         <p>В этот блок можно перенести реальные отзывы из сообщества студии, сохранив их смысл и получив необходимые согласия.</p>
       </div>
 
-      <div class="review-grid">
-        <article class="review">
-          <div class="stars">★★★★★</div>
-          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
-          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
-        </article>
-        <article class="review">
-          <div class="stars">★★★★★</div>
-          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
-          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
-        </article>
-        <article class="review">
-          <div class="stars">★★★★★</div>
-          <p>Здесь будет размещён реальный отзыв родителя из сообщества «Развитие рядом».</p>
-          <div class="review-author">Имя родителя · источник: ВКонтакте</div>
-        </article>
+      <div class="review-grid" id="reviews-container">
+        <!-- Сюда будут вставляться отзывы из JSON -->
       </div>
     </div>
   </section>
@@ -835,13 +798,8 @@ p{color:var(--muted)}
           <div class="form-subtitle">Оставьте контакты — так будет проще продолжить разговор.</div>
 
           <form action="https://api.web3forms.com/submit" method="POST">
-            <!-- ВАШ КЛЮЧ ДОСТУПА (замените на реальный) -->
             <input type="hidden" name="access_key" value="3a112853-778f-4540-ae40-5328e29787fd">
-
-            <!-- Тема письма, которая придет Марине -->
             <input type="hidden" name="subject" value="🌸 Новая заявка с сайта «Развитие рядом»">
-
-            <!-- Откуда пришло (для порядка) -->
             <input type="hidden" name="from_name" value="Сайт Развитие рядом">
 
             <div class="form-row">
@@ -889,7 +847,6 @@ p{color:var(--muted)}
             <a href="https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014" target="_blank" rel="noopener">Открыть карту ↗</a>
           </div>
 
-          <!-- ИСПРАВЛЕН: закрыт тег div и iframe -->
           <div class="map-wrap">
             <iframe
               src="https://yandex.ru/map-widget/v1/?ll=39.912917%2C57.585193&z=17&pt=39.912917,57.585193,pm2rdm"
@@ -915,6 +872,78 @@ p{color:var(--muted)}
     <div>Ярославль · ул. Колмогорова, 14</div>
   </div>
 </footer>
+
+<!-- СКРИПТ ДЛЯ ЗАГРУЗКИ ДАННЫХ ИЗ JSON -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('data/content.json')
+      .then(response => response.json())
+      .then(data => {
+        // HERO
+        document.getElementById('hero-title').innerHTML = data.hero.title.replace('поддержкой', '<em>поддержкой</em>');
+        document.getElementById('hero-subtitle').innerText = data.hero.subtitle;
+        document.getElementById('hero-btn').innerText = data.hero.button;
+
+        // STATS
+        document.getElementById('stat1-num').innerText = data.stats.stat1_num;
+        document.getElementById('stat1-text').innerText = data.stats.stat1_text;
+        document.getElementById('stat2-num').innerText = data.stats.stat2_num;
+        document.getElementById('stat2-text').innerText = data.stats.stat2_text;
+        document.getElementById('trust-stat1').innerText = data.stats.stat1_num;
+        document.getElementById('trust-text1').innerText = data.stats.stat1_text;
+        document.getElementById('trust-stat2').innerText = data.stats.stat2_num;
+        document.getElementById('trust-text2').innerText = data.stats.stat2_text;
+        document.getElementById('trust-stat3').innerText = data.stats.stat3_num;
+        document.getElementById('trust-text3').innerText = data.stats.stat3_text;
+
+        // ABOUT
+        document.getElementById('about-title').innerText = data.about.title;
+        document.getElementById('about-text').innerText = data.about.text;
+        document.getElementById('fact1-title').innerText = data.about.fact1_title;
+        document.getElementById('fact1-text').innerText = data.about.fact1_text;
+        document.getElementById('fact2-title').innerText = data.about.fact2_title;
+        document.getElementById('fact2-text').innerText = data.about.fact2_text;
+
+        // APPROACH
+        document.getElementById('approach-title').innerHTML = data.approach.title.replace('учить учиться', '<em>учить учиться</em>');
+        document.getElementById('approach-text').innerText = data.approach.text;
+        document.getElementById('approach-point1').innerText = data.approach.point1;
+        document.getElementById('approach-point2').innerText = data.approach.point2;
+        document.getElementById('approach-point3').innerText = data.approach.point3;
+
+        // SERVICES
+        const servicesContainer = document.getElementById('services-container');
+        servicesContainer.innerHTML = '';
+        data.services.forEach((service, index) => {
+          const card = document.createElement('article');
+          card.className = 'service';
+          card.innerHTML = `
+            <span class="service-num">0${index + 1}</span>
+            <div class="service-icon">↗</div>
+            <h3>${service.title}</h3>
+            <p>${service.description}</p>
+            <a class="service-link" href="#contacts">${service.link_text}</a>
+          `;
+          servicesContainer.appendChild(card);
+        });
+
+        // REVIEWS
+        const reviewsContainer = document.getElementById('reviews-container');
+        reviewsContainer.innerHTML = '';
+        data.reviews.forEach(review => {
+          const card = document.createElement('article');
+          card.className = 'review';
+          card.innerHTML = `
+            <div class="stars">★★★★★</div>
+            <p>${review.text}</p>
+            <div class="review-author">${review.author}</div>
+          `;
+          reviewsContainer.appendChild(card);
+        });
+      })
+      .catch(error => console.error('Ошибка загрузки JSON:', error));
+  });
+</script>
 
 <script>
 const menu = document.getElementById('menu');
