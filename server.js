@@ -170,6 +170,28 @@ function validateAndSanitizeContent(body) {
     next.hero.photo = sanitizeSafeUrl(next.hero.photo);
   }
 
+  if (next.servicesSection && typeof next.servicesSection === 'object') {
+    next.servicesSection = {
+      kicker: String(next.servicesSection.kicker || '').trim(),
+      title: String(next.servicesSection.title || '').trim(),
+      subtitle: String(next.servicesSection.subtitle || '').trim(),
+    };
+  }
+
+  if (Array.isArray(next.services)) {
+    next.services = next.services
+      .filter((item) => item && typeof item === 'object' && isSafeString(item.title, 200))
+      .map((item) => ({
+        icon: ['arrow', 'chat', 'heart'].includes(item.icon) ? item.icon : 'arrow',
+        format: String(item.format || '').trim(),
+        title: String(item.title || '').trim(),
+        description: String(item.description || '').trim(),
+        schedule: String(item.schedule || '').trim(),
+        price: String(item.price || '').trim(),
+        link_text: String(item.link_text || 'Узнать подробнее').trim(),
+      }));
+  }
+
   if (next.about && typeof next.about === 'object') {
     next.about.photo = sanitizeSafeUrl(next.about.photo);
   }
@@ -196,13 +218,28 @@ function validateAndSanitizeContent(body) {
   if (!Array.isArray(next.customSections)) next.customSections = [];
   next.customSections = next.customSections
     .filter((item) => item && typeof item === 'object' && isSafeString(item.title, 200))
-    .map((item) => ({
-      kicker: String(item.kicker || '').trim(),
-      title: String(item.title || '').trim(),
-      text: String(item.text || '').trim(),
-      ctaText: String(item.ctaText || '').trim(),
-      ctaHref: sanitizeSafeUrl(item.ctaHref || '#contacts') || '#contacts',
-    }));
+    .map((item) => {
+      const type = item.type === 'photos' ? 'photos' : 'info';
+      const photos = Array.isArray(item.photos)
+        ? item.photos
+            .filter((p) => p && typeof p === 'object')
+            .map((p) => ({
+              title: String(p.title || '').trim(),
+              category: String(p.category || '').trim(),
+              image: sanitizeSafeUrl(p.image || ''),
+              alt: String(p.alt || p.title || '').trim(),
+            }))
+        : [];
+      return {
+        type,
+        kicker: String(item.kicker || '').trim(),
+        title: String(item.title || '').trim(),
+        text: String(item.text || '').trim(),
+        ctaText: String(item.ctaText || '').trim(),
+        ctaHref: sanitizeSafeUrl(item.ctaHref || '#contacts') || '#contacts',
+        photos,
+      };
+    });
 
   if (next.contactsSection && typeof next.contactsSection === 'object') {
     next.contactsSection.mapUrl = sanitizeSafeUrl(next.contactsSection.mapUrl);
