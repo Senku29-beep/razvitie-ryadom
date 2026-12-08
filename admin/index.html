@@ -246,6 +246,39 @@ h1,h2{
   font-size:12px;
   color:var(--muted);
 }
+.check-inline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:var(--body);
+  cursor:pointer;
+}
+.check-inline input{
+  width:16px;
+  height:16px;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+.help-box{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  padding:12px 14px;
+  font-size:12px;
+  color:var(--body);
+}
+.help-box summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--blue);
+}
+.help-box ol{
+  margin:10px 0 0;
+  padding-left:18px;
+  display:grid;
+  gap:6px;
+}
 
 .item-card{
   border:1px solid var(--line);
@@ -408,11 +441,21 @@ h1,h2{
       </div>
     </div>
     <h1 id="auth-title">Вход в редактор</h1>
-    <p id="auth-desc">Введите пароль, чтобы редактировать тексты, цены, расписание и фотографии на сайте.</p>
+    <p id="auth-desc">Введите пароль, чтобы редактировать тексты и фотографии на сайте.</p>
 
     <div class="notice err hidden" id="auth-error"></div>
 
     <form id="auth-form" class="fields">
+      <div class="fields hidden" id="gh-fields">
+        <div class="field">
+          <label for="gh-repo">Репозиторий GitHub (владелец/название)</label>
+          <input type="text" id="gh-repo" placeholder="username/razvitie-ryadom" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="gh-branch">Ветка</label>
+          <input type="text" id="gh-branch" value="main" placeholder="main" autocomplete="off">
+        </div>
+      </div>
       <div class="field">
         <label for="auth-password" id="auth-password-label">Пароль</label>
         <input type="password" id="auth-password" autocomplete="current-password" minlength="6" required>
@@ -421,8 +464,21 @@ h1,h2{
         <label for="auth-password-confirm">Повторите пароль</label>
         <input type="password" id="auth-password-confirm" autocomplete="new-password" minlength="6">
       </div>
+      <label class="check-inline hidden" id="gh-remember-wrap">
+        <input type="checkbox" id="gh-remember">
+        <span>Запомнить токен в этом браузере</span>
+      </label>
       <button type="submit" class="btn btn-primary" id="auth-submit-btn">Войти в редактор</button>
       <a href="../" class="btn btn-secondary">Вернуться на сайт</a>
+      <details class="help-box hidden" id="gh-help">
+        <summary>Как получить токен доступа в GitHub (1 минута)</summary>
+        <ol>
+          <li>Откройте GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+          <li>Нажмите Generate new token, выберите нужный репозиторий.</li>
+          <li>В разделе Repository permissions выберите <strong>Contents: Read and write</strong>.</li>
+          <li>Скопируйте полученный токен и вставьте его сюда — изменения будут сразу сохраняться на GitHub Pages.</li>
+        </ol>
+      </details>
     </form>
   </div>
 </div>
@@ -453,12 +509,21 @@ h1,h2{
 
 <script>
 (function() {
+  let backendMode = 'server'; // 'server' | 'github'
   let authToken = null;
   let needsSetup = false;
   let envConfigured = false;
   let siteData = null;
   let activeTab = 'hero';
   let hasUnsaved = false;
+
+  let ghRepoSlug = '';
+  let ghBranch = 'main';
+  let githubFileSha = '';
+  const localPreviewMap = new Map();
+
+  const GH_CONFIG_KEY = 'rr_gh_config_v1';
+  const GH_TOKEN_KEY = 'rr_gh_token_v1';
 
   const TABS = [
     { id: 'hero', label: 'Первый экран и контакты' },
@@ -468,7 +533,7 @@ h1,h2{
     { id: 'gallery', label: 'Фотографии занятий' },
     { id: 'reviews', label: 'Отзывы родителей' },
     { id: 'custom', label: 'Дополнительные разделы' },
-    { id: 'security', label: 'Пароль доступа' },
+    { id: 'security', label: 'Доступ к редактору' },
   ];
 
   const authScreen = document.getElementById('auth-screen');
@@ -508,6 +573,9 @@ h1,h2{
     if (typeof url !== 'string') return '';
     const trimmed = url.trim();
     if (!trimmed) return '';
+    if (localPreviewMap.has(trimmed)) {
+      return localPreviewMap.get(trimmed);
+    }
     const lower = trimmed.toLowerCase();
     if (lower.startsWith('javascript:') || lower.startsWith('data:') || lower.startsWith('vbscript:')) {
       return '';
@@ -518,39 +586,225 @@ h1,h2{
     return '../' + trimmed;
   }
 
-  async function initAuth() {
-    try {
-      const res = await fetch('/api/admin/status');
-      const info = await res.json();
-      needsSetup = Boolean(info.needsSetup);
-      envConfigured = Boolean(info.envConfigured);
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function detectRepoFromLocation() {
+    const host = window.location.hostname.toLowerCase();
+    if (!host.endsWith('.github.io')) return '';
+    const owner = host.slice(0, -'.github.io'.length);
+    if (!owner) return '';
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (parts.length > 0 && parts[0].toLowerCase() !== 'admin') {
+      return owner + '/' + parts[0];
+    }
+    return owner + '/' + owner + '.github.io';
+  }
+
+  function encodeRepoPath(repoPath) {
+    return repoPath.split('/').map(encodeURIComponent).join('/');
+  }
+
+  async function ghApi(repoPath, options = {}) {
+    const parts = ghRepoSlug.split('/').map(s => s.trim()).filter(Boolean);
+    if (parts.length !== 2) {
+      throw new Error('Укажите репозиторий в формате владелец/название');
+    }
+    const base = 'https://api.github.com/repos/' + encodeURIComponent(parts[0]) + '/' + encodeURIComponent(parts[1]);
+    const url = repoPath ? base + '/' + repoPath : base;
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        Authorization: 'Bearer ' + authToken,
+        ...(options.headers || {}),
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.message || 'Ошибка GitHub API (' + res.status + ')');
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function configureAuthUiForMode() {
+    const ghFields = document.getElementById('gh-fields');
+    const ghRememberWrap = document.getElementById('gh-remember-wrap');
+    const ghHelp = document.getElementById('gh-help');
+    const confirmWrap = document.getElementById('auth-confirm-wrap');
+    const passInput = document.getElementById('auth-password');
+
+    if (backendMode === 'github') {
+      ghFields.classList.remove('hidden');
+      ghRememberWrap.classList.remove('hidden');
+      ghHelp.classList.remove('hidden');
+      confirmWrap.classList.add('hidden');
+      document.getElementById('auth-title').textContent = 'Вход через GitHub';
+      document.getElementById('auth-desc').textContent = 'Редактор работает напрямую с вашим репозиторием на GitHub Pages. Изменения сразу сохраняются в файл сайта.';
+      document.getElementById('auth-password-label').textContent = 'Токен доступа GitHub (PAT)';
+      passInput.placeholder = 'github_pat_... или ghp_...';
+      passInput.autocomplete = 'off';
+      document.getElementById('auth-submit-btn').textContent = 'Войти и открыть редактор';
+
+      let savedCfg = null;
+      try {
+        savedCfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || 'null');
+      } catch {
+        savedCfg = null;
+      }
+      const detected = detectRepoFromLocation();
+      document.getElementById('gh-repo').value = (savedCfg && savedCfg.repoSlug) || detected || '';
+      document.getElementById('gh-branch').value = (savedCfg && savedCfg.branch) || 'main';
+    } else {
+      ghFields.classList.add('hidden');
+      ghRememberWrap.classList.add('hidden');
+      ghHelp.classList.add('hidden');
+      passInput.placeholder = '';
       if (needsSetup) {
         document.getElementById('auth-title').textContent = 'Первый вход: задайте пароль';
         document.getElementById('auth-desc').textContent = 'Придумайте пароль для входа в редактор (минимум 6 символов). По нему вы сможете менять сайт в любое время.';
         document.getElementById('auth-password-label').textContent = 'Новый пароль';
-        document.getElementById('auth-password').autocomplete = 'new-password';
-        document.getElementById('auth-confirm-wrap').classList.remove('hidden');
+        passInput.autocomplete = 'new-password';
+        confirmWrap.classList.remove('hidden');
         document.getElementById('auth-submit-btn').textContent = 'Сохранить пароль и войти';
+      } else {
+        document.getElementById('auth-title').textContent = 'Вход в редактор';
+        document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты и фотографии на сайте.';
+        document.getElementById('auth-password-label').textContent = 'Пароль';
+        passInput.autocomplete = 'current-password';
+        confirmWrap.classList.add('hidden');
+        document.getElementById('auth-submit-btn').textContent = 'Войти в редактор';
+      }
+    }
+  }
+
+  async function initAuth() {
+    if (window.location.protocol !== 'file:') {
+      try {
+        const res = await fetch('../api/admin/status', { cache: 'no-store' });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && ct.includes('application/json')) {
+          const info = await res.json();
+          if (typeof info.needsSetup === 'boolean') {
+            backendMode = 'server';
+            needsSetup = Boolean(info.needsSetup);
+            envConfigured = Boolean(info.envConfigured);
+            configureAuthUiForMode();
+            return;
+          }
+        }
+      } catch {
+        // Fallback to GitHub Pages mode
+      }
+    }
+
+    backendMode = 'github';
+    configureAuthUiForMode();
+
+    try {
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
+      const repoVal = document.getElementById('gh-repo').value.trim();
+      const branchVal = document.getElementById('gh-branch').value.trim() || 'main';
+      if (savedToken && repoVal) {
+        authToken = savedToken;
+        ghRepoSlug = repoVal;
+        ghBranch = branchVal;
+        document.getElementById('gh-remember').checked = true;
+        await openEditor();
       }
     } catch {
-      showAuthError('Не удалось связаться с сервером. Попробуйте обновить страницу.');
+      authToken = null;
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
     }
   }
 
   authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     authError.classList.add('hidden');
-    const password = document.getElementById('auth-password').value;
+    const password = document.getElementById('auth-password').value.trim();
+    const btn = document.getElementById('auth-submit-btn');
+
+    if (backendMode === 'github') {
+      const repoInput = document.getElementById('gh-repo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+      let branchInput = document.getElementById('gh-branch').value.trim();
+      if (!repoInput || repoInput.split('/').filter(Boolean).length !== 2) {
+        showAuthError('Укажите репозиторий в формате владелец/название (например, user/site).');
+        return;
+      }
+      if (!password) {
+        showAuthError('Вставьте токен доступа GitHub.');
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        ghRepoSlug = repoInput;
+        authToken = password;
+        const repoInfo = await ghApi('');
+        if (repoInfo.permissions && repoInfo.permissions.push === false) {
+          throw new Error('У этого токена нет прав на запись в репозиторий (нужно Contents: Read and write).');
+        }
+        if (!branchInput) {
+          branchInput = repoInfo.default_branch || 'main';
+          document.getElementById('gh-branch').value = branchInput;
+        }
+        ghBranch = branchInput;
+
+        try {
+          localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repoSlug: ghRepoSlug, branch: ghBranch }));
+          if (document.getElementById('gh-remember').checked) {
+            localStorage.setItem(GH_TOKEN_KEY, authToken);
+          } else {
+            localStorage.removeItem(GH_TOKEN_KEY);
+          }
+        } catch {}
+
+        document.getElementById('auth-password').value = '';
+        await openEditor();
+      } catch (err) {
+        authToken = null;
+        if (err.status === 401) {
+          showAuthError('Неверный или просроченный токен GitHub.');
+        } else if (err.status === 404) {
+          showAuthError('Репозиторий не найден или у токена нет доступа к нему.');
+        } else {
+          showAuthError(err.message || 'Не удалось подключиться к GitHub.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
     if (needsSetup) {
-      const confirmVal = document.getElementById('auth-password-confirm').value;
+      const confirmVal = document.getElementById('auth-password-confirm').value.trim();
       if (password !== confirmVal) {
         showAuthError('Пароли не совпадают.');
         return;
       }
     }
 
-    const endpoint = needsSetup ? '/api/admin/setup' : '/api/admin/login';
-    const btn = document.getElementById('auth-submit-btn');
+    const endpoint = needsSetup ? '../api/admin/setup' : '../api/admin/login';
     btn.disabled = true;
     try {
       const res = await fetch(endpoint, {
@@ -575,14 +829,25 @@ h1,h2{
   });
 
   async function openEditor() {
-    const res = await fetch('/api/admin/content', {
-      headers: { Authorization: 'Bearer ' + authToken },
-    });
-    if (!res.ok) {
-      showAuthError('Не удалось загрузить содержимое сайта.');
-      return;
+    if (backendMode === 'github') {
+      const fileInfo = await ghApi('contents/' + encodeRepoPath('data/content.json') + '?ref=' + encodeURIComponent(ghBranch));
+      githubFileSha = fileInfo.sha || '';
+      if (fileInfo.content) {
+        siteData = JSON.parse(base64ToUtf8(fileInfo.content));
+      } else {
+        const fallbackRes = await fetch('../data/content.json', { cache: 'no-store' });
+        siteData = await fallbackRes.json();
+      }
+    } else {
+      const res = await fetch('../api/admin/content', {
+        headers: { Authorization: 'Bearer ' + authToken },
+      });
+      if (!res.ok) {
+        showAuthError('Не удалось загрузить содержимое сайта.');
+        return;
+      }
+      siteData = await res.json();
     }
-    siteData = await res.json();
     hasUnsaved = false;
     saveStatus.className = 'save-banner hidden';
     authScreen.classList.add('hidden');
@@ -595,13 +860,15 @@ h1,h2{
     authToken = null;
     siteData = null;
     hasUnsaved = false;
+    githubFileSha = '';
+    if (backendMode === 'github') {
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
+    } else {
+      needsSetup = false;
+    }
     editorScreen.classList.add('hidden');
     authScreen.classList.remove('hidden');
-    needsSetup = false;
-    document.getElementById('auth-title').textContent = 'Вход в редактор';
-    document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты, цены, расписание и фотографии на сайте.';
-    document.getElementById('auth-confirm-wrap').classList.add('hidden');
-    document.getElementById('auth-submit-btn').textContent = 'Войти в редактор';
+    configureAuthUiForMode();
   });
 
   function renderTabs() {
@@ -724,20 +991,46 @@ h1,h2{
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
-        const res = await fetch('/api/admin/upload', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + authToken,
-          },
-          body: JSON.stringify({ dataUrl }),
-        });
-        const result = await res.json();
-        if (!res.ok || !result.url) {
-          throw new Error(result.error || 'Ошибка загрузки');
+
+        let uploadedUrl = '';
+        if (backendMode === 'github') {
+          const match = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+          if (!match) {
+            throw new Error('Поддерживаются только изображения JPG, PNG или WEBP');
+          }
+          const mime = match[1];
+          const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+          const uid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(16).slice(2));
+          const filePath = 'uploads/' + uid + '.' + ext;
+          await ghApi('contents/' + encodeRepoPath(filePath), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Загрузка фотографии через редактор сайта',
+              content: match[2],
+              branch: ghBranch,
+            }),
+          });
+          localPreviewMap.set(filePath, dataUrl);
+          uploadedUrl = filePath;
+        } else {
+          const res = await fetch('../api/admin/upload', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + authToken,
+            },
+            body: JSON.stringify({ dataUrl }),
+          });
+          const result = await res.json();
+          if (!res.ok || !result.url) {
+            throw new Error(result.error || 'Ошибка загрузки');
+          }
+          uploadedUrl = result.url;
         }
-        onChange(result.url);
-        updateThumb(result.url);
+
+        onChange(uploadedUrl);
+        updateThumb(uploadedUrl);
         uploadBtn.textContent = 'Заменить фото';
         clearBtn.classList.remove('hidden');
         markDirty();
@@ -1005,85 +1298,110 @@ h1,h2{
     }
 
     if (activeTab === 'security') {
-      h2.textContent = 'Пароль доступа';
-      desc.textContent = 'Смена пароля для входа в редактор сайта.';
+      if (backendMode === 'github') {
+        h2.textContent = 'Подключение к GitHub';
+        desc.textContent = 'Изменения сохраняются напрямую в репозиторий GitHub Pages.';
 
-      if (envConfigured) {
-        const note = document.createElement('div');
-        note.className = 'notice ok';
-        note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
-        fields.appendChild(note);
-      } else {
-        const statusMsg = document.createElement('div');
-        statusMsg.className = 'notice hidden';
-        fields.appendChild(statusMsg);
+        const info = document.createElement('div');
+        info.className = 'notice ok';
+        info.textContent = 'Репозиторий: ' + ghRepoSlug + ' · Ветка: ' + ghBranch;
+        fields.appendChild(info);
 
-        const form = document.createElement('form');
-        form.className = 'fields';
+        const hintNote = document.createElement('p');
+        hintNote.className = 'hint';
+        hintNote.textContent = 'После нажатия «Сохранить изменения» GitHub Pages обычно обновляет сайт в течение 30–60 секунд.';
+        fields.appendChild(hintNote);
 
-        const curWrap = document.createElement('div');
-        curWrap.className = 'field';
-        const curLbl = document.createElement('label');
-        curLbl.textContent = 'Текущий пароль';
-        const curInp = document.createElement('input');
-        curInp.type = 'password';
-        curInp.required = true;
-        curWrap.appendChild(curLbl);
-        curWrap.appendChild(curInp);
-
-        const newWrap = document.createElement('div');
-        newWrap.className = 'field';
-        const newLbl = document.createElement('label');
-        newLbl.textContent = 'Новый пароль (от 6 символов)';
-        const newInp = document.createElement('input');
-        newInp.type = 'password';
-        newInp.minLength = 6;
-        newInp.required = true;
-        newWrap.appendChild(newLbl);
-        newWrap.appendChild(newInp);
-
-        const submit = document.createElement('button');
-        submit.type = 'submit';
-        submit.className = 'btn btn-primary';
-        submit.style.justifySelf = 'start';
-        submit.textContent = 'Обновить пароль';
-
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          statusMsg.className = 'notice hidden';
-          submit.disabled = true;
-          try {
-            const res = await fetch('/api/admin/change-password', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + authToken,
-              },
-              body: JSON.stringify({
-                currentPassword: curInp.value,
-                newPassword: newInp.value,
-              }),
-            });
-            const data = await res.json();
-            if (!res.ok) {
-              throw new Error(data.error || 'Не удалось сменить пароль');
-            }
-            curInp.value = '';
-            newInp.value = '';
-            statusMsg.className = 'notice ok';
-            statusMsg.textContent = 'Пароль успешно обновлён.';
-          } catch (err) {
-            statusMsg.className = 'notice err';
-            statusMsg.textContent = err.message || 'Ошибка при смене пароля';
-          } finally {
-            submit.disabled = false;
-          }
+        const forgetBtn = document.createElement('button');
+        forgetBtn.type = 'button';
+        forgetBtn.className = 'btn btn-danger';
+        forgetBtn.style.justifySelf = 'start';
+        forgetBtn.textContent = 'Удалить сохранённый токен и выйти';
+        forgetBtn.addEventListener('click', () => {
+          document.getElementById('logout-btn').click();
         });
+        fields.appendChild(forgetBtn);
+      } else {
+        h2.textContent = 'Пароль доступа';
+        desc.textContent = 'Смена пароля для входа в редактор сайта.';
 
-        form.appendChild(curWrap);
-        form.appendChild(newWrap);
-        form.appendChild(submit);
-        fields.appendChild(form);
+        if (envConfigured) {
+          const note = document.createElement('div');
+          note.className = 'notice ok';
+          note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
+          fields.appendChild(note);
+        } else {
+          const statusMsg = document.createElement('div');
+          statusMsg.className = 'notice hidden';
+          fields.appendChild(statusMsg);
+
+          const form = document.createElement('form');
+          form.className = 'fields';
+
+          const curWrap = document.createElement('div');
+          curWrap.className = 'field';
+          const curLbl = document.createElement('label');
+          curLbl.textContent = 'Текущий пароль';
+          const curInp = document.createElement('input');
+          curInp.type = 'password';
+          curInp.required = true;
+          curWrap.appendChild(curLbl);
+          curWrap.appendChild(curInp);
+
+          const newWrap = document.createElement('div');
+          newWrap.className = 'field';
+          const newLbl = document.createElement('label');
+          newLbl.textContent = 'Новый пароль (от 6 символов)';
+          const newInp = document.createElement('input');
+          newInp.type = 'password';
+          newInp.minLength = 6;
+          newInp.required = true;
+          newWrap.appendChild(newLbl);
+          newWrap.appendChild(newInp);
+
+          const submit = document.createElement('button');
+          submit.type = 'submit';
+          submit.className = 'btn btn-primary';
+          submit.style.justifySelf = 'start';
+          submit.textContent = 'Обновить пароль';
+
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            statusMsg.className = 'notice hidden';
+            submit.disabled = true;
+            try {
+              const res = await fetch('../api/admin/change-password', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: 'Bearer ' + authToken,
+                },
+                body: JSON.stringify({
+                  currentPassword: curInp.value,
+                  newPassword: newInp.value,
+                }),
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                throw new Error(data.error || 'Не удалось сменить пароль');
+              }
+              curInp.value = '';
+              newInp.value = '';
+              statusMsg.className = 'notice ok';
+              statusMsg.textContent = 'Пароль успешно обновлён.';
+            } catch (err) {
+              statusMsg.className = 'notice err';
+              statusMsg.textContent = err.message || 'Ошибка при смене пароля';
+            } finally {
+              submit.disabled = false;
+            }
+          });
+
+          form.appendChild(curWrap);
+          form.appendChild(newWrap);
+          form.appendChild(submit);
+          fields.appendChild(form);
+        }
       }
     }
 
@@ -1092,27 +1410,62 @@ h1,h2{
     panel.appendChild(fields);
   }
 
+  async function saveContentToGitHub(payloadStr) {
+    const encodedPath = 'contents/' + encodeRepoPath('data/content.json');
+    const attemptPut = async (sha) => ghApi(encodedPath, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'Обновление контента через редактор сайта',
+        content: utf8ToBase64(payloadStr),
+        sha,
+        branch: ghBranch,
+      }),
+    });
+
+    try {
+      const res = await attemptPut(githubFileSha);
+      githubFileSha = (res.content && res.content.sha) || githubFileSha;
+    } catch (err) {
+      if (err.status === 409 || !githubFileSha) {
+        const fresh = await ghApi(encodedPath + '?ref=' + encodeURIComponent(ghBranch));
+        githubFileSha = fresh.sha || '';
+        const retryRes = await attemptPut(githubFileSha);
+        githubFileSha = (retryRes.content && retryRes.content.sha) || githubFileSha;
+      } else {
+        throw err;
+      }
+    }
+  }
+
   document.getElementById('save-btn').addEventListener('click', async () => {
     if (!siteData || !authToken) return;
     const btn = document.getElementById('save-btn');
     btn.disabled = true;
     btn.textContent = 'Сохранение…';
     try {
-      const res = await fetch('/api/admin/content', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + authToken,
-        },
-        body: JSON.stringify(siteData),
-      });
-      const result = await res.json();
-      if (!res.ok) {
-        throw new Error(result.error || 'Ошибка сохранения');
+      if (backendMode === 'github') {
+        const jsonText = JSON.stringify(siteData, null, 2) + '\n';
+        await saveContentToGitHub(jsonText);
+        hasUnsaved = false;
+        showSaveStatus('ok', 'Отправлено в GitHub (обновится через ~1 мин)');
+      } else {
+        const res = await fetch('../api/admin/content', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + authToken,
+          },
+          body: JSON.stringify(siteData),
+        });
+        const result = await res.json();
+        if (!res.ok) {
+          throw new Error(result.error || 'Ошибка сохранения');
+        }
+        siteData = result.data;
+        hasUnsaved = false;
+        showSaveStatus('ok', 'Изменения сохранены на сайте');
       }
-      siteData = result.data;
-      hasUnsaved = false;
-      showSaveStatus('ok', 'Изменения сохранены на сайте');
     } catch (err) {
       showSaveStatus('err', err.message || 'Не удалось сохранить');
     } finally {
