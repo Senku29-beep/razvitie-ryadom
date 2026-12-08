@@ -62,6 +62,7 @@ h1,h2{
   border-radius:24px;
   padding:36px;
   box-shadow:var(--shadow);
+  animation:panelEnter .35s cubic-bezier(.22,1,.36,1) both;
 }
 .auth-brand{
   display:flex;
@@ -97,6 +98,15 @@ h1,h2{
   margin:0 0 24px;
   font-size:14px;
   color:var(--body);
+}
+
+@keyframes panelEnter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 /* App Shell */
@@ -172,15 +182,18 @@ h1,h2{
   font-weight:600;
   color:var(--body);
   cursor:pointer;
-  transition:background .15s ease, color .15s ease;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
 }
 .tab-btn:hover{
   background:var(--surface);
   color:var(--blue);
+  transform:translateX(2px);
 }
 .tab-btn.active{
   background:var(--blue);
   color:#fff;
+  transform:none;
+  box-shadow:0 8px 20px rgba(25,62,80,.14);
 }
 
 .panel{
@@ -188,6 +201,10 @@ h1,h2{
   border:1px solid var(--line);
   border-radius:24px;
   padding:32px;
+  box-shadow:0 10px 30px rgba(25,62,80,.04);
+}
+.panel.is-animating{
+  animation:panelEnter .28s cubic-bezier(.22,1,.36,1) both;
 }
 .panel h2{
   margin:0 0 8px;
@@ -287,17 +304,101 @@ h1,h2{
   background:var(--surface);
   display:grid;
   gap:14px;
+  animation:cardEnter .24s cubic-bezier(.22,1,.36,1) both;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.item-card:hover{
+  border-color:#D7D3C8;
+  box-shadow:0 10px 26px rgba(25,62,80,.05);
 }
 .item-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
+  flex-wrap:wrap;
 }
 .item-head strong{
   font-size:14px;
   font-weight:800;
   color:var(--blue);
+}
+.item-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* Segmented type switcher & nested photo cards for custom sections */
+.type-switch{
+  display:inline-grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  padding:4px;
+  border-radius:14px;
+  background:var(--white);
+  border:1px solid var(--line);
+}
+.type-option{
+  border:0;
+  background:transparent;
+  border-radius:10px;
+  padding:9px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--body);
+  cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .15s ease;
+}
+.type-option:hover{
+  color:var(--blue);
+  background:var(--surface);
+}
+.type-option.active{
+  background:var(--blue);
+  color:#fff;
+}
+.section-photos-wrap{
+  display:grid;
+  gap:12px;
+  padding-top:6px;
+  border-top:1px solid var(--line);
+}
+.photo-subcard{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  display:grid;
+  gap:12px;
+  animation:cardEnter .22s ease both;
+}
+.add-row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.empty-state{
+  border:1px dashed #CBC7BC;
+  border-radius:18px;
+  padding:28px 24px;
+  background:var(--surface);
+  text-align:center;
+  display:grid;
+  gap:8px;
+  justify-items:center;
+}
+.empty-state strong{
+  font-size:15px;
+  color:var(--blue);
+}
+.empty-state p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+  max-width:520px;
 }
 
 /* Photo upload widget */
@@ -406,6 +507,7 @@ h1,h2{
   font-weight:700;
   padding:5px 12px;
   border-radius:999px;
+  transition:opacity .2s ease, transform .2s ease;
 }
 .save-banner.ok{background:var(--ok-bg);color:var(--ok)}
 .save-banner.err{background:var(--danger-bg);color:var(--danger)}
@@ -417,6 +519,109 @@ h1,h2{
   margin:6px 0;
 }
 
+/* Interactive Onboarding Tour */
+.tour-layer{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  pointer-events:auto;
+}
+.tour-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(18,46,60,.52);
+  transition:opacity .25s ease;
+}
+.tour-spotlight{
+  position:fixed;
+  border-radius:18px;
+  box-shadow:0 0 0 9999px rgba(18,46,60,.56), 0 0 0 3px var(--orange);
+  pointer-events:none;
+  transition:top .28s cubic-bezier(.22,1,.36,1), left .28s cubic-bezier(.22,1,.36,1), width .28s cubic-bezier(.22,1,.36,1), height .28s cubic-bezier(.22,1,.36,1), opacity .22s ease;
+  z-index:301;
+}
+.tour-popover{
+  position:fixed;
+  z-index:302;
+  width:min(390px, calc(100vw - 32px));
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 24px 64px rgba(18,46,60,.26);
+  display:grid;
+  gap:12px;
+  transition:top .26s cubic-bezier(.22,1,.36,1), left .26s cubic-bezier(.22,1,.36,1), opacity .22s ease, transform .22s ease;
+}
+.tour-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.tour-step-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--orange-hover);
+  font-variant-numeric:tabular-nums;
+}
+.tour-close{
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--blue);
+  font-weight:700;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.tour-close:hover{border-color:var(--blue)}
+.tour-popover h3{
+  margin:0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:22px;
+  line-height:1.18;
+  color:var(--blue);
+}
+.tour-popover p{
+  margin:0;
+  font-size:14px;
+  line-height:1.58;
+  color:var(--body);
+}
+.tour-progress{
+  height:4px;
+  border-radius:999px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.tour-progress-bar{
+  height:100%;
+  background:var(--orange);
+  border-radius:999px;
+  transition:width .28s ease;
+}
+.tour-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:4px;
+}
+.tour-actions-right{
+  display:flex;
+  gap:8px;
+}
+.btn-sm{
+  min-height:36px;
+  padding:0 14px;
+  font-size:12px;
+}
+
 @media(max-width:860px){
   .layout{grid-template-columns:1fr;padding:20px 16px 48px}
   .sidebar{
@@ -425,6 +630,11 @@ h1,h2{
   }
   .panel{padding:24px 18px}
   .field-row{grid-template-columns:1fr}
+  .type-switch{grid-template-columns:1fr;width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -493,6 +703,7 @@ h1,h2{
         <span class="save-banner hidden" id="save-status"></span>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="tour-restart-btn">Повторить обучение</button>
         <button type="button" class="btn btn-secondary" id="export-btn">Скачать копию</button>
         <a href="../" class="btn btn-secondary" target="_blank" rel="noopener">Открыть сайт ↗</a>
         <button type="button" class="btn btn-primary" id="save-btn">Сохранить изменения</button>
@@ -505,6 +716,28 @@ h1,h2{
     <nav class="sidebar" id="tabs" aria-label="Разделы редактора"></nav>
     <section class="panel" id="panel-body"></section>
   </main>
+</div>
+
+<!-- Интерактивное обучение при первом входе и по кнопке «Повторить обучение» -->
+<div class="tour-layer hidden" id="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div class="tour-backdrop hidden" id="tour-backdrop"></div>
+  <div class="tour-spotlight hidden" id="tour-spotlight"></div>
+  <div class="tour-popover" id="tour-popover">
+    <div class="tour-top">
+      <span class="tour-step-label" id="tour-step-label">Шаг 1 из 6</span>
+      <button type="button" class="tour-close" id="tour-close-btn" aria-label="Закрыть обучение">✕</button>
+    </div>
+    <h3 id="tour-title"></h3>
+    <p id="tour-desc"></p>
+    <div class="tour-progress"><div class="tour-progress-bar" id="tour-progress-bar"></div></div>
+    <div class="tour-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="tour-skip-btn">Пропустить</button>
+      <div class="tour-actions-right">
+        <button type="button" class="btn btn-secondary btn-sm" id="tour-prev-btn">Назад</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tour-next-btn">Далее</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -524,10 +757,12 @@ h1,h2{
 
   const GH_CONFIG_KEY = 'rr_gh_config_v1';
   const GH_TOKEN_KEY = 'rr_gh_token_v1';
+  const TOUR_DONE_KEY = 'rr_admin_tour_v1';
 
   const TABS = [
     { id: 'hero', label: 'Первый экран и контакты' },
     { id: 'stats', label: 'Опыт в цифрах' },
+    { id: 'services', label: 'Направления работы' },
     { id: 'about', label: 'О руководителе' },
     { id: 'approach', label: 'Наш подход' },
     { id: 'gallery', label: 'Фотографии занятий' },
@@ -640,7 +875,11 @@ h1,h2{
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const err = new Error(data.message || 'Ошибка GitHub API (' + res.status + ')');
+      let msg = data.message || ('Ошибка GitHub API (' + res.status + ')');
+      if (res.status === 403 && /resource not accessible|personal access token/i.test(msg)) {
+        msg = 'У токена GitHub не хватает прав на изменение файлов. Откройте настройки токена в GitHub (Repository permissions) и выберите «Contents: Read and write».';
+      }
+      const err = new Error(msg);
       err.status = res.status;
       throw err;
     }
@@ -854,9 +1093,11 @@ h1,h2{
     editorScreen.classList.remove('hidden');
     renderTabs();
     renderPanel();
+    maybeStartFirstVisitTour();
   }
 
   document.getElementById('logout-btn').addEventListener('click', () => {
+    closeTour(false);
     authToken = null;
     siteData = null;
     hasUnsaved = false;
@@ -882,7 +1123,7 @@ h1,h2{
       btn.addEventListener('click', () => {
         activeTab = tab.id;
         renderTabs();
-        renderPanel();
+        renderPanel(true);
       });
       nav.appendChild(btn);
     });
@@ -1051,9 +1292,14 @@ h1,h2{
     return wrap;
   }
 
-  function renderPanel() {
+  function renderPanel(animate = false) {
     const panel = document.getElementById('panel-body');
     panel.textContent = '';
+    if (animate) {
+      panel.classList.remove('is-animating');
+      void panel.offsetWidth;
+      panel.classList.add('is-animating');
+    }
 
     const h2 = document.createElement('h2');
     const desc = document.createElement('p');
@@ -1112,6 +1358,100 @@ h1,h2{
         makeField('Цифра 3', siteData.stats.stat3_num, v => { siteData.stats.stat3_num = v; }),
         makeField('Подпись 3', siteData.stats.stat3_text, v => { siteData.stats.stat3_text = v; })
       ));
+    }
+
+    if (activeTab === 'services') {
+      h2.textContent = 'Направления работы';
+      desc.textContent = 'Карточки направлений: подготовка к школе, диагностика трудностей и поддержка родителей.';
+      siteData.servicesSection = siteData.servicesSection || {};
+      siteData.services = Array.isArray(siteData.services) ? siteData.services : [];
+
+      fields.appendChild(makeRow(
+        makeField('Надзаголовок раздела', siteData.servicesSection.kicker, v => { siteData.servicesSection.kicker = v; }),
+        makeField('Заголовок раздела', siteData.servicesSection.title, v => { siteData.servicesSection.title = v; })
+      ));
+      fields.appendChild(makeField('Пояснение рядом с заголовком', siteData.servicesSection.subtitle, v => { siteData.servicesSection.subtitle = v; }, true));
+
+      const div = document.createElement('div');
+      div.className = 'divider';
+      fields.appendChild(div);
+
+      siteData.services.forEach((srv, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const head = document.createElement('div');
+        head.className = 'item-head';
+        const title = document.createElement('strong');
+        title.textContent = 'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : '');
+        head.appendChild(title);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-danger';
+        del.textContent = 'Удалить';
+        del.addEventListener('click', () => {
+          siteData.services.splice(idx, 1);
+          markDirty();
+          renderPanel();
+        });
+        actions.appendChild(del);
+        head.appendChild(actions);
+        card.appendChild(head);
+
+        card.appendChild(makeRow(
+          makeField('Название направления', srv.title, v => { srv.title = v; title.textContent = 'Направление ' + (idx + 1) + (v ? ' — ' + v : ''); }),
+          makeField('Текст ссылки внизу', srv.link_text, v => { srv.link_text = v; }, false, 'Например: Узнать подробнее')
+        ));
+        card.appendChild(makeField('Описание', srv.description, v => { srv.description = v; }, true));
+
+        const iconField = document.createElement('div');
+        iconField.className = 'field';
+        const iconLabel = document.createElement('label');
+        iconLabel.textContent = 'Иконка карточки';
+        iconField.appendChild(iconLabel);
+        const iconSwitch = document.createElement('div');
+        iconSwitch.className = 'type-switch';
+        iconSwitch.style.gridTemplateColumns = 'repeat(3,1fr)';
+        const currentIcon = srv.icon || (idx === 1 ? 'chat' : idx === 2 ? 'heart' : 'arrow');
+        [
+          { id: 'arrow', label: '↗ Развитие' },
+          { id: 'chat', label: '💬 Диалог' },
+          { id: 'heart', label: '♡ Поддержка' },
+        ].forEach(opt => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'type-option' + (currentIcon === opt.id ? ' active' : '');
+          b.textContent = opt.label;
+          b.addEventListener('click', () => {
+            srv.icon = opt.id;
+            markDirty();
+            renderPanel();
+          });
+          iconSwitch.appendChild(b);
+        });
+        iconField.appendChild(iconSwitch);
+        card.appendChild(iconField);
+
+        fields.appendChild(card);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn btn-add';
+      addBtn.textContent = '+ Добавить направление';
+      addBtn.addEventListener('click', () => {
+        siteData.services.push({
+          icon: 'arrow',
+          title: 'Новое направление',
+          description: 'Короткое понятное описание формата занятий и чем он помогает ребёнку.',
+          link_text: 'Узнать подробнее',
+        });
+        markDirty();
+        renderPanel();
+      });
+      fields.appendChild(addBtn);
     }
 
     if (activeTab === 'about') {
@@ -1244,57 +1584,199 @@ h1,h2{
 
     if (activeTab === 'custom') {
       h2.textContent = 'Дополнительные разделы';
-      desc.textContent = 'Добавляйте новые блоки на сайт (например, расписание на месяц, стоимость абонементов или анонс набора в группу).';
+      desc.textContent = 'Создавайте новые блоки на сайте: либо информационный текст (расписание, цены, набор в группу), либо отдельный раздел с фотографиями.';
       siteData.customSections = siteData.customSections || [];
 
+      if (!siteData.customSections.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const emptyTitle = document.createElement('strong');
+        emptyTitle.textContent = 'Пока нет дополнительных разделов';
+        const emptyText = document.createElement('p');
+        emptyText.textContent = 'Выберите ниже, какой раздел хотите добавить: информационный блок с текстом и кнопкой или галерею с фотографиями.';
+        empty.appendChild(emptyTitle);
+        empty.appendChild(emptyText);
+        fields.appendChild(empty);
+      }
+
       siteData.customSections.forEach((sec, idx) => {
+        if (!sec.type) {
+          sec.type = (Array.isArray(sec.photos) && sec.photos.length) ? 'photos' : 'info';
+        }
+        sec.photos = Array.isArray(sec.photos) ? sec.photos : [];
+
         const card = document.createElement('div');
         card.className = 'item-card';
         const head = document.createElement('div');
         head.className = 'item-head';
         const title = document.createElement('strong');
-        title.textContent = 'Дополнительный раздел ' + (idx + 1);
+        title.textContent = 'Раздел ' + (idx + 1) + ' · ' + (sec.type === 'photos' ? 'С фотографиями' : 'Информационный');
         head.appendChild(title);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-danger';
-        del.textContent = 'Удалить';
+        del.textContent = 'Удалить раздел';
         del.addEventListener('click', () => {
           siteData.customSections.splice(idx, 1);
           markDirty();
           renderPanel();
         });
-        head.appendChild(del);
+        actions.appendChild(del);
+        head.appendChild(actions);
         card.appendChild(head);
+
+        const typeField = document.createElement('div');
+        typeField.className = 'field';
+        const typeLbl = document.createElement('label');
+        typeLbl.textContent = 'Тип раздела';
+        typeField.appendChild(typeLbl);
+
+        const typeSwitch = document.createElement('div');
+        typeSwitch.className = 'type-switch';
+
+        const btnInfo = document.createElement('button');
+        btnInfo.type = 'button';
+        btnInfo.className = 'type-option' + (sec.type === 'info' ? ' active' : '');
+        btnInfo.textContent = 'Информационный раздел';
+        btnInfo.addEventListener('click', () => {
+          if (sec.type === 'info') return;
+          sec.type = 'info';
+          markDirty();
+          renderPanel();
+        });
+
+        const btnPhotos = document.createElement('button');
+        btnPhotos.type = 'button';
+        btnPhotos.className = 'type-option' + (sec.type === 'photos' ? ' active' : '');
+        btnPhotos.textContent = 'Раздел с фотографиями';
+        btnPhotos.addEventListener('click', () => {
+          if (sec.type === 'photos') return;
+          sec.type = 'photos';
+          if (!sec.photos.length) {
+            sec.photos.push({ title: 'Фотография 1', category: '', image: '', alt: '' });
+          }
+          markDirty();
+          renderPanel();
+        });
+
+        typeSwitch.appendChild(btnInfo);
+        typeSwitch.appendChild(btnPhotos);
+        typeField.appendChild(typeSwitch);
+        card.appendChild(typeField);
 
         card.appendChild(makeRow(
           makeField('Надзаголовок (необязательно)', sec.kicker, v => { sec.kicker = v; }),
           makeField('Заголовок раздела', sec.title, v => { sec.title = v; })
         ));
-        card.appendChild(makeField('Текст раздела', sec.text, v => { sec.text = v; }, true));
+        card.appendChild(makeField(
+          sec.type === 'photos' ? 'Описание рядом с заголовком (необязательно)' : 'Текст раздела',
+          sec.text,
+          v => { sec.text = v; },
+          true
+        ));
+
+        if (sec.type === 'photos') {
+          const photosWrap = document.createElement('div');
+          photosWrap.className = 'section-photos-wrap';
+
+          sec.photos.forEach((photo, pIdx) => {
+            const pCard = document.createElement('div');
+            pCard.className = 'photo-subcard';
+
+            const pHead = document.createElement('div');
+            pHead.className = 'item-head';
+            const pTitle = document.createElement('strong');
+            pTitle.textContent = 'Фото ' + (pIdx + 1);
+            pHead.appendChild(pTitle);
+
+            const pDel = document.createElement('button');
+            pDel.type = 'button';
+            pDel.className = 'btn btn-danger';
+            pDel.textContent = 'Убрать фото';
+            pDel.addEventListener('click', () => {
+              sec.photos.splice(pIdx, 1);
+              markDirty();
+              renderPanel();
+            });
+            pHead.appendChild(pDel);
+            pCard.appendChild(pHead);
+
+            pCard.appendChild(makeRow(
+              makeField('Подпись к фото (необязательно)', photo.title, v => { photo.title = v; photo.alt = v; }),
+              makeField('Тег / рубрика (необязательно)', photo.category, v => { photo.category = v; })
+            ));
+            pCard.appendChild(makePhotoControl('Файл фотографии', photo.image, v => { photo.image = v; }));
+            photosWrap.appendChild(pCard);
+          });
+
+          const addPhotoBtn = document.createElement('button');
+          addPhotoBtn.type = 'button';
+          addPhotoBtn.className = 'btn btn-add';
+          addPhotoBtn.textContent = '+ Добавить фото в этот раздел';
+          addPhotoBtn.addEventListener('click', () => {
+            sec.photos.push({ title: '', category: '', image: '', alt: '' });
+            markDirty();
+            renderPanel();
+          });
+          photosWrap.appendChild(addPhotoBtn);
+          card.appendChild(photosWrap);
+        }
+
         card.appendChild(makeRow(
           makeField('Текст кнопки (необязательно)', sec.ctaText, v => { sec.ctaText = v; }),
-          makeField('Куда ведёт кнопка', sec.ctaHref, v => { sec.ctaHref = v; }, false, 'Например: #contacts')
+          makeField('Куда ведёт кнопка', sec.ctaHref, v => { sec.ctaHref = v; }, false, 'Например: #contacts или ссылка на ВКонтакте')
         ));
         fields.appendChild(card);
       });
 
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'btn btn-add';
-      addBtn.textContent = '+ Добавить новый раздел';
-      addBtn.addEventListener('click', () => {
+      const addRow = document.createElement('div');
+      addRow.className = 'add-row';
+
+      const addInfoBtn = document.createElement('button');
+      addInfoBtn.type = 'button';
+      addInfoBtn.className = 'btn btn-add';
+      addInfoBtn.textContent = '+ Информационный раздел';
+      addInfoBtn.addEventListener('click', () => {
         siteData.customSections.push({
+          type: 'info',
           kicker: 'Набор в мини-группу',
           title: 'Расписание и стоимость занятий',
           text: 'Подробная информация о расписании групп и стоимости занятий.',
           ctaText: 'Уточнить наличие мест',
           ctaHref: '#contacts',
+          photos: [],
         });
         markDirty();
         renderPanel();
       });
-      fields.appendChild(addBtn);
+
+      const addPhotoSecBtn = document.createElement('button');
+      addPhotoSecBtn.type = 'button';
+      addPhotoSecBtn.className = 'btn btn-add';
+      addPhotoSecBtn.textContent = '+ Раздел с фотографиями';
+      addPhotoSecBtn.addEventListener('click', () => {
+        siteData.customSections.push({
+          type: 'photos',
+          kicker: 'Фотоотчёт',
+          title: 'Моменты с наших занятий',
+          text: 'Живые фотографии из студии и творческих заданий.',
+          ctaText: '',
+          ctaHref: '#contacts',
+          photos: [
+            { title: 'Занятие в мини-группе', category: 'Студия', image: '', alt: 'Занятие в мини-группе' },
+            { title: 'Упражнения на внимание', category: 'Развитие', image: '', alt: 'Упражнения на внимание' },
+          ],
+        });
+        markDirty();
+        renderPanel();
+      });
+
+      addRow.appendChild(addInfoBtn);
+      addRow.appendChild(addPhotoSecBtn);
+      fields.appendChild(addRow);
     }
 
     if (activeTab === 'security') {
@@ -1471,6 +1953,206 @@ h1,h2{
     } finally {
       btn.disabled = false;
       btn.textContent = 'Сохранить изменения';
+    }
+  });
+
+  // Interactive Guided Onboarding Tour (preserves all unsaved data)
+  const tourLayer = document.getElementById('tour-layer');
+  const tourBackdrop = document.getElementById('tour-backdrop');
+  const tourSpotlight = document.getElementById('tour-spotlight');
+  const tourPopover = document.getElementById('tour-popover');
+  const tourStepLabel = document.getElementById('tour-step-label');
+  const tourTitle = document.getElementById('tour-title');
+  const tourDesc = document.getElementById('tour-desc');
+  const tourProgressBar = document.getElementById('tour-progress-bar');
+  const tourPrevBtn = document.getElementById('tour-prev-btn');
+  const tourNextBtn = document.getElementById('tour-next-btn');
+
+  let tourActive = false;
+  let tourIndex = 0;
+  let tourSavedTab = 'hero';
+
+  const TOUR_STEPS = [
+    {
+      title: 'Добро пожаловать в редактор',
+      desc: 'Здесь можно менять все тексты, направления работы и фотографии на сайте. Пока вы не нажмёте «Сохранить изменения», посетители видят прежнюю версию сайта — можно смело всё изучать.',
+      target: () => document.querySelector('.topbar-left'),
+      tab: null,
+    },
+    {
+      title: 'Разделы сайта слева',
+      desc: 'Переключайтесь между блоками: первый экран, опыт в цифрах, направления работы, «О руководителе», фотографии занятий, отзывы и дополнительные разделы.',
+      target: () => document.getElementById('tabs'),
+      tab: 'hero',
+    },
+    {
+      title: 'Направления работы и тексты',
+      desc: 'В разделе «Направления работы» находятся карточки услуг: подготовка к школе, диагностика и поддержка родителей. Меняйте описания, график или добавляйте новые направления.',
+      target: () => document.getElementById('panel-body'),
+      tab: 'services',
+    },
+    {
+      title: 'Загрузка фотографий',
+      desc: 'Нажмите «Загрузить фото» и выберите снимок с компьютера (JPG, PNG или WEBP до 5 МБ). Фотография сразу появится на превью, а кнопкой «Оставить заглушку» её можно скрыть.',
+      target: () => document.querySelector('.photo-box') || document.getElementById('panel-body'),
+      tab: 'gallery',
+    },
+    {
+      title: 'Свои разделы: текст или фото',
+      desc: 'В «Дополнительных разделах» можно выбрать тип нового блока: «Информационный раздел» (текст, расписание, кнопка) или «Раздел с фотографиями» (целая галерея новых снимков).',
+      target: () => document.querySelector('.add-row') || document.getElementById('panel-body'),
+      tab: 'custom',
+    },
+    {
+      title: 'Сохранение и публикация',
+      desc: 'Когда закончите, нажмите «Сохранить изменения» — сайт обновится примерно за 30–60 секунд. Чтобы пройти эту подсказку снова в любой момент (данные не пропадут), нажмите «Повторить обучение».',
+      target: () => document.getElementById('save-btn'),
+      tab: null,
+    },
+  ];
+
+  function positionTourStep() {
+    if (!tourActive) return;
+    const step = TOUR_STEPS[tourIndex];
+    const targetEl = step && step.target ? step.target() : null;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 8;
+
+    if (targetEl && targetEl.offsetParent !== null) {
+      const rect = targetEl.getBoundingClientRect();
+      const top = Math.max(8, rect.top - pad);
+      const left = Math.max(8, rect.left - pad);
+      const width = Math.min(vw - 16, rect.width + pad * 2);
+      const height = Math.min(vh - 16, rect.height + pad * 2);
+
+      tourBackdrop.classList.add('hidden');
+      tourSpotlight.classList.remove('hidden');
+      tourSpotlight.style.top = top + 'px';
+      tourSpotlight.style.left = left + 'px';
+      tourSpotlight.style.width = width + 'px';
+      tourSpotlight.style.height = height + 'px';
+
+      const popRect = tourPopover.getBoundingClientRect();
+      const popW = popRect.width || Math.min(390, vw - 32);
+      const popH = popRect.height || 240;
+
+      let popTop = rect.bottom + 18;
+      if (popTop + popH > vh - 16) {
+        popTop = rect.top - popH - 18;
+      }
+      if (popTop < 16) {
+        popTop = Math.max(16, Math.min(vh - popH - 16, rect.top + 16));
+      }
+
+      let popLeft = rect.left;
+      if (popLeft + popW > vw - 16) {
+        popLeft = vw - popW - 16;
+      }
+      popLeft = Math.max(16, popLeft);
+
+      tourPopover.style.top = popTop + 'px';
+      tourPopover.style.left = popLeft + 'px';
+      tourPopover.style.transform = 'none';
+    } else {
+      tourSpotlight.classList.add('hidden');
+      tourBackdrop.classList.remove('hidden');
+      tourPopover.style.top = '50%';
+      tourPopover.style.left = '50%';
+      tourPopover.style.transform = 'translate(-50%, -50%)';
+    }
+  }
+
+  function renderTourStep() {
+    if (!tourActive) return;
+    const step = TOUR_STEPS[tourIndex];
+    if (!step) return;
+
+    if (step.tab && activeTab !== step.tab) {
+      activeTab = step.tab;
+      renderTabs();
+      renderPanel(true);
+    }
+
+    tourStepLabel.textContent = 'Шаг ' + (tourIndex + 1) + ' из ' + TOUR_STEPS.length;
+    tourTitle.textContent = step.title;
+    tourDesc.textContent = step.desc;
+    tourProgressBar.style.width = (((tourIndex + 1) / TOUR_STEPS.length) * 100) + '%';
+    tourPrevBtn.classList.toggle('hidden', tourIndex === 0);
+    tourNextBtn.textContent = tourIndex === TOUR_STEPS.length - 1 ? 'Готово' : 'Далее';
+
+    const targetEl = step.target ? step.target() : null;
+    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    requestAnimationFrame(() => positionTourStep());
+    setTimeout(() => positionTourStep(), 280);
+  }
+
+  function startTour() {
+    if (!siteData) return;
+    tourSavedTab = activeTab;
+    tourIndex = 0;
+    tourActive = true;
+    tourLayer.classList.remove('hidden');
+    renderTourStep();
+  }
+
+  function closeTour(markAsDone = true) {
+    if (!tourActive) return;
+    tourActive = false;
+    tourLayer.classList.add('hidden');
+    if (markAsDone) {
+      try { localStorage.setItem(TOUR_DONE_KEY, 'done'); } catch {}
+    }
+    if (tourSavedTab && activeTab !== tourSavedTab) {
+      activeTab = tourSavedTab;
+      renderTabs();
+      renderPanel(true);
+    }
+  }
+
+  function maybeStartFirstVisitTour() {
+    let done = false;
+    try {
+      done = localStorage.getItem(TOUR_DONE_KEY) === 'done';
+    } catch {
+      done = false;
+    }
+    if (!done) {
+      setTimeout(() => startTour(), 240);
+    }
+  }
+
+  document.getElementById('tour-restart-btn').addEventListener('click', () => startTour());
+  document.getElementById('tour-close-btn').addEventListener('click', () => closeTour(true));
+  document.getElementById('tour-skip-btn').addEventListener('click', () => closeTour(true));
+  tourPrevBtn.addEventListener('click', () => {
+    if (tourIndex > 0) {
+      tourIndex--;
+      renderTourStep();
+    }
+  });
+  tourNextBtn.addEventListener('click', () => {
+    if (tourIndex < TOUR_STEPS.length - 1) {
+      tourIndex++;
+      renderTourStep();
+    } else {
+      closeTour(true);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (tourActive) positionTourStep();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (tourActive && e.key === 'Escape') {
+      closeTour(true);
+    }
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (hasUnsaved) {
+      e.preventDefault();
+      e.returnValue = '';
     }
   });
 
