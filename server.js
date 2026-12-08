@@ -243,6 +243,9 @@ function validateAndSanitizeContent(body) {
 
   if (next.contactsSection && typeof next.contactsSection === 'object') {
     next.contactsSection.mapUrl = sanitizeSafeUrl(next.contactsSection.mapUrl);
+    next.contactsSection.emailjsServiceId = String(next.contactsSection.emailjsServiceId || '').trim().slice(0, 120);
+    next.contactsSection.emailjsTemplateId = String(next.contactsSection.emailjsTemplateId || '').trim().slice(0, 120);
+    next.contactsSection.emailjsPublicKey = String(next.contactsSection.emailjsPublicKey || '').trim().slice(0, 120);
   }
 
   return { data: next };
