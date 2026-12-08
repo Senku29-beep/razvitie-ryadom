@@ -147,6 +147,9 @@
     "submitButton": "Связаться со мной",
     "mapLabel": "Где мы находимся",
     "mapAddress": "Ярославль, ул. Колмогорова, 14",
-    "mapUrl": "https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014"
+    "mapUrl": "https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014",
+    "emailjsServiceId": "service_3a7siza",
+    "emailjsTemplateId": "template_fsml9av",
+    "emailjsPublicKey": "lFEYmkIpZjJQiikbK"
   }
 }
