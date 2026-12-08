@@ -1340,6 +1340,35 @@ h1,h2{
         makeField('Подпись под фото (ФИО)', siteData.hero.personName, v => { siteData.hero.personName = v; })
       ));
       fields.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; }));
+
+      const div2 = document.createElement('div');
+      div2.className = 'divider';
+      fields.appendChild(div2);
+
+      fields.appendChild(makeRow(
+        makeField('EmailJS Service ID', siteData.contactsSection.emailjsServiceId, v => { siteData.contactsSection.emailjsServiceId = v.trim(); }, false, 'Например: service_xxxxxxx'),
+        makeField('EmailJS Template ID', siteData.contactsSection.emailjsTemplateId, v => { siteData.contactsSection.emailjsTemplateId = v.trim(); }, false, 'Например: template_xxxxxxx')
+      ));
+      fields.appendChild(makeField('EmailJS Public Key', siteData.contactsSection.emailjsPublicKey, v => { siteData.contactsSection.emailjsPublicKey = v.trim(); }, false, 'Ключ из раздела Account → Public Key'));
+
+      const ejHelp = document.createElement('details');
+      ejHelp.className = 'help-box';
+      const ejSum = document.createElement('summary');
+      ejSum.textContent = 'Как подключить отправку заявок через свой ящик (EmailJS)';
+      const ejList = document.createElement('ol');
+      [
+        'Зарегистрируйтесь бесплатно на emailjs.com.',
+        'В разделе Email Services нажмите Add New Service и подключите свой ящик (Yandex, Gmail или Mail.ru) — скопируйте Service ID.',
+        'В Email Templates создайте шаблон письма с переменными {{name}}, {{phone}}, {{direction}}, {{message}} и укажите свою почту в поле To Email — скопируйте Template ID.',
+        'В разделе Account откройте General, скопируйте Public Key, вставьте все три значения выше и нажмите «Сохранить изменения».'
+      ].forEach(txt => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        ejList.appendChild(li);
+      });
+      ejHelp.appendChild(ejSum);
+      ejHelp.appendChild(ejList);
+      fields.appendChild(ejHelp);
     }
 
     if (activeTab === 'stats') {
