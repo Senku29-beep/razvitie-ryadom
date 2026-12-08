@@ -402,23 +402,36 @@ textarea:focus-visible{
   z-index:3;
   right:-4px;
   bottom:11%;
-  width:112px;
-  height:112px;
+  width:116px;
+  height:116px;
+  padding:10px;
   border-radius:50%;
   background:var(--orange);
   display:grid;
   place-items:center;
   color:var(--blue);
   text-align:center;
-  font-size:10px;
+  font-size:11px;
   font-weight:800;
+  line-height:1.2;
   transform:rotate(-8deg);
+  box-shadow:0 14px 32px rgba(25,62,80,.14);
 }
-.float-badge span{
+.float-badge #stat2-num{
   display:block;
   font-size:24px;
   line-height:1;
+  font-weight:800;
   font-variant-numeric:tabular-nums;
+}
+.float-badge #stat2-text{
+  display:block;
+  margin-top:3px;
+  font-size:11px;
+  line-height:1.15;
+  font-weight:700;
+  max-width:96px;
+  overflow-wrap:break-word;
 }
 .photo-fallback{
   width:100%;
@@ -1378,8 +1391,9 @@ textarea:focus-visible{
   .hero{padding:32px 0 48px}
   .hero-visual{min-height:430px}
   .hero-frame{inset:25px 0 0 25px}
-  .float-badge{width:86px;height:86px;font-size:8px}
-  .float-badge span{font-size:19px}
+  .float-badge{width:92px;height:92px;padding:8px;font-size:10px}
+  .float-badge #stat2-num{font-size:19px}
+  .float-badge #stat2-text{font-size:10px;max-width:76px}
   .portrait-label{left:18px;bottom:18px}
   .about-photo{min-height:460px}
   .section,.contact{padding:64px 0}
