@@ -1,12 +1,1141 @@
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Редактирование сайта</title>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактор сайта — Развитие рядом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --surface:#F8F7F4;
+  --ink:#151719;
+  --body:#42474B;
+  --muted:#666C70;
+  --orange:#FF9900;
+  --orange-hover:#E68A00;
+  --orange-soft:#FFF3DF;
+  --blue:#193E50;
+  --blue-deep:#122E3C;
+  --line:#E6E4DD;
+  --shadow:0 20px 56px rgba(25,62,80,.08);
+  --danger:#B42318;
+  --danger-bg:#FEF3F2;
+  --ok:#155E34;
+  --ok-bg:#ECFDF3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+h1,h2{
+  font-family:"Playfair Display",Georgia,serif;
+  letter-spacing:-.02em;
+  color:var(--blue);
+}
+.hidden{display:none!important}
+
+/* Auth screen */
+.auth-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:linear-gradient(155deg,#FFFFFF 0%,#F8F7F4 100%);
+}
+.auth-card{
+  width:100%;
+  max-width:450px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:36px;
+  box-shadow:var(--shadow);
+}
+.auth-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:26px;
+}
+.auth-brand img{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  object-fit:cover;
+  border:1px solid rgba(25,62,80,.1);
+}
+.auth-brand strong{
+  display:block;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--blue);
+}
+.auth-brand span{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+}
+.auth-card h1{
+  margin:0 0 10px;
+  font-size:28px;
+  line-height:1.15;
+}
+.auth-card p{
+  margin:0 0 24px;
+  font-size:14px;
+  color:var(--body);
+}
+
+/* App Shell */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:14px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.topbar-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topbar-left img{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  object-fit:cover;
+}
+.topbar-title{
+  font-size:15px;
+  font-weight:800;
+  color:var(--blue);
+  letter-spacing:.02em;
+}
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.layout{
+  max-width:1180px;
+  margin:0 auto;
+  padding:28px 24px 72px;
+  display:grid;
+  grid-template-columns:265px 1fr;
+  gap:24px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky;
+  top:88px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:10px;
+  display:grid;
+  gap:4px;
+}
+.tab-btn{
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--body);
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+.tab-btn:hover{
+  background:var(--surface);
+  color:var(--blue);
+}
+.tab-btn.active{
+  background:var(--blue);
+  color:#fff;
+}
+
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px;
+}
+.panel h2{
+  margin:0 0 8px;
+  font-size:28px;
+  line-height:1.15;
+}
+.panel-desc{
+  margin:0 0 26px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.fields{
+  display:grid;
+  gap:18px;
+}
+.field-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.field{
+  display:grid;
+  gap:6px;
+}
+.field label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--blue);
+}
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="url"],
+.field textarea{
+  width:100%;
+  border:1px solid #D7D4CC;
+  border-radius:12px;
+  padding:11px 14px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:14px;
+  outline:none;
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.field input:focus,
+.field textarea:focus{
+  background:var(--white);
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,153,0,.15);
+}
+.field textarea{
+  min-height:92px;
+  resize:vertical;
+}
+.hint{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.item-card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  background:var(--surface);
+  display:grid;
+  gap:14px;
+}
+.item-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.item-head strong{
+  font-size:14px;
+  font-weight:800;
+  color:var(--blue);
+}
+
+/* Photo upload widget */
+.photo-box{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px;
+  border:1px dashed #CBC7BC;
+  border-radius:14px;
+  background:var(--white);
+  flex-wrap:wrap;
+}
+.photo-thumb{
+  width:80px;
+  height:80px;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-align:center;
+  flex:none;
+}
+.photo-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.photo-controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:0 18px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.btn-primary{
+  background:var(--orange);
+  color:#111;
+}
+.btn-primary:hover{
+  background:var(--orange-hover);
+  transform:translateY(-1px);
+}
+.btn-secondary{
+  background:var(--white);
+  color:var(--blue);
+  border-color:var(--line);
+}
+.btn-secondary:hover{border-color:var(--blue)}
+.btn-danger{
+  background:var(--danger-bg);
+  color:var(--danger);
+  border-color:#F5C2C0;
+  min-height:34px;
+  padding:0 12px;
+  font-size:12px;
+}
+.btn-add{
+  margin-top:6px;
+  background:var(--orange-soft);
+  color:var(--blue);
+  border:1px dashed var(--orange);
+}
+.btn:disabled{opacity:.6;cursor:wait}
+
+.notice{
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.notice.ok{
+  background:var(--ok-bg);
+  color:var(--ok);
+  border:1px solid #A6F4C5;
+}
+.notice.err{
+  background:var(--danger-bg);
+  color:var(--danger);
+  border:1px solid #F5C2C0;
+}
+.save-banner{
+  font-size:12px;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:999px;
+}
+.save-banner.ok{background:var(--ok-bg);color:var(--ok)}
+.save-banner.err{background:var(--danger-bg);color:var(--danger)}
+.save-banner.dirty{background:var(--orange-soft);color:var(--blue)}
+
+.divider{
+  height:1px;
+  background:var(--line);
+  margin:6px 0;
+}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;padding:20px 16px 48px}
+  .sidebar{
+    position:static;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  }
+  .panel{padding:24px 18px}
+  .field-row{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+<!-- Экран входа / первого создания пароля -->
+<div class="auth-wrap" id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="../logo.jpg" alt="Логотип Развитие рядом">
+      <div>
+        <strong>РАЗВИТИЕ РЯДОМ</strong>
+        <span>Студия дополнительного образования</span>
+      </div>
+    </div>
+    <h1 id="auth-title">Вход в редактор</h1>
+    <p id="auth-desc">Введите пароль, чтобы редактировать тексты, цены, расписание и фотографии на сайте.</p>
+
+    <div class="notice err hidden" id="auth-error"></div>
+
+    <form id="auth-form" class="fields">
+      <div class="field">
+        <label for="auth-password" id="auth-password-label">Пароль</label>
+        <input type="password" id="auth-password" autocomplete="current-password" minlength="6" required>
+      </div>
+      <div class="field hidden" id="auth-confirm-wrap">
+        <label for="auth-password-confirm">Повторите пароль</label>
+        <input type="password" id="auth-password-confirm" autocomplete="new-password" minlength="6">
+      </div>
+      <button type="submit" class="btn btn-primary" id="auth-submit-btn">Войти в редактор</button>
+      <a href="../" class="btn btn-secondary">Вернуться на сайт</a>
+    </form>
+  </div>
+</div>
+
+<!-- Основной интерфейс редактора -->
+<div id="editor-screen" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <img src="../logo.jpg" alt="Развитие рядом">
+        <span class="topbar-title">Редактор сайта «Развитие рядом»</span>
+        <span class="save-banner hidden" id="save-status"></span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="export-btn">Скачать копию</button>
+        <a href="../" class="btn btn-secondary" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button type="button" class="btn btn-primary" id="save-btn">Сохранить изменения</button>
+        <button type="button" class="btn btn-secondary" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="sidebar" id="tabs" aria-label="Разделы редактора"></nav>
+    <section class="panel" id="panel-body"></section>
+  </main>
+</div>
+
+<script>
+(function() {
+  let authToken = null;
+  let needsSetup = false;
+  let envConfigured = false;
+  let siteData = null;
+  let activeTab = 'hero';
+  let hasUnsaved = false;
+
+  const TABS = [
+    { id: 'hero', label: 'Первый экран и контакты' },
+    { id: 'stats', label: 'Опыт в цифрах' },
+    { id: 'about', label: 'О руководителе' },
+    { id: 'approach', label: 'Наш подход' },
+    { id: 'gallery', label: 'Фотографии занятий' },
+    { id: 'reviews', label: 'Отзывы родителей' },
+    { id: 'custom', label: 'Дополнительные разделы' },
+    { id: 'security', label: 'Пароль доступа' },
+  ];
+
+  const authScreen = document.getElementById('auth-screen');
+  const editorScreen = document.getElementById('editor-screen');
+  const authForm = document.getElementById('auth-form');
+  const authError = document.getElementById('auth-error');
+  const saveStatus = document.getElementById('save-status');
+
+  function showAuthError(msg) {
+    authError.textContent = msg;
+    authError.classList.remove('hidden');
+  }
+
+  function showSaveStatus(type, msg, autoClear = true) {
+    saveStatus.className = 'save-banner ' + type;
+    saveStatus.textContent = msg;
+    if (autoClear) {
+      setTimeout(() => {
+        if (saveStatus.textContent === msg) {
+          if (hasUnsaved) {
+            saveStatus.className = 'save-banner dirty';
+            saveStatus.textContent = 'Есть несохранённые изменения';
+          } else {
+            saveStatus.className = 'save-banner hidden';
+          }
+        }
+      }, 4500);
+    }
+  }
+
+  function markDirty() {
+    hasUnsaved = true;
+    showSaveStatus('dirty', 'Есть несохранённые изменения', false);
+  }
+
+  function sanitizePreviewUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (!trimmed) return '';
+    const lower = trimmed.toLowerCase();
+    if (lower.startsWith('javascript:') || lower.startsWith('data:') || lower.startsWith('vbscript:')) {
+      return '';
+    }
+    if (lower.startsWith('http://') || lower.startsWith('https://') || trimmed.startsWith('/')) {
+      return trimmed;
+    }
+    return '../' + trimmed;
+  }
+
+  async function initAuth() {
+    try {
+      const res = await fetch('/api/admin/status');
+      const info = await res.json();
+      needsSetup = Boolean(info.needsSetup);
+      envConfigured = Boolean(info.envConfigured);
+      if (needsSetup) {
+        document.getElementById('auth-title').textContent = 'Первый вход: задайте пароль';
+        document.getElementById('auth-desc').textContent = 'Придумайте пароль для входа в редактор (минимум 6 символов). По нему вы сможете менять сайт в любое время.';
+        document.getElementById('auth-password-label').textContent = 'Новый пароль';
+        document.getElementById('auth-password').autocomplete = 'new-password';
+        document.getElementById('auth-confirm-wrap').classList.remove('hidden');
+        document.getElementById('auth-submit-btn').textContent = 'Сохранить пароль и войти';
+      }
+    } catch {
+      showAuthError('Не удалось связаться с сервером. Попробуйте обновить страницу.');
+    }
+  }
+
+  authForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    authError.classList.add('hidden');
+    const password = document.getElementById('auth-password').value;
+    if (needsSetup) {
+      const confirmVal = document.getElementById('auth-password-confirm').value;
+      if (password !== confirmVal) {
+        showAuthError('Пароли не совпадают.');
+        return;
+      }
+    }
+
+    const endpoint = needsSetup ? '/api/admin/setup' : '/api/admin/login';
+    const btn = document.getElementById('auth-submit-btn');
+    btn.disabled = true;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.token) {
+        showAuthError(data.error || 'Не удалось войти');
+        return;
+      }
+      authToken = data.token;
+      document.getElementById('auth-password').value = '';
+      document.getElementById('auth-password-confirm').value = '';
+      await openEditor();
+    } catch {
+      showAuthError('Ошибка сети при входе.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function openEditor() {
+    const res = await fetch('/api/admin/content', {
+      headers: { Authorization: 'Bearer ' + authToken },
+    });
+    if (!res.ok) {
+      showAuthError('Не удалось загрузить содержимое сайта.');
+      return;
+    }
+    siteData = await res.json();
+    hasUnsaved = false;
+    saveStatus.className = 'save-banner hidden';
+    authScreen.classList.add('hidden');
+    editorScreen.classList.remove('hidden');
+    renderTabs();
+    renderPanel();
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    authToken = null;
+    siteData = null;
+    hasUnsaved = false;
+    editorScreen.classList.add('hidden');
+    authScreen.classList.remove('hidden');
+    needsSetup = false;
+    document.getElementById('auth-title').textContent = 'Вход в редактор';
+    document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты, цены, расписание и фотографии на сайте.';
+    document.getElementById('auth-confirm-wrap').classList.add('hidden');
+    document.getElementById('auth-submit-btn').textContent = 'Войти в редактор';
+  });
+
+  function renderTabs() {
+    const nav = document.getElementById('tabs');
+    nav.textContent = '';
+    TABS.forEach(tab => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (tab.id === activeTab ? ' active' : '');
+      btn.textContent = tab.label;
+      btn.addEventListener('click', () => {
+        activeTab = tab.id;
+        renderTabs();
+        renderPanel();
+      });
+      nav.appendChild(btn);
+    });
+  }
+
+  function makeField(labelText, value, onChange, multiline = false, hintText = '') {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    wrap.appendChild(label);
+
+    const input = document.createElement(multiline ? 'textarea' : 'input');
+    if (!multiline) input.type = 'text';
+    input.value = value || '';
+    input.addEventListener('input', () => {
+      onChange(input.value);
+      markDirty();
+    });
+    wrap.appendChild(input);
+
+    if (hintText) {
+      const hint = document.createElement('span');
+      hint.className = 'hint';
+      hint.textContent = hintText;
+      wrap.appendChild(hint);
+    }
+    return wrap;
+  }
+
+  function makeRow(el1, el2) {
+    const row = document.createElement('div');
+    row.className = 'field-row';
+    row.appendChild(el1);
+    row.appendChild(el2);
+    return row;
+  }
+
+  function makePhotoControl(labelText, currentUrl, onChange) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    wrap.appendChild(label);
+
+    const box = document.createElement('div');
+    box.className = 'photo-box';
+
+    const thumb = document.createElement('div');
+    thumb.className = 'photo-thumb';
+    function updateThumb(url) {
+      thumb.textContent = '';
+      const previewSrc = sanitizePreviewUrl(url);
+      if (previewSrc) {
+        const img = document.createElement('img');
+        img.src = previewSrc;
+        img.alt = 'Превью';
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = 'Заглушка';
+      }
+    }
+    updateThumb(currentUrl);
+    box.appendChild(thumb);
+
+    const controls = document.createElement('div');
+    controls.className = 'photo-controls';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/jpeg,image/png,image/webp';
+    fileInput.className = 'hidden';
+
+    const uploadBtn = document.createElement('button');
+    uploadBtn.type = 'button';
+    uploadBtn.className = 'btn btn-secondary';
+    uploadBtn.textContent = currentUrl ? 'Заменить фото' : 'Загрузить фото';
+    uploadBtn.addEventListener('click', () => fileInput.click());
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'btn btn-danger';
+    clearBtn.textContent = 'Оставить заглушку';
+    if (!currentUrl) clearBtn.classList.add('hidden');
+    clearBtn.addEventListener('click', () => {
+      onChange('');
+      updateThumb('');
+      uploadBtn.textContent = 'Загрузить фото';
+      clearBtn.classList.add('hidden');
+      markDirty();
+    });
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showSaveStatus('err', 'Файл слишком большой (максимум 5 МБ)');
+        return;
+      }
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'Загрузка…';
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + authToken,
+          },
+          body: JSON.stringify({ dataUrl }),
+        });
+        const result = await res.json();
+        if (!res.ok || !result.url) {
+          throw new Error(result.error || 'Ошибка загрузки');
+        }
+        onChange(result.url);
+        updateThumb(result.url);
+        uploadBtn.textContent = 'Заменить фото';
+        clearBtn.classList.remove('hidden');
+        markDirty();
+      } catch (err) {
+        showSaveStatus('err', err.message || 'Не удалось загрузить фото');
+        uploadBtn.textContent = currentUrl ? 'Заменить фото' : 'Загрузить фото';
+      } finally {
+        uploadBtn.disabled = false;
+        fileInput.value = '';
+      }
+    });
+
+    controls.appendChild(fileInput);
+    controls.appendChild(uploadBtn);
+    controls.appendChild(clearBtn);
+    box.appendChild(controls);
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  function renderPanel() {
+    const panel = document.getElementById('panel-body');
+    panel.textContent = '';
+
+    const h2 = document.createElement('h2');
+    const desc = document.createElement('p');
+    desc.className = 'panel-desc';
+    const fields = document.createElement('div');
+    fields.className = 'fields';
+
+    if (activeTab === 'hero') {
+      h2.textContent = 'Первый экран и контакты';
+      desc.textContent = 'Основные тексты на главном экране, номер телефона, адрес и ссылки на соцсети.';
+      siteData.brand = siteData.brand || {};
+      siteData.hero = siteData.hero || {};
+      siteData.contactsSection = siteData.contactsSection || {};
+
+      fields.appendChild(makeRow(
+        makeField('Телефон на сайте', siteData.brand.phone, v => {
+          siteData.brand.phone = v;
+          const cleanDigits = v.replace(/[^\d+]/g, '');
+          if (cleanDigits) siteData.brand.phoneHref = 'tel:' + cleanDigits;
+        }),
+        makeField('Адрес студии', siteData.brand.address, v => {
+          siteData.brand.address = v;
+          siteData.contactsSection.mapAddress = v;
+        })
+      ));
+      fields.appendChild(makeRow(
+        makeField('Ссылка на ВКонтакте', siteData.brand.vkUrl, v => { siteData.brand.vkUrl = v; }),
+        makeField('Ссылка на MAX', siteData.brand.maxUrl, v => { siteData.brand.maxUrl = v; })
+      ));
+      const div = document.createElement('div');
+      div.className = 'divider';
+      fields.appendChild(div);
+
+      fields.appendChild(makeField('Главный заголовок', siteData.hero.title, v => { siteData.hero.title = v; }));
+      fields.appendChild(makeField('Подзаголовок', siteData.hero.subtitle, v => { siteData.hero.subtitle = v; }, true));
+      fields.appendChild(makeRow(
+        makeField('Текст главной кнопки', siteData.hero.button, v => { siteData.hero.button = v; }),
+        makeField('Подпись под фото (ФИО)', siteData.hero.personName, v => { siteData.hero.personName = v; })
+      ));
+      fields.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; }));
+    }
+
+    if (activeTab === 'stats') {
+      h2.textContent = 'Опыт в цифрах';
+      desc.textContent = 'Три ключевых показателя доверия под первым экраном.';
+      siteData.stats = siteData.stats || {};
+      fields.appendChild(makeRow(
+        makeField('Цифра 1', siteData.stats.stat1_num, v => { siteData.stats.stat1_num = v; }),
+        makeField('Подпись 1', siteData.stats.stat1_text, v => { siteData.stats.stat1_text = v; })
+      ));
+      fields.appendChild(makeRow(
+        makeField('Цифра 2', siteData.stats.stat2_num, v => { siteData.stats.stat2_num = v; }),
+        makeField('Подпись 2', siteData.stats.stat2_text, v => { siteData.stats.stat2_text = v; })
+      ));
+      fields.appendChild(makeRow(
+        makeField('Цифра 3', siteData.stats.stat3_num, v => { siteData.stats.stat3_num = v; }),
+        makeField('Подпись 3', siteData.stats.stat3_text, v => { siteData.stats.stat3_text = v; })
+      ));
+    }
+
+    if (activeTab === 'about') {
+      h2.textContent = 'О руководителе';
+      desc.textContent = 'Информация о Марине Алексеевой, фотография и ключевые факты.';
+      siteData.about = siteData.about || {};
+
+      fields.appendChild(makeField('Заголовок блока', siteData.about.title, v => { siteData.about.title = v; }));
+      fields.appendChild(makeField('Текст о руководителе', siteData.about.text, v => { siteData.about.text = v; }, true));
+      fields.appendChild(makePhotoControl('Фотография в разделе «О руководителе»', siteData.about.photo, v => { siteData.about.photo = v; }));
+      fields.appendChild(makeRow(
+        makeField('Блок 1: заголовок', siteData.about.fact1_title, v => { siteData.about.fact1_title = v; }),
+        makeField('Блок 1: текст', siteData.about.fact1_text, v => { siteData.about.fact1_text = v; })
+      ));
+      fields.appendChild(makeRow(
+        makeField('Блок 2: заголовок', siteData.about.fact2_title, v => { siteData.about.fact2_title = v; }),
+        makeField('Блок 2: текст', siteData.about.fact2_text, v => { siteData.about.fact2_text = v; })
+      ));
+    }
+
+    if (activeTab === 'approach') {
+      h2.textContent = 'Наш подход';
+      desc.textContent = 'Ключевая цитата и принципы работы в мини-группах.';
+      siteData.approach = siteData.approach || {};
+      fields.appendChild(makeField('Цитата', siteData.approach.title, v => { siteData.approach.title = v; }, true));
+      fields.appendChild(makeField('Поясняющий текст', siteData.approach.text, v => { siteData.approach.text = v; }, true));
+      fields.appendChild(makeField('Пункт 1', siteData.approach.point1, v => { siteData.approach.point1 = v; }));
+      fields.appendChild(makeField('Пункт 2', siteData.approach.point2, v => { siteData.approach.point2 = v; }));
+      fields.appendChild(makeField('Пункт 3', siteData.approach.point3, v => { siteData.approach.point3 = v; }));
+    }
+
+    if (activeTab === 'gallery') {
+      h2.textContent = 'Фотографии занятий';
+      desc.textContent = 'Загрузите реальные фотографии из студии или оставьте заглушки до согласования.';
+      siteData.gallery = siteData.gallery || [];
+
+      siteData.gallery.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const head = document.createElement('div');
+        head.className = 'item-head';
+        const title = document.createElement('strong');
+        title.textContent = 'Карточка ' + (idx + 1);
+        head.appendChild(title);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-danger';
+        del.textContent = 'Удалить';
+        del.addEventListener('click', () => {
+          siteData.gallery.splice(idx, 1);
+          markDirty();
+          renderPanel();
+        });
+        head.appendChild(del);
+        card.appendChild(head);
+
+        card.appendChild(makeRow(
+          makeField('Подпись на фото', item.title, v => { item.title = v; item.alt = v; }),
+          makeField('Категория', item.category, v => { item.category = v; })
+        ));
+        card.appendChild(makePhotoControl('Изображение', item.image, v => { item.image = v; }));
+        fields.appendChild(card);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn btn-add';
+      addBtn.textContent = '+ Добавить фотографию';
+      addBtn.addEventListener('click', () => {
+        siteData.gallery.push({
+          title: 'Новое фото занятия',
+          category: 'Занятия в студии',
+          image: '',
+          alt: 'Занятия в студии Развитие рядом',
+        });
+        markDirty();
+        renderPanel();
+      });
+      fields.appendChild(addBtn);
+    }
+
+    if (activeTab === 'reviews') {
+      h2.textContent = 'Отзывы родителей';
+      desc.textContent = 'Вставьте реальные отзывы из сообщества ВКонтакте без изменения смысла.';
+      siteData.reviews = siteData.reviews || [];
+
+      siteData.reviews.forEach((rev, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const head = document.createElement('div');
+        head.className = 'item-head';
+        const title = document.createElement('strong');
+        title.textContent = 'Отзыв ' + (idx + 1);
+        head.appendChild(title);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-danger';
+        del.textContent = 'Удалить';
+        del.addEventListener('click', () => {
+          siteData.reviews.splice(idx, 1);
+          markDirty();
+          renderPanel();
+        });
+        head.appendChild(del);
+        card.appendChild(head);
+
+        card.appendChild(makeField('Текст отзыва', rev.text, v => { rev.text = v; }, true));
+        card.appendChild(makeRow(
+          makeField('Имя родителя', rev.author, v => { rev.author = v; }),
+          makeField('Источник', rev.source, v => { rev.source = v; })
+        ));
+        fields.appendChild(card);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn btn-add';
+      addBtn.textContent = '+ Добавить отзыв';
+      addBtn.addEventListener('click', () => {
+        siteData.reviews.push({
+          text: '',
+          author: 'Имя родителя',
+          source: 'Источник: ВКонтакте',
+        });
+        markDirty();
+        renderPanel();
+      });
+      fields.appendChild(addBtn);
+    }
+
+    if (activeTab === 'custom') {
+      h2.textContent = 'Дополнительные разделы';
+      desc.textContent = 'Добавляйте новые блоки на сайт (например, расписание на месяц, стоимость абонементов или анонс набора в группу).';
+      siteData.customSections = siteData.customSections || [];
+
+      siteData.customSections.forEach((sec, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const head = document.createElement('div');
+        head.className = 'item-head';
+        const title = document.createElement('strong');
+        title.textContent = 'Дополнительный раздел ' + (idx + 1);
+        head.appendChild(title);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-danger';
+        del.textContent = 'Удалить';
+        del.addEventListener('click', () => {
+          siteData.customSections.splice(idx, 1);
+          markDirty();
+          renderPanel();
+        });
+        head.appendChild(del);
+        card.appendChild(head);
+
+        card.appendChild(makeRow(
+          makeField('Надзаголовок (необязательно)', sec.kicker, v => { sec.kicker = v; }),
+          makeField('Заголовок раздела', sec.title, v => { sec.title = v; })
+        ));
+        card.appendChild(makeField('Текст раздела', sec.text, v => { sec.text = v; }, true));
+        card.appendChild(makeRow(
+          makeField('Текст кнопки (необязательно)', sec.ctaText, v => { sec.ctaText = v; }),
+          makeField('Куда ведёт кнопка', sec.ctaHref, v => { sec.ctaHref = v; }, false, 'Например: #contacts')
+        ));
+        fields.appendChild(card);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn btn-add';
+      addBtn.textContent = '+ Добавить новый раздел';
+      addBtn.addEventListener('click', () => {
+        siteData.customSections.push({
+          kicker: 'Набор в мини-группу',
+          title: 'Расписание и стоимость занятий',
+          text: 'Подробная информация о расписании групп и стоимости занятий.',
+          ctaText: 'Уточнить наличие мест',
+          ctaHref: '#contacts',
+        });
+        markDirty();
+        renderPanel();
+      });
+      fields.appendChild(addBtn);
+    }
+
+    if (activeTab === 'security') {
+      h2.textContent = 'Пароль доступа';
+      desc.textContent = 'Смена пароля для входа в редактор сайта.';
+
+      if (envConfigured) {
+        const note = document.createElement('div');
+        note.className = 'notice ok';
+        note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
+        fields.appendChild(note);
+      } else {
+        const statusMsg = document.createElement('div');
+        statusMsg.className = 'notice hidden';
+        fields.appendChild(statusMsg);
+
+        const form = document.createElement('form');
+        form.className = 'fields';
+
+        const curWrap = document.createElement('div');
+        curWrap.className = 'field';
+        const curLbl = document.createElement('label');
+        curLbl.textContent = 'Текущий пароль';
+        const curInp = document.createElement('input');
+        curInp.type = 'password';
+        curInp.required = true;
+        curWrap.appendChild(curLbl);
+        curWrap.appendChild(curInp);
+
+        const newWrap = document.createElement('div');
+        newWrap.className = 'field';
+        const newLbl = document.createElement('label');
+        newLbl.textContent = 'Новый пароль (от 6 символов)';
+        const newInp = document.createElement('input');
+        newInp.type = 'password';
+        newInp.minLength = 6;
+        newInp.required = true;
+        newWrap.appendChild(newLbl);
+        newWrap.appendChild(newInp);
+
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.className = 'btn btn-primary';
+        submit.style.justifySelf = 'start';
+        submit.textContent = 'Обновить пароль';
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          statusMsg.className = 'notice hidden';
+          submit.disabled = true;
+          try {
+            const res = await fetch('/api/admin/change-password', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + authToken,
+              },
+              body: JSON.stringify({
+                currentPassword: curInp.value,
+                newPassword: newInp.value,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error || 'Не удалось сменить пароль');
+            }
+            curInp.value = '';
+            newInp.value = '';
+            statusMsg.className = 'notice ok';
+            statusMsg.textContent = 'Пароль успешно обновлён.';
+          } catch (err) {
+            statusMsg.className = 'notice err';
+            statusMsg.textContent = err.message || 'Ошибка при смене пароля';
+          } finally {
+            submit.disabled = false;
+          }
+        });
+
+        form.appendChild(curWrap);
+        form.appendChild(newWrap);
+        form.appendChild(submit);
+        fields.appendChild(form);
+      }
+    }
+
+    panel.appendChild(h2);
+    panel.appendChild(desc);
+    panel.appendChild(fields);
+  }
+
+  document.getElementById('save-btn').addEventListener('click', async () => {
+    if (!siteData || !authToken) return;
+    const btn = document.getElementById('save-btn');
+    btn.disabled = true;
+    btn.textContent = 'Сохранение…';
+    try {
+      const res = await fetch('/api/admin/content', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + authToken,
+        },
+        body: JSON.stringify(siteData),
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.error || 'Ошибка сохранения');
+      }
+      siteData = result.data;
+      hasUnsaved = false;
+      showSaveStatus('ok', 'Изменения сохранены на сайте');
+    } catch (err) {
+      showSaveStatus('err', err.message || 'Не удалось сохранить');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить изменения';
+    }
+  });
+
+  document.getElementById('export-btn').addEventListener('click', () => {
+    if (!siteData) return;
+    const blob = new Blob([JSON.stringify(siteData, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  initAuth();
+})();
+</script>
 </body>
 </html>
