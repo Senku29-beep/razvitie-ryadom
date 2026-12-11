@@ -11,41 +11,69 @@
 :root{
   --white:#FFFFFF;
   --surface:#F8F7F4;
+  --surface-alt:#F1EFE9;
   --ink:#151719;
   --body:#42474B;
   --muted:#666C70;
   --orange:#FF9900;
   --orange-hover:#E68A00;
-  --orange-soft:#FFF3DF;
+  --orange-soft:#FFF4E0;
   --blue:#193E50;
   --blue-deep:#122E3C;
+  --blue-soft:#EEF3F6;
   --line:#E6E4DD;
+  --line-strong:#D5D2C8;
   --shadow:0 20px 56px rgba(25,62,80,.08);
   --danger:#B42318;
   --danger-bg:#FEF3F2;
+  --danger-line:#F5C2C0;
+  --warn:#9A4B00;
+  --warn-bg:#FFF6E6;
+  --warn-line:#F3CFA0;
   --ok:#155E34;
   --ok-bg:#ECFDF3;
+  --ok-line:#A6F4C5;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;
   background:var(--surface);
   color:var(--ink);
   font-size:15px;
-  line-height:1.6;
+  line-height:1.58;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible{
+  outline:2px solid var(--orange);
+  outline-offset:2px;
+}
 h1,h2{
   font-family:"Playfair Display",Georgia,serif;
   letter-spacing:-.02em;
   color:var(--blue);
 }
 .hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
 
-/* Auth screen */
+@keyframes panelEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardEnter{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Auth Screen */
 .auth-wrap{
   min-height:100vh;
   display:flex;
@@ -56,26 +84,26 @@ h1,h2{
 }
 .auth-card{
   width:100%;
-  max-width:450px;
+  max-width:460px;
   background:var(--white);
   border:1px solid var(--line);
   border-radius:24px;
   padding:36px;
   box-shadow:var(--shadow);
-  animation:panelEnter .35s cubic-bezier(.22,1,.36,1) both;
+  animation:panelEnter .32s cubic-bezier(.22,1,.36,1) both;
 }
 .auth-brand{
   display:flex;
   align-items:center;
   gap:14px;
-  margin-bottom:26px;
+  margin-bottom:24px;
 }
 .auth-brand img{
   width:48px;
   height:48px;
   border-radius:12px;
   object-fit:cover;
-  border:1px solid rgba(25,62,80,.1);
+  border:1px solid var(--line);
 }
 .auth-brand strong{
   display:block;
@@ -95,158 +123,328 @@ h1,h2{
   line-height:1.15;
 }
 .auth-card p{
-  margin:0 0 24px;
+  margin:0 0 22px;
   font-size:14px;
   color:var(--body);
 }
 
-@keyframes panelEnter{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes cardEnter{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-/* App Shell */
+/* Topbar */
 .topbar{
   position:sticky;
   top:0;
-  z-index:50;
-  background:rgba(255,255,255,.95);
-  backdrop-filter:blur(16px);
+  z-index:60;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .topbar-inner{
-  max-width:1180px;
+  max-width:1280px;
   margin:0 auto;
-  padding:14px 24px;
+  padding:12px 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  flex-wrap:wrap;
 }
 .topbar-left{
   display:flex;
   align-items:center;
   gap:12px;
-  flex-wrap:wrap;
+  min-width:0;
 }
-.topbar-left img{
+.topbar-logo{
   width:40px;
   height:40px;
   border-radius:10px;
   object-fit:cover;
+  border:1px solid var(--line);
+  flex:none;
 }
-.topbar-title{
-  font-size:15px;
-  font-weight:800;
-  color:var(--blue);
-  letter-spacing:.02em;
+.topbar-meta{
+  display:grid;
+  gap:2px;
+  min-width:0;
 }
-.topbar-actions{
+.topbar-title-row{
   display:flex;
   align-items:center;
   gap:10px;
   flex-wrap:wrap;
 }
+.topbar-title{
+  font-size:14px;
+  font-weight:800;
+  color:var(--blue);
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.topbar-crumb{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  flex-shrink:0;
+}
+.save-state{
+  display:inline-flex;
+  align-items:center;
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:8px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.save-state.clean{
+  background:var(--surface);
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+.save-state.dirty{
+  background:var(--warn-bg);
+  color:var(--warn);
+  border:1px solid var(--warn-line);
+}
+.save-state.ok{
+  background:var(--ok-bg);
+  color:var(--ok);
+  border:1px solid var(--ok-line);
+}
+.save-state.err{
+  background:var(--danger-bg);
+  color:var(--danger);
+  border:1px solid var(--danger-line);
+}
 
+/* Layout */
 .layout{
-  max-width:1180px;
+  max-width:1280px;
   margin:0 auto;
-  padding:28px 24px 72px;
+  padding:24px 24px 96px;
   display:grid;
-  grid-template-columns:265px 1fr;
+  grid-template-columns:276px minmax(0,1fr);
   gap:24px;
   align-items:start;
 }
 .sidebar{
   position:sticky;
-  top:88px;
+  top:84px;
   background:var(--white);
   border:1px solid var(--line);
   border-radius:20px;
-  padding:10px;
+  padding:14px 10px;
   display:grid;
-  gap:4px;
+  gap:12px;
+}
+.nav-group{
+  display:grid;
+  gap:3px;
+}
+.nav-group-title{
+  padding:4px 12px 2px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
 }
 .tab-btn{
+  width:100%;
   border:0;
   background:transparent;
   text-align:left;
-  padding:12px 14px;
+  padding:10px 12px;
+  min-height:42px;
   border-radius:12px;
-  font-size:14px;
+  font-size:13px;
   font-weight:600;
   color:var(--body);
   cursor:pointer;
-  transition:background .2s ease, color .2s ease, transform .2s ease;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  transition:background .16s ease, color .16s ease;
+}
+.tab-btn-main{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.tab-num{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  flex:none;
+}
+.tab-label{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.tab-count{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  flex:none;
 }
 .tab-btn:hover{
   background:var(--surface);
   color:var(--blue);
-  transform:translateX(2px);
 }
 .tab-btn.active{
   background:var(--blue);
-  color:#fff;
-  transform:none;
-  box-shadow:0 8px 20px rgba(25,62,80,.14);
+  color:var(--white);
+}
+.tab-btn.active .tab-num,
+.tab-btn.active .tab-count{
+  color:rgba(255,255,255,.78);
 }
 
+.sidebar-foot{
+  border-top:1px solid var(--line);
+  padding:10px 10px 2px;
+  display:grid;
+  gap:6px;
+}
+.sidebar-tip{
+  margin:0;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--muted);
+}
+
+/* Main Panel */
 .panel{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:24px;
-  padding:32px;
-  box-shadow:0 10px 30px rgba(25,62,80,.04);
+  border-radius:22px;
+  padding:30px 32px;
 }
 .panel.is-animating{
-  animation:panelEnter .28s cubic-bezier(.22,1,.36,1) both;
+  animation:panelEnter .24s cubic-bezier(.22,1,.36,1) both;
+}
+.panel-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+.panel-header-text{
+  display:grid;
+  gap:6px;
+  max-width:680px;
+}
+.panel-eyebrow{
+  font-size:12px;
+  font-weight:700;
+  color:var(--orange-hover);
+  letter-spacing:.03em;
 }
 .panel h2{
-  margin:0 0 8px;
+  margin:0;
   font-size:28px;
   line-height:1.15;
 }
 .panel-desc{
-  margin:0 0 26px;
+  margin:0;
   font-size:14px;
   color:var(--muted);
+}
+.panel-header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
 .fields{
   display:grid;
-  gap:18px;
+  gap:20px;
 }
+.subsection{
+  display:grid;
+  gap:14px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+.subsection:first-child{
+  padding-top:0;
+  border-top:0;
+}
+.subsection-head{
+  display:grid;
+  gap:3px;
+}
+.subsection-head h3{
+  margin:0;
+  font-size:15px;
+  font-weight:800;
+  color:var(--blue);
+}
+.subsection-head p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
 .field-row{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px;
 }
+.field-row-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
 .field{
   display:grid;
   gap:6px;
+  align-content:start;
 }
 .field label{
   font-size:12px;
   font-weight:700;
   color:var(--blue);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.char-count{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
 .field input[type="text"],
 .field input[type="password"],
 .field input[type="url"],
 .field textarea{
   width:100%;
-  border:1px solid #D7D4CC;
+  border:1px solid var(--line-strong);
   border-radius:12px;
-  padding:11px 14px;
+  padding:10px 13px;
+  min-height:42px;
   background:var(--surface);
   color:var(--ink);
   font-size:14px;
-  outline:none;
   transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .field input:focus,
@@ -254,15 +452,734 @@ h1,h2{
   background:var(--white);
   border-color:var(--orange);
   box-shadow:0 0 0 3px rgba(255,153,0,.15);
+  outline:none;
 }
 .field textarea{
-  min-height:92px;
+  min-height:88px;
   resize:vertical;
+  line-height:1.5;
 }
 .hint{
   font-size:12px;
   color:var(--muted);
+  line-height:1.45;
 }
+
+/* Inline validation / tip banner */
+.inline-alert{
+  padding:11px 14px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.45;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.inline-alert.warn{
+  background:var(--warn-bg);
+  color:var(--warn);
+  border:1px solid var(--warn-line);
+}
+.inline-alert.info{
+  background:var(--blue-soft);
+  color:var(--blue);
+  border:1px solid #D3DFE6;
+}
+
+/* Live Section Preview System */
+.preview-box{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 20px;
+  background:var(--surface);
+  display:grid;
+  gap:12px;
+}
+.preview-box.is-compact{
+  padding:14px 16px;
+}
+.preview-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.preview-caption{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.preview-toggle-btn{
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--body);
+  border-radius:8px;
+  padding:4px 10px;
+  min-height:28px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+.preview-toggle-btn:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+.preview-stage{
+  display:grid;
+  gap:12px;
+}
+.preview-box.is-collapsed .preview-stage{
+  display:none;
+}
+
+/* Hero Preview */
+.preview-hero-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  color:var(--body);
+}
+.preview-hero-brand{
+  font-weight:800;
+  color:var(--blue);
+  letter-spacing:.02em;
+}
+.preview-hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(170px,.65fr);
+  gap:18px;
+  align-items:center;
+}
+.preview-hero-copy{
+  display:grid;
+  gap:9px;
+}
+.preview-photo-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  display:grid;
+  gap:8px;
+}
+.preview-photo-frame{
+  aspect-ratio:4/3;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--blue-soft);
+  display:grid;
+  place-items:center;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  text-align:center;
+  padding:8px;
+}
+.preview-photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.preview-photo-meta strong{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  color:var(--blue);
+}
+.preview-photo-meta span{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.preview-kicker{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--orange-hover);
+}
+.preview-serif{
+  margin:0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:23px;
+  line-height:1.18;
+  color:var(--blue);
+  font-weight:600;
+}
+.preview-serif em{
+  font-style:italic;
+  color:var(--orange-hover);
+}
+.preview-sub{
+  margin:0;
+  font-size:13px;
+  color:var(--body);
+  line-height:1.5;
+}
+.preview-btn-mock{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  justify-self:start;
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--orange);
+  color:#111;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* Stats Preview */
+.preview-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.preview-stat-cell{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  display:grid;
+  gap:2px;
+}
+.preview-stat-num{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:24px;
+  font-weight:700;
+  color:var(--blue);
+  font-variant-numeric:tabular-nums;
+}
+.preview-stat-text{
+  font-size:12px;
+  color:var(--body);
+}
+
+/* Services & Custom Cards Preview */
+.preview-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+.preview-mini-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 14px;
+  display:grid;
+  gap:6px;
+  align-content:start;
+}
+.preview-mini-icon{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:var(--orange-soft);
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:800;
+}
+.preview-mini-card h5{
+  margin:0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:16px;
+  line-height:1.25;
+  color:var(--blue);
+}
+.preview-mini-card p{
+  margin:0;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--body);
+}
+.preview-mini-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--blue);
+  font-variant-numeric:tabular-nums;
+}
+.preview-mini-meta span{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:2px 7px;
+}
+.preview-mini-link{
+  font-size:12px;
+  font-weight:700;
+  color:var(--orange-hover);
+  margin-top:2px;
+}
+
+/* About Preview */
+.preview-about-grid{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+.preview-facts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.preview-fact{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+}
+.preview-fact strong{
+  display:block;
+  font-size:12px;
+  color:var(--blue);
+}
+.preview-fact span{
+  display:block;
+  font-size:12px;
+  color:var(--body);
+}
+
+/* Approach Preview */
+.preview-points{
+  display:grid;
+  gap:6px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+}
+.preview-point{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  font-size:12px;
+  color:var(--body);
+}
+.preview-point span:first-child{
+  font-weight:800;
+  color:var(--orange-hover);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Gallery & Photo Preview */
+.preview-photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:10px;
+}
+.preview-gal-tile{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  display:grid;
+}
+.preview-gal-img{
+  aspect-ratio:4/3;
+  background:var(--blue-soft);
+  display:grid;
+  place-items:center;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:700;
+}
+.preview-gal-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.preview-gal-cap{
+  padding:8px 10px;
+  display:grid;
+  gap:2px;
+}
+.preview-gal-cat{
+  font-size:10px;
+  font-weight:700;
+  color:var(--orange-hover);
+}
+.preview-gal-title{
+  font-size:12px;
+  font-weight:700;
+  color:var(--blue);
+  line-height:1.3;
+}
+
+/* Reviews Preview */
+.preview-rev-quote{
+  margin:0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--body);
+}
+.preview-rev-author{
+  font-size:12px;
+  font-weight:800;
+  color:var(--blue);
+}
+.preview-rev-src{
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* Contacts Preview */
+.preview-contacts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.preview-social-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.preview-social-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:8px;
+  background:var(--white);
+  border:1px solid var(--line);
+  font-size:12px;
+  font-weight:700;
+  color:var(--blue);
+}
+.preview-social-chip.is-hidden-site{
+  color:var(--muted);
+  border-style:dashed;
+  text-decoration:line-through;
+}
+.preview-legal-strip{
+  font-size:12px;
+  color:var(--body);
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:3px;
+}
+
+/* Collapsible Item Cards */
+.item-card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--white);
+  overflow:hidden;
+  animation:cardEnter .2s cubic-bezier(.22,1,.36,1) both;
+  transition:border-color .18s ease;
+}
+.item-card:hover{
+  border-color:var(--line-strong);
+}
+.item-head{
+  padding:12px 16px;
+  background:var(--surface);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.item-card.is-open .item-head{
+  border-bottom:1px solid var(--line);
+}
+.item-head-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1 1 240px;
+}
+.item-toggle{
+  border:0;
+  background:transparent;
+  padding:0;
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-align:left;
+  cursor:pointer;
+  min-width:0;
+  flex:1;
+  min-height:36px;
+}
+.item-chevron{
+  width:24px;
+  height:24px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+  flex:none;
+  transition:transform .16s ease;
+}
+.item-card.is-open .item-chevron{
+  transform:rotate(90deg);
+}
+.item-mini-thumb{
+  width:38px;
+  height:38px;
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--white);
+  display:grid;
+  place-items:center;
+  font-size:10px;
+  color:var(--muted);
+  flex:none;
+}
+.item-mini-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.item-title-wrap{
+  display:grid;
+  gap:1px;
+  min-width:0;
+}
+.item-title-wrap strong{
+  font-size:14px;
+  font-weight:700;
+  color:var(--blue);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.item-subtitle{
+  font-size:12px;
+  color:var(--muted);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.item-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  flex-shrink:0;
+}
+.item-body{
+  padding:18px 18px 20px;
+  display:grid;
+  gap:16px;
+}
+.item-card:not(.is-open) .item-body{
+  display:none;
+}
+
+.sublist{
+  display:grid;
+  gap:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.subrow{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  display:grid;
+  gap:12px;
+}
+.subrow-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.subrow-head strong{
+  font-size:13px;
+  font-weight:800;
+  color:var(--blue);
+}
+
+/* Segmented controls */
+.type-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  padding:4px;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+.type-switch.cols-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.type-option{
+  border:0;
+  background:transparent;
+  border-radius:9px;
+  padding:8px 10px;
+  min-height:36px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--body);
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.type-option:hover{
+  color:var(--blue);
+  background:var(--white);
+}
+.type-option.active{
+  background:var(--blue);
+  color:var(--white);
+}
+
+/* Quick Presets */
+.preset-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:2px;
+}
+.preset-btn{
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--body);
+  border-radius:8px;
+  padding:4px 10px;
+  min-height:30px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.preset-btn:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+
+/* Photo Upload Widget with Drag & Drop */
+.photo-box{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px;
+  border:1px dashed #C7C2B6;
+  border-radius:14px;
+  background:var(--surface);
+  flex-wrap:wrap;
+  transition:border-color .16s ease, background .16s ease;
+}
+.photo-box.is-dragover{
+  border-color:var(--orange);
+  background:var(--orange-soft);
+}
+.photo-thumb{
+  width:88px;
+  height:88px;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-align:center;
+  padding:6px;
+  flex:none;
+}
+.photo-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.photo-right{
+  display:grid;
+  gap:8px;
+  flex:1 1 220px;
+}
+.photo-controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.photo-meta{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* Collapsible details boxes */
+.help-box,
+.advanced-box{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  padding:13px 16px;
+  font-size:13px;
+  color:var(--body);
+}
+.help-box summary,
+.advanced-box summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--blue);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.help-box summary::-webkit-details-marker,
+.advanced-box summary::-webkit-details-marker{display:none}
+.help-box summary::after,
+.advanced-box summary::after{
+  content:'Развернуть';
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+}
+.help-box[open] summary::after,
+.advanced-box[open] summary::after{
+  content:'Свернуть';
+}
+.help-box ol{
+  margin:12px 0 0;
+  padding-left:20px;
+  display:grid;
+  gap:6px;
+  font-size:13px;
+}
+.advanced-body{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:14px;
+}
+
 .check-inline{
   display:flex;
   align-items:center;
@@ -277,113 +1194,17 @@ h1,h2{
   accent-color:var(--orange);
   cursor:pointer;
 }
-.help-box{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--surface);
-  padding:12px 14px;
-  font-size:12px;
-  color:var(--body);
-}
-.help-box summary{
-  cursor:pointer;
-  font-weight:700;
-  color:var(--blue);
-}
-.help-box ol{
-  margin:10px 0 0;
-  padding-left:18px;
-  display:grid;
-  gap:6px;
-}
 
-.item-card{
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:20px;
-  background:var(--surface);
-  display:grid;
-  gap:14px;
-  animation:cardEnter .24s cubic-bezier(.22,1,.36,1) both;
-  transition:border-color .2s ease, box-shadow .2s ease;
-}
-.item-card:hover{
-  border-color:#D7D3C8;
-  box-shadow:0 10px 26px rgba(25,62,80,.05);
-}
-.item-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.item-head strong{
-  font-size:14px;
-  font-weight:800;
-  color:var(--blue);
-}
-.item-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-/* Segmented type switcher & nested photo cards for custom sections */
-.type-switch{
-  display:inline-grid;
-  grid-template-columns:1fr 1fr;
-  gap:4px;
-  padding:4px;
-  border-radius:14px;
-  background:var(--white);
-  border:1px solid var(--line);
-}
-.type-option{
-  border:0;
-  background:transparent;
-  border-radius:10px;
-  padding:9px 14px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--body);
-  cursor:pointer;
-  transition:background .2s ease, color .2s ease, transform .15s ease;
-}
-.type-option:hover{
-  color:var(--blue);
-  background:var(--surface);
-}
-.type-option.active{
-  background:var(--blue);
-  color:#fff;
-}
-.section-photos-wrap{
-  display:grid;
-  gap:12px;
-  padding-top:6px;
-  border-top:1px solid var(--line);
-}
-.photo-subcard{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  display:grid;
-  gap:12px;
-  animation:cardEnter .22s ease both;
-}
 .add-row{
   display:flex;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-top:6px;
+  margin-top:4px;
 }
 .empty-state{
   border:1px dashed #CBC7BC;
-  border-radius:18px;
-  padding:28px 24px;
+  border-radius:16px;
+  padding:28px 22px;
   background:var(--surface);
   text-align:center;
   display:grid;
@@ -401,42 +1222,16 @@ h1,h2{
   max-width:520px;
 }
 
-/* Photo upload widget */
-.photo-box{
+/* Panel sequential footer pager */
+.panel-pager{
+  margin-top:26px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
   display:flex;
   align-items:center;
-  gap:16px;
-  padding:14px;
-  border:1px dashed #CBC7BC;
-  border-radius:14px;
-  background:var(--white);
+  justify-content:space-between;
+  gap:12px;
   flex-wrap:wrap;
-}
-.photo-thumb{
-  width:80px;
-  height:80px;
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--surface);
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  font-size:11px;
-  font-weight:600;
-  color:var(--muted);
-  text-align:center;
-  flex:none;
-}
-.photo-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.photo-controls{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  align-items:center;
 }
 
 /* Buttons */
@@ -444,79 +1239,133 @@ h1,h2{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  min-height:42px;
-  padding:0 18px;
-  border-radius:999px;
+  gap:7px;
+  min-height:40px;
+  padding:0 16px;
+  border-radius:10px;
   border:1px solid transparent;
   font-size:13px;
   font-weight:700;
   cursor:pointer;
   white-space:nowrap;
-  transition:background .15s ease, border-color .15s ease, transform .15s ease;
+  flex-shrink:0;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
 }
+.btn-pill{border-radius:999px}
 .btn-primary{
   background:var(--orange);
   color:#111;
 }
 .btn-primary:hover{
   background:var(--orange-hover);
-  transform:translateY(-1px);
 }
 .btn-secondary{
   background:var(--white);
   color:var(--blue);
   border-color:var(--line);
 }
-.btn-secondary:hover{border-color:var(--blue)}
+.btn-secondary:hover{
+  border-color:var(--blue);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--body);
+  border-color:transparent;
+}
+.btn-ghost:hover{
+  background:var(--surface);
+  color:var(--blue);
+}
 .btn-danger{
   background:var(--danger-bg);
   color:var(--danger);
-  border-color:#F5C2C0;
+  border-color:var(--danger-line);
+  min-height:34px;
+  padding:0 11px;
+  font-size:12px;
+}
+.btn-danger-solid{
+  background:var(--danger);
+  color:var(--white);
+  border-color:var(--danger);
+  min-height:34px;
+  padding:0 11px;
+  font-size:12px;
+}
+.btn-sm{
   min-height:34px;
   padding:0 12px;
   font-size:12px;
 }
+.btn-move{
+  min-width:34px;
+  min-height:34px;
+  padding:0 9px;
+  font-size:13px;
+}
+.btn-move:disabled,
+.btn:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+}
 .btn-add{
-  margin-top:6px;
   background:var(--orange-soft);
   color:var(--blue);
   border:1px dashed var(--orange);
+  min-height:42px;
 }
-.btn:disabled{opacity:.6;cursor:wait}
+.btn-add:hover{
+  background:#FFE8C2;
+}
 
 .notice{
   padding:12px 14px;
   border-radius:12px;
   font-size:13px;
   font-weight:600;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .notice.ok{
   background:var(--ok-bg);
   color:var(--ok);
-  border:1px solid #A6F4C5;
+  border:1px solid var(--ok-line);
 }
 .notice.err{
   background:var(--danger-bg);
   color:var(--danger);
-  border:1px solid #F5C2C0;
+  border:1px solid var(--danger-line);
 }
-.save-banner{
-  font-size:12px;
-  font-weight:700;
-  padding:5px 12px;
-  border-radius:999px;
-  transition:opacity .2s ease, transform .2s ease;
-}
-.save-banner.ok{background:var(--ok-bg);color:var(--ok)}
-.save-banner.err{background:var(--danger-bg);color:var(--danger)}
-.save-banner.dirty{background:var(--orange-soft);color:var(--blue)}
 
-.divider{
-  height:1px;
-  background:var(--line);
-  margin:6px 0;
+/* Sticky Save Dock on Dirty */
+.save-dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:55;
+  background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 28px rgba(25,62,80,.08);
+  padding:10px 20px;
+}
+.save-dock-inner{
+  max-width:1280px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.save-dock-text{
+  font-size:13px;
+  font-weight:700;
+  color:var(--blue);
+}
+.save-dock-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 
 /* Interactive Onboarding Tour */
@@ -530,28 +1379,29 @@ h1,h2{
   position:fixed;
   inset:0;
   background:rgba(18,46,60,.52);
-  transition:opacity .25s ease;
 }
 .tour-spotlight{
   position:fixed;
-  border-radius:18px;
-  box-shadow:0 0 0 9999px rgba(18,46,60,.56), 0 0 0 3px var(--orange);
+  border-radius:16px;
+  box-shadow:0 0 0 9999px rgba(18,46,60,.58), 0 0 0 3px var(--orange);
   pointer-events:none;
-  transition:top .28s cubic-bezier(.22,1,.36,1), left .28s cubic-bezier(.22,1,.36,1), width .28s cubic-bezier(.22,1,.36,1), height .28s cubic-bezier(.22,1,.36,1), opacity .22s ease;
+  transition:top .24s cubic-bezier(.22,1,.36,1), left .24s cubic-bezier(.22,1,.36,1), width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1);
   z-index:301;
 }
 .tour-popover{
   position:fixed;
   z-index:302;
-  width:min(390px, calc(100vw - 32px));
+  width:min(430px, calc(100vw - 28px));
+  max-height:calc(100vh - 28px);
+  overflow-y:auto;
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:22px;
+  border-radius:20px;
   padding:22px;
-  box-shadow:0 24px 64px rgba(18,46,60,.26);
+  box-shadow:0 24px 64px rgba(18,46,60,.28);
   display:grid;
-  gap:12px;
-  transition:top .26s cubic-bezier(.22,1,.36,1), left .26s cubic-bezier(.22,1,.36,1), opacity .22s ease, transform .22s ease;
+  gap:11px;
+  transition:top .22s cubic-bezier(.22,1,.36,1), left .22s cubic-bezier(.22,1,.36,1);
 }
 .tour-top{
   display:flex;
@@ -568,9 +1418,9 @@ h1,h2{
   font-variant-numeric:tabular-nums;
 }
 .tour-close{
-  width:30px;
-  height:30px;
-  border-radius:999px;
+  width:32px;
+  height:32px;
+  border-radius:10px;
   border:1px solid var(--line);
   background:var(--surface);
   color:var(--blue);
@@ -583,8 +1433,8 @@ h1,h2{
 .tour-popover h3{
   margin:0;
   font-family:"Playfair Display",Georgia,serif;
-  font-size:22px;
-  line-height:1.18;
+  font-size:21px;
+  line-height:1.2;
   color:var(--blue);
 }
 .tour-popover p{
@@ -593,48 +1443,95 @@ h1,h2{
   line-height:1.58;
   color:var(--body);
 }
+.tour-checklist{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:6px;
+}
+.tour-checklist li{
+  font-size:13px;
+  line-height:1.45;
+  color:var(--blue);
+  padding-left:16px;
+  position:relative;
+}
+.tour-checklist li::before{
+  content:'•';
+  position:absolute;
+  left:0;
+  color:var(--orange-hover);
+  font-weight:800;
+}
+.tour-tip{
+  padding:9px 12px;
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-size:12px;
+  color:var(--blue);
+  line-height:1.45;
+}
 .tour-progress{
   height:4px;
   border-radius:999px;
-  background:var(--surface);
+  background:var(--surface-alt);
   overflow:hidden;
 }
 .tour-progress-bar{
   height:100%;
   background:var(--orange);
   border-radius:999px;
-  transition:width .28s ease;
+  transition:width .24s ease;
 }
 .tour-actions{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-top:4px;
+  margin-top:2px;
 }
 .tour-actions-right{
   display:flex;
   gap:8px;
 }
-.btn-sm{
-  min-height:36px;
-  padding:0 14px;
-  font-size:12px;
-}
 
-@media(max-width:860px){
-  .layout{grid-template-columns:1fr;padding:20px 16px 48px}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr;padding:18px 14px 96px;gap:16px}
   .sidebar{
     position:static;
-    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    padding:12px;
   }
-  .panel{padding:24px 18px}
-  .field-row{grid-template-columns:1fr}
-  .type-switch{grid-template-columns:1fr;width:100%}
+  .nav-group{
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  }
+  .nav-group-title{grid-column:1 / -1}
+  .sidebar-foot{display:none}
+  .panel{padding:22px 18px}
+  .topbar-inner{padding:12px 14px;flex-wrap:wrap}
+  .topbar-actions{width:100%;justify-content:flex-start}
 }
-
+@media(max-width:680px){
+  .field-row,
+  .field-row-3,
+  .preview-hero-grid,
+  .preview-about-grid,
+  .preview-stats-grid,
+  .preview-facts-grid,
+  .preview-contacts-grid{
+    grid-template-columns:1fr;
+  }
+  .type-switch,
+  .type-switch.cols-3{
+    grid-template-columns:1fr;
+    width:100%;
+  }
+  .save-dock-inner{flex-direction:column;align-items:stretch}
+  .save-dock-actions{justify-content:flex-end}
+}
 @media(prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -651,7 +1548,7 @@ h1,h2{
       </div>
     </div>
     <h1 id="auth-title">Вход в редактор</h1>
-    <p id="auth-desc">Введите пароль, чтобы редактировать тексты и фотографии на сайте.</p>
+    <p id="auth-desc">Введите пароль, чтобы редактировать тексты, цены, фотографии и реквизиты на сайте.</p>
 
     <div class="notice err hidden" id="auth-error"></div>
 
@@ -678,8 +1575,8 @@ h1,h2{
         <input type="checkbox" id="gh-remember">
         <span>Запомнить токен в этом браузере</span>
       </label>
-      <button type="submit" class="btn btn-primary" id="auth-submit-btn">Войти в редактор</button>
-      <a href="../" class="btn btn-secondary">Вернуться на сайт</a>
+      <button type="submit" class="btn btn-primary btn-pill" id="auth-submit-btn">Войти в редактор</button>
+      <a href="../" class="btn btn-secondary btn-pill">Вернуться на сайт</a>
       <details class="help-box hidden" id="gh-help">
         <summary>Как получить токен доступа в GitHub (1 минута)</summary>
         <ol>
@@ -698,43 +1595,60 @@ h1,h2{
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <img src="../logo.jpg" alt="Развитие рядом">
-        <span class="topbar-title">Редактор сайта «Развитие рядом»</span>
-        <span class="save-banner hidden" id="save-status"></span>
+        <img class="topbar-logo" src="../logo.jpg" alt="Развитие рядом">
+        <div class="topbar-meta">
+          <div class="topbar-title-row">
+            <span class="topbar-title">Редактор сайта</span>
+            <span class="save-state clean" id="save-status">Изменений нет</span>
+          </div>
+          <span class="topbar-crumb" id="topbar-crumb">Разделы / 01. Первый экран и шапка</span>
+        </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-secondary" id="tour-restart-btn">Повторить обучение</button>
-        <button type="button" class="btn btn-secondary" id="export-btn">Скачать копию</button>
-        <a href="../" class="btn btn-secondary" target="_blank" rel="noopener">Открыть сайт ↗</a>
-        <button type="button" class="btn btn-primary" id="save-btn">Сохранить изменения</button>
-        <button type="button" class="btn btn-secondary" id="logout-btn">Выйти</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tour-restart-btn">Полное обучение</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="discard-btn">Отменить правки</button>
+        <a href="../" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button type="button" class="btn btn-primary btn-pill" id="save-btn">Сохранить изменения</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Выйти</button>
       </div>
     </div>
   </header>
 
   <main class="layout">
-    <nav class="sidebar" id="tabs" aria-label="Разделы редактора"></nav>
+    <aside class="sidebar" id="tabs" aria-label="Разделы редактора"></aside>
     <section class="panel" id="panel-body"></section>
   </main>
+
+  <div class="save-dock hidden" id="save-dock">
+    <div class="save-dock-inner">
+      <span class="save-dock-text" id="save-dock-text">Есть несохранённые правки — посетители пока видят прежнюю версию сайта.</span>
+      <div class="save-dock-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="dock-discard-btn">Отменить</button>
+        <button type="button" class="btn btn-primary btn-sm btn-pill" id="dock-save-btn">Сохранить на сайт</button>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- Интерактивное обучение при первом входе и по кнопке «Повторить обучение» -->
+<!-- Подробное пошаговое обучение -->
 <div class="tour-layer hidden" id="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title">
   <div class="tour-backdrop hidden" id="tour-backdrop"></div>
   <div class="tour-spotlight hidden" id="tour-spotlight"></div>
   <div class="tour-popover" id="tour-popover">
     <div class="tour-top">
-      <span class="tour-step-label" id="tour-step-label">Шаг 1 из 6</span>
+      <span class="tour-step-label" id="tour-step-label">Шаг 1 из 13</span>
       <button type="button" class="tour-close" id="tour-close-btn" aria-label="Закрыть обучение">✕</button>
     </div>
     <h3 id="tour-title"></h3>
     <p id="tour-desc"></p>
+    <ul class="tour-checklist hidden" id="tour-checklist"></ul>
+    <div class="tour-tip hidden" id="tour-tip"></div>
     <div class="tour-progress"><div class="tour-progress-bar" id="tour-progress-bar"></div></div>
     <div class="tour-actions">
-      <button type="button" class="btn btn-secondary btn-sm" id="tour-skip-btn">Пропустить</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="tour-skip-btn">Закрыть</button>
       <div class="tour-actions-right">
         <button type="button" class="btn btn-secondary btn-sm" id="tour-prev-btn">Назад</button>
-        <button type="button" class="btn btn-primary btn-sm" id="tour-next-btn">Далее</button>
+        <button type="button" class="btn btn-primary btn-sm btn-pill" id="tour-next-btn">Далее</button>
       </div>
     </div>
   </div>
@@ -747,6 +1661,7 @@ h1,h2{
   let needsSetup = false;
   let envConfigured = false;
   let siteData = null;
+  let savedSnapshot = '';
   let activeTab = 'hero';
   let hasUnsaved = false;
 
@@ -754,45 +1669,79 @@ h1,h2{
   let ghBranch = 'main';
   let githubFileSha = '';
   const localPreviewMap = new Map();
+  const collapsedCards = new Set();
+  const collapsedPreviews = new Set();
+  const pendingDeleteIds = new Set();
 
   const GH_CONFIG_KEY = 'rr_gh_config_v1';
   const GH_TOKEN_KEY = 'rr_gh_token_v1';
-  const TOUR_DONE_KEY = 'rr_admin_tour_v1';
+  const TOUR_DONE_KEY = 'rr_admin_tour_v3';
 
-  const TABS = [
-    { id: 'hero', label: 'Первый экран и контакты' },
-    { id: 'stats', label: 'Опыт в цифрах' },
-    { id: 'services', label: 'Направления работы' },
-    { id: 'about', label: 'О руководителе' },
-    { id: 'approach', label: 'Наш подход' },
-    { id: 'gallery', label: 'Фотографии занятий' },
-    { id: 'reviews', label: 'Отзывы родителей' },
-    { id: 'custom', label: 'Дополнительные разделы' },
-    { id: 'security', label: 'Доступ к редактору' },
+  const TAB_GROUPS = [
+    {
+      title: 'Главная страница',
+      items: [
+        { id: 'hero', num: '01', label: 'Первый экран и шапка' },
+        { id: 'stats', num: '02', label: 'Опыт в цифрах' },
+        { id: 'services', num: '03', label: 'Направления работы', countKey: 'services' },
+        { id: 'about', num: '04', label: 'О руководителе' },
+        { id: 'approach', num: '05', label: 'Наш подход' },
+      ],
+    },
+    {
+      title: 'Фото и отзывы',
+      items: [
+        { id: 'gallery', num: '06', label: 'Фотографии занятий', countKey: 'gallery' },
+        { id: 'reviews', num: '07', label: 'Отзывы родителей', countKey: 'reviews' },
+      ],
+    },
+    {
+      title: 'Блоки и контакты',
+      items: [
+        { id: 'custom', num: '08', label: 'Дополнительные разделы', countKey: 'customSections' },
+        { id: 'contacts', num: '09', label: 'Контакты, заявки, политика' },
+      ],
+    },
+    {
+      title: 'Система',
+      items: [
+        { id: 'security', num: '10', label: 'Доступ и копия сайта' },
+      ],
+    },
   ];
+
+  const ALL_TABS = TAB_GROUPS.flatMap(g => g.items);
 
   const authScreen = document.getElementById('auth-screen');
   const editorScreen = document.getElementById('editor-screen');
   const authForm = document.getElementById('auth-form');
   const authError = document.getElementById('auth-error');
   const saveStatus = document.getElementById('save-status');
+  const topbarCrumb = document.getElementById('topbar-crumb');
+  const discardBtn = document.getElementById('discard-btn');
+  const saveDock = document.getElementById('save-dock');
 
   function showAuthError(msg) {
     authError.textContent = msg;
     authError.classList.remove('hidden');
   }
 
+  function updateStatusUi(state, text) {
+    saveStatus.className = 'save-state ' + state;
+    saveStatus.textContent = text;
+    discardBtn.classList.toggle('hidden', !hasUnsaved);
+    saveDock.classList.toggle('hidden', !hasUnsaved);
+  }
+
   function showSaveStatus(type, msg, autoClear = true) {
-    saveStatus.className = 'save-banner ' + type;
-    saveStatus.textContent = msg;
+    updateStatusUi(type, msg);
     if (autoClear) {
       setTimeout(() => {
         if (saveStatus.textContent === msg) {
           if (hasUnsaved) {
-            saveStatus.className = 'save-banner dirty';
-            saveStatus.textContent = 'Есть несохранённые изменения';
+            updateStatusUi('dirty', 'Есть несохранённые правки');
           } else {
-            saveStatus.className = 'save-banner hidden';
+            updateStatusUi('clean', 'Изменений нет');
           }
         }
       }, 4500);
@@ -800,8 +1749,13 @@ h1,h2{
   }
 
   function markDirty() {
-    hasUnsaved = true;
-    showSaveStatus('dirty', 'Есть несохранённые изменения', false);
+    if (!siteData) return;
+    hasUnsaved = JSON.stringify(siteData) !== savedSnapshot;
+    if (hasUnsaved) {
+      updateStatusUi('dirty', 'Есть несохранённые правки');
+    } else {
+      updateStatusUi('clean', 'Изменений нет');
+    }
   }
 
   function sanitizePreviewUrl(url) {
@@ -928,7 +1882,7 @@ h1,h2{
         document.getElementById('auth-submit-btn').textContent = 'Сохранить пароль и войти';
       } else {
         document.getElementById('auth-title').textContent = 'Вход в редактор';
-        document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты и фотографии на сайте.';
+        document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты, цены, фотографии и реквизиты на сайте.';
         document.getElementById('auth-password-label').textContent = 'Пароль';
         passInput.autocomplete = 'current-password';
         confirmWrap.classList.add('hidden');
@@ -1087,8 +2041,13 @@ h1,h2{
       }
       siteData = await res.json();
     }
+
+    savedSnapshot = JSON.stringify(siteData);
     hasUnsaved = false;
-    saveStatus.className = 'save-banner hidden';
+    collapsedCards.clear();
+    collapsedPreviews.clear();
+    pendingDeleteIds.clear();
+    updateStatusUi('clean', 'Изменений нет');
     authScreen.classList.add('hidden');
     editorScreen.classList.remove('hidden');
     renderTabs();
@@ -1096,12 +2055,32 @@ h1,h2{
     maybeStartFirstVisitTour();
   }
 
+  function discardUnsavedChanges() {
+    if (!savedSnapshot || !hasUnsaved) return;
+    siteData = JSON.parse(savedSnapshot);
+    hasUnsaved = false;
+    pendingDeleteIds.clear();
+    updateStatusUi('ok', 'Правки отменены');
+    setTimeout(() => {
+      if (!hasUnsaved) updateStatusUi('clean', 'Изменений нет');
+    }, 2600);
+    renderTabs();
+    renderPanel(true);
+  }
+
+  discardBtn.addEventListener('click', discardUnsavedChanges);
+  document.getElementById('dock-discard-btn').addEventListener('click', discardUnsavedChanges);
+
   document.getElementById('logout-btn').addEventListener('click', () => {
     closeTour(false);
     authToken = null;
     siteData = null;
+    savedSnapshot = '';
     hasUnsaved = false;
     githubFileSha = '';
+    collapsedCards.clear();
+    collapsedPreviews.clear();
+    pendingDeleteIds.clear();
     if (backendMode === 'github') {
       try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
     } else {
@@ -1115,40 +2094,181 @@ h1,h2{
   function renderTabs() {
     const nav = document.getElementById('tabs');
     nav.textContent = '';
-    TABS.forEach(tab => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tab-btn' + (tab.id === activeTab ? ' active' : '');
-      btn.textContent = tab.label;
-      btn.addEventListener('click', () => {
-        activeTab = tab.id;
-        renderTabs();
-        renderPanel(true);
+
+    TAB_GROUPS.forEach(group => {
+      const groupEl = document.createElement('div');
+      groupEl.className = 'nav-group';
+
+      const groupTitle = document.createElement('div');
+      groupTitle.className = 'nav-group-title';
+      groupTitle.textContent = group.title;
+      groupEl.appendChild(groupTitle);
+
+      group.items.forEach(tab => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (tab.id === activeTab ? ' active' : '');
+
+        const main = document.createElement('span');
+        main.className = 'tab-btn-main';
+        const num = document.createElement('span');
+        num.className = 'tab-num';
+        num.textContent = tab.num;
+        const lbl = document.createElement('span');
+        lbl.className = 'tab-label';
+        lbl.textContent = tab.label;
+        main.appendChild(num);
+        main.appendChild(lbl);
+        btn.appendChild(main);
+
+        if (tab.countKey && siteData && Array.isArray(siteData[tab.countKey])) {
+          const cnt = document.createElement('span');
+          cnt.className = 'tab-count';
+          cnt.textContent = String(siteData[tab.countKey].length);
+          btn.appendChild(cnt);
+        }
+
+        btn.addEventListener('click', () => {
+          activeTab = tab.id;
+          pendingDeleteIds.clear();
+          renderTabs();
+          renderPanel(true);
+        });
+        groupEl.appendChild(btn);
       });
-      nav.appendChild(btn);
+
+      nav.appendChild(groupEl);
     });
+
+    const foot = document.createElement('div');
+    foot.className = 'sidebar-foot';
+    const tip = document.createElement('p');
+    tip.className = 'sidebar-tip';
+    tip.textContent = 'Все правки остаются в черновике, пока вы не нажмёте «Сохранить изменения» (или Ctrl+S).';
+    foot.appendChild(tip);
+    nav.appendChild(foot);
+
+    const activeMeta = ALL_TABS.find(t => t.id === activeTab);
+    if (activeMeta) {
+      topbarCrumb.textContent = 'Разделы / ' + activeMeta.num + '. ' + activeMeta.label;
+    }
   }
 
-  function makeField(labelText, value, onChange, multiline = false, hintText = '') {
+  function makeSubsection(title, subtitle) {
+    const sec = document.createElement('div');
+    sec.className = 'subsection';
+    const head = document.createElement('div');
+    head.className = 'subsection-head';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    head.appendChild(h3);
+    if (subtitle) {
+      const p = document.createElement('p');
+      p.textContent = subtitle;
+      head.appendChild(p);
+    }
+    sec.appendChild(head);
+    return sec;
+  }
+
+  function createPreviewShell(previewKey, captionText, idAttr, compact = false) {
+    const box = document.createElement('div');
+    box.className = 'preview-box' + (compact ? ' is-compact' : '') + (collapsedPreviews.has(previewKey) ? ' is-collapsed' : '');
+    if (idAttr) box.id = idAttr;
+
+    const top = document.createElement('div');
+    top.className = 'preview-top';
+    const cap = document.createElement('span');
+    cap.className = 'preview-caption';
+    cap.textContent = captionText;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'preview-toggle-btn';
+    toggle.textContent = collapsedPreviews.has(previewKey) ? 'Показать превью' : 'Скрыть превью';
+    toggle.addEventListener('click', () => {
+      if (collapsedPreviews.has(previewKey)) {
+        collapsedPreviews.delete(previewKey);
+        box.classList.remove('is-collapsed');
+        toggle.textContent = 'Скрыть превью';
+      } else {
+        collapsedPreviews.add(previewKey);
+        box.classList.add('is-collapsed');
+        toggle.textContent = 'Показать превью';
+      }
+    });
+
+    top.appendChild(cap);
+    top.appendChild(toggle);
+
+    const stage = document.createElement('div');
+    stage.className = 'preview-stage';
+
+    box.appendChild(top);
+    box.appendChild(stage);
+    return { box, stage };
+  }
+
+  function makeField(labelText, value, onChange, options = {}) {
+    const opts = typeof options === 'boolean' ? { multiline: options } : (options || {});
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const label = document.createElement('label');
-    label.textContent = labelText;
-    wrap.appendChild(label);
+    const labelMain = document.createElement('span');
+    labelMain.textContent = labelText;
+    label.appendChild(labelMain);
 
-    const input = document.createElement(multiline ? 'textarea' : 'input');
-    if (!multiline) input.type = 'text';
+    const input = document.createElement(opts.multiline ? 'textarea' : 'input');
+    if (!opts.multiline) input.type = opts.type || 'text';
+    if (opts.placeholder) input.placeholder = opts.placeholder;
     input.value = value || '';
+
+    let counter = null;
+    if (opts.showCount || opts.maxSuggest) {
+      counter = document.createElement('span');
+      counter.className = 'char-count';
+      const updateCount = () => {
+        const len = input.value.length;
+        counter.textContent = opts.maxSuggest ? (len + ' / ~' + opts.maxSuggest) : (len + ' симв.');
+      };
+      updateCount();
+      label.appendChild(counter);
+      input.addEventListener('input', updateCount);
+    }
+
+    wrap.appendChild(label);
     input.addEventListener('input', () => {
       onChange(input.value);
       markDirty();
     });
     wrap.appendChild(input);
 
-    if (hintText) {
+    if (Array.isArray(opts.presets) && opts.presets.length) {
+      const presetRow = document.createElement('div');
+      presetRow.className = 'preset-row';
+      opts.presets.forEach(p => {
+        const pb = document.createElement('button');
+        pb.type = 'button';
+        pb.className = 'preset-btn';
+        pb.textContent = p.label || p;
+        pb.addEventListener('click', () => {
+          input.value = p.value !== undefined ? p.value : p;
+          onChange(input.value);
+          if (counter) {
+            const len = input.value.length;
+            counter.textContent = opts.maxSuggest ? (len + ' / ~' + opts.maxSuggest) : (len + ' симв.');
+          }
+          markDirty();
+        });
+        presetRow.appendChild(pb);
+      });
+      wrap.appendChild(presetRow);
+    }
+
+    if (opts.hint) {
       const hint = document.createElement('span');
       hint.className = 'hint';
-      hint.textContent = hintText;
+      hint.textContent = opts.hint;
       wrap.appendChild(hint);
     }
     return wrap;
@@ -1162,7 +2282,121 @@ h1,h2{
     return row;
   }
 
-  function makePhotoControl(labelText, currentUrl, onChange) {
+  function appendMoveControls(actions, list, idx, onAfterChange) {
+    const up = document.createElement('button');
+    up.type = 'button';
+    up.className = 'btn btn-secondary btn-move';
+    up.textContent = '↑';
+    up.title = 'Переместить выше';
+    up.disabled = idx === 0;
+    up.addEventListener('click', () => {
+      if (idx <= 0) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(idx - 1, 0, item);
+      pendingDeleteIds.clear();
+      markDirty();
+      if (onAfterChange) onAfterChange();
+      else renderPanel();
+    });
+
+    const down = document.createElement('button');
+    down.type = 'button';
+    down.className = 'btn btn-secondary btn-move';
+    down.textContent = '↓';
+    down.title = 'Переместить ниже';
+    down.disabled = idx >= list.length - 1;
+    down.addEventListener('click', () => {
+      if (idx >= list.length - 1) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(idx + 1, 0, item);
+      pendingDeleteIds.clear();
+      markDirty();
+      if (onAfterChange) onAfterChange();
+      else renderPanel();
+    });
+
+    actions.appendChild(up);
+    actions.appendChild(down);
+  }
+
+  function appendSafeDeleteButton(actions, deleteKey, labelText, onConfirmDelete) {
+    if (pendingDeleteIds.has(deleteKey)) {
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'btn btn-danger-solid';
+      confirmBtn.textContent = 'Точно удалить';
+      confirmBtn.addEventListener('click', () => {
+        pendingDeleteIds.delete(deleteKey);
+        onConfirmDelete();
+      });
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'btn btn-secondary btn-sm';
+      cancelBtn.textContent = 'Отмена';
+      cancelBtn.addEventListener('click', () => {
+        pendingDeleteIds.delete(deleteKey);
+        renderPanel();
+      });
+      actions.appendChild(confirmBtn);
+      actions.appendChild(cancelBtn);
+    } else {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn-danger';
+      del.textContent = labelText || 'Удалить';
+      del.addEventListener('click', () => {
+        pendingDeleteIds.add(deleteKey);
+        renderPanel();
+      });
+      actions.appendChild(del);
+    }
+  }
+
+  async function optimizeImageFile(file) {
+    const rawDataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+      reader.readAsDataURL(file);
+    });
+
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Файл не похож на корректное изображение JPG, PNG или WEBP'));
+      el.src = rawDataUrl;
+    });
+
+    const maxSide = 1600;
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const needsResize = w > maxSide || h > maxSide || file.size > 1.8 * 1024 * 1024;
+
+    if (!needsResize && /^data:image\/(jpeg|png|webp);base64,/.test(rawDataUrl)) {
+      return { dataUrl: rawDataUrl, width: w, height: h, compressed: false };
+    }
+
+    const scale = Math.min(1, maxSide / Math.max(w, h));
+    const targetW = Math.max(1, Math.round(w * scale));
+    const targetH = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      return { dataUrl: rawDataUrl, width: w, height: h, compressed: false };
+    }
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    const preferPng = file.type === 'image/png' && file.size <= 1.2 * 1024 * 1024;
+    let outUrl = preferPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.86);
+    if (outUrl.length > 4.6 * 1024 * 1024) {
+      outUrl = canvas.toDataURL('image/jpeg', 0.72);
+    }
+    return { dataUrl: outUrl, width: targetW, height: targetH, compressed: true };
+  }
+
+  function makePhotoControl(labelText, currentUrl, onChange, orientHint = '') {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const label = document.createElement('label');
@@ -1174,23 +2408,15 @@ h1,h2{
 
     const thumb = document.createElement('div');
     thumb.className = 'photo-thumb';
-    function updateThumb(url) {
-      thumb.textContent = '';
-      const previewSrc = sanitizePreviewUrl(url);
-      if (previewSrc) {
-        const img = document.createElement('img');
-        img.src = previewSrc;
-        img.alt = 'Превью';
-        thumb.appendChild(img);
-      } else {
-        thumb.textContent = 'Заглушка';
-      }
-    }
-    updateThumb(currentUrl);
-    box.appendChild(thumb);
+
+    const right = document.createElement('div');
+    right.className = 'photo-right';
 
     const controls = document.createElement('div');
     controls.className = 'photo-controls';
+
+    const meta = document.createElement('div');
+    meta.className = 'photo-meta';
 
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
@@ -1199,41 +2425,48 @@ h1,h2{
 
     const uploadBtn = document.createElement('button');
     uploadBtn.type = 'button';
-    uploadBtn.className = 'btn btn-secondary';
-    uploadBtn.textContent = currentUrl ? 'Заменить фото' : 'Загрузить фото';
-    uploadBtn.addEventListener('click', () => fileInput.click());
+    uploadBtn.className = 'btn btn-secondary btn-sm';
 
     const clearBtn = document.createElement('button');
     clearBtn.type = 'button';
     clearBtn.className = 'btn btn-danger';
-    clearBtn.textContent = 'Оставить заглушку';
-    if (!currentUrl) clearBtn.classList.add('hidden');
-    clearBtn.addEventListener('click', () => {
-      onChange('');
-      updateThumb('');
-      uploadBtn.textContent = 'Загрузить фото';
-      clearBtn.classList.add('hidden');
-      markDirty();
-    });
+    clearBtn.textContent = 'Вернуть заглушку';
 
-    fileInput.addEventListener('change', async () => {
-      const file = fileInput.files && fileInput.files[0];
+    function updateThumbAndMeta(url, extraNote = '') {
+      thumb.textContent = '';
+      const previewSrc = sanitizePreviewUrl(url);
+      if (previewSrc) {
+        const img = document.createElement('img');
+        img.src = previewSrc;
+        img.alt = 'Превью фото';
+        thumb.appendChild(img);
+        uploadBtn.textContent = 'Заменить фото';
+        clearBtn.classList.remove('hidden');
+        const shortPath = url.length > 44 ? '…' + url.slice(-36) : url;
+        meta.textContent = (extraNote ? extraNote + ' · ' : '') + 'Загружено фото (' + shortPath + ').';
+      } else {
+        thumb.textContent = 'Без фото (заглушка)';
+        uploadBtn.textContent = 'Загрузить фото';
+        clearBtn.classList.add('hidden');
+        meta.textContent = (orientHint ? orientHint + ' ' : '') + 'Перетащите фото сюда или выберите файл. Большие снимки сожмутся автоматически.';
+      }
+    }
+
+    updateThumbAndMeta(currentUrl);
+
+    async function handleSelectedFile(file) {
       if (!file) return;
-      if (file.size > 5 * 1024 * 1024) {
-        showSaveStatus('err', 'Файл слишком большой (максимум 5 МБ)');
+      if (file.size > 25 * 1024 * 1024) {
+        showSaveStatus('err', 'Файл больше 25 МБ — выберите фото поменьше');
         return;
       }
       uploadBtn.disabled = true;
-      uploadBtn.textContent = 'Загрузка…';
+      uploadBtn.textContent = 'Обработка и загрузка…';
       try {
-        const dataUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-
+        const processed = await optimizeImageFile(file);
+        const dataUrl = processed.dataUrl;
         let uploadedUrl = '';
+
         if (backendMode === 'github') {
           const match = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
           if (!match) {
@@ -1270,26 +2503,182 @@ h1,h2{
           uploadedUrl = result.url;
         }
 
-        onChange(uploadedUrl);
-        updateThumb(uploadedUrl);
-        uploadBtn.textContent = 'Заменить фото';
-        clearBtn.classList.remove('hidden');
+        updateThumbAndMeta(uploadedUrl, processed.width + '×' + processed.height + (processed.compressed ? ', оптимизировано' : ''));
         markDirty();
+        onChange(uploadedUrl);
       } catch (err) {
         showSaveStatus('err', err.message || 'Не удалось загрузить фото');
-        uploadBtn.textContent = currentUrl ? 'Заменить фото' : 'Загрузить фото';
+        updateThumbAndMeta(currentUrl);
       } finally {
         uploadBtn.disabled = false;
         fileInput.value = '';
       }
+    }
+
+    uploadBtn.addEventListener('click', () => fileInput.click());
+    clearBtn.addEventListener('click', () => {
+      updateThumbAndMeta('');
+      markDirty();
+      onChange('');
+    });
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      handleSelectedFile(file);
+    });
+
+    box.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      box.classList.add('is-dragover');
+    });
+    box.addEventListener('dragleave', () => box.classList.remove('is-dragover'));
+    box.addEventListener('drop', (e) => {
+      e.preventDefault();
+      box.classList.remove('is-dragover');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleSelectedFile(file);
     });
 
     controls.appendChild(fileInput);
     controls.appendChild(uploadBtn);
     controls.appendChild(clearBtn);
-    box.appendChild(controls);
+    right.appendChild(controls);
+    right.appendChild(meta);
+    box.appendChild(thumb);
+    box.appendChild(right);
     wrap.appendChild(box);
     return wrap;
+  }
+
+  function renderHighlightedSerif(targetEl, fullText, phrase) {
+    targetEl.textContent = '';
+    const text = String(fullText || '');
+    const target = String(phrase || '').trim();
+    if (!target || !text.includes(target)) {
+      targetEl.textContent = text;
+      return false;
+    }
+    const idx = text.indexOf(target);
+    if (idx > 0) targetEl.appendChild(document.createTextNode(text.slice(0, idx)));
+    const em = document.createElement('em');
+    em.textContent = target;
+    targetEl.appendChild(em);
+    const after = text.slice(idx + target.length);
+    if (after) targetEl.appendChild(document.createTextNode(after));
+    return true;
+  }
+
+  function setPhotoPreviewInto(container, photoUrl, fallbackText) {
+    container.textContent = '';
+    const src = sanitizePreviewUrl(photoUrl);
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      container.appendChild(img);
+    } else {
+      container.textContent = fallbackText || 'Место для фото';
+    }
+  }
+
+  function createCollapsibleCard(cardKey, opts) {
+    const isOpen = !collapsedCards.has(cardKey);
+    const card = document.createElement('div');
+    card.className = 'item-card' + (isOpen ? ' is-open' : '');
+
+    const head = document.createElement('div');
+    head.className = 'item-head';
+
+    const left = document.createElement('div');
+    left.className = 'item-head-left';
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'item-toggle';
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+    const chev = document.createElement('span');
+    chev.className = 'item-chevron';
+    chev.textContent = '›';
+    toggle.appendChild(chev);
+
+    if (opts.thumbUrl !== undefined) {
+      const miniThumb = document.createElement('span');
+      miniThumb.className = 'item-mini-thumb';
+      const src = sanitizePreviewUrl(opts.thumbUrl);
+      if (src) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        miniThumb.appendChild(img);
+      } else {
+        miniThumb.textContent = 'Фото';
+      }
+      toggle.appendChild(miniThumb);
+    }
+
+    const titleWrap = document.createElement('span');
+    titleWrap.className = 'item-title-wrap';
+    const titleEl = document.createElement('strong');
+    titleEl.textContent = opts.title || '';
+    const subEl = document.createElement('span');
+    subEl.className = 'item-subtitle';
+    subEl.textContent = opts.subtitle || '';
+    if (!opts.subtitle) subEl.classList.add('hidden');
+    titleWrap.appendChild(titleEl);
+    titleWrap.appendChild(subEl);
+    toggle.appendChild(titleWrap);
+
+    toggle.addEventListener('click', () => {
+      if (collapsedCards.has(cardKey)) {
+        collapsedCards.delete(cardKey);
+        card.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        collapsedCards.add(cardKey);
+        card.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    left.appendChild(toggle);
+    head.appendChild(left);
+
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    head.appendChild(actions);
+
+    const body = document.createElement('div');
+    body.className = 'item-body';
+
+    card.appendChild(head);
+    card.appendChild(body);
+
+    return {
+      card,
+      head,
+      actions,
+      body,
+      setHeader(newTitle, newSubtitle) {
+        titleEl.textContent = newTitle || '';
+        subEl.textContent = newSubtitle || '';
+        subEl.classList.toggle('hidden', !newSubtitle);
+      },
+    };
+  }
+
+  function appendBatchCollapseButtons(headerActions, keys) {
+    if (!keys.length) return;
+    const allCollapsed = keys.every(k => collapsedCards.has(k));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary btn-sm';
+    btn.textContent = allCollapsed ? 'Развернуть все' : 'Свернуть все';
+    btn.addEventListener('click', () => {
+      if (allCollapsed) keys.forEach(k => collapsedCards.delete(k));
+      else keys.forEach(k => collapsedCards.add(k));
+      renderPanel();
+    });
+    headerActions.appendChild(btn);
   }
 
   function renderPanel(animate = false) {
@@ -1301,139 +2690,359 @@ h1,h2{
       panel.classList.add('is-animating');
     }
 
+    const activeIdx = ALL_TABS.findIndex(t => t.id === activeTab);
+    const activeMeta = ALL_TABS[activeIdx] || ALL_TABS[0];
+
+    const header = document.createElement('div');
+    header.className = 'panel-header';
+    const headerText = document.createElement('div');
+    headerText.className = 'panel-header-text';
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'panel-eyebrow num';
+    eyebrow.textContent = 'Раздел ' + activeMeta.num + ' из 10';
     const h2 = document.createElement('h2');
     const desc = document.createElement('p');
     desc.className = 'panel-desc';
+    headerText.appendChild(eyebrow);
+    headerText.appendChild(h2);
+    headerText.appendChild(desc);
+
+    const headerActions = document.createElement('div');
+    headerActions.className = 'panel-header-actions';
+
+    const helpThisTabBtn = document.createElement('button');
+    helpThisTabBtn.type = 'button';
+    helpThisTabBtn.className = 'btn btn-secondary btn-sm';
+    helpThisTabBtn.textContent = 'Как устроен раздел?';
+    helpThisTabBtn.addEventListener('click', () => startTourAtTab(activeTab));
+    headerActions.appendChild(helpThisTabBtn);
+
+    header.appendChild(headerText);
+    header.appendChild(headerActions);
+
     const fields = document.createElement('div');
     fields.className = 'fields';
 
+    // 01. HERO & HEADER
     if (activeTab === 'hero') {
-      h2.textContent = 'Первый экран и контакты';
-      desc.textContent = 'Основные тексты на главном экране, номер телефона, адрес и ссылки на соцсети.';
+      h2.textContent = 'Первый экран и шапка сайта';
+      desc.textContent = 'Название студии, телефон в шапке, главный заголовок с выделенным словом, кнопка записи и портрет руководителя.';
       siteData.brand = siteData.brand || {};
       siteData.hero = siteData.hero || {};
       siteData.contactsSection = siteData.contactsSection || {};
 
-      fields.appendChild(makeRow(
+      const { box: preview, stage } = createPreviewShell('hero', 'Предварительный просмотр первого экрана', 'preview-hero');
+
+      const pBar = document.createElement('div');
+      pBar.className = 'preview-hero-bar';
+      const pBrand = document.createElement('span');
+      pBrand.className = 'preview-hero-brand';
+      const pPhone = document.createElement('span');
+      pPhone.className = 'num';
+      pBar.appendChild(pBrand);
+      pBar.appendChild(pPhone);
+
+      const pGrid = document.createElement('div');
+      pGrid.className = 'preview-hero-grid';
+      const pCopy = document.createElement('div');
+      pCopy.className = 'preview-hero-copy';
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pTitle = document.createElement('h4');
+      pTitle.className = 'preview-serif';
+      const pSub = document.createElement('p');
+      pSub.className = 'preview-sub';
+      const pBtn = document.createElement('span');
+      pBtn.className = 'preview-btn-mock';
+      pCopy.appendChild(pKicker);
+      pCopy.appendChild(pTitle);
+      pCopy.appendChild(pSub);
+      pCopy.appendChild(pBtn);
+
+      const pCard = document.createElement('div');
+      pCard.className = 'preview-photo-card';
+      const pPhotoFrame = document.createElement('div');
+      pPhotoFrame.className = 'preview-photo-frame';
+      const pPhotoMeta = document.createElement('div');
+      pPhotoMeta.className = 'preview-photo-meta';
+      const pName = document.createElement('strong');
+      const pRole = document.createElement('span');
+      pPhotoMeta.appendChild(pName);
+      pPhotoMeta.appendChild(pRole);
+      pCard.appendChild(pPhotoFrame);
+      pCard.appendChild(pPhotoMeta);
+
+      pGrid.appendChild(pCopy);
+      pGrid.appendChild(pCard);
+
+      const accentWarn = document.createElement('div');
+      accentWarn.className = 'inline-alert warn hidden';
+      const accentWarnText = document.createElement('span');
+      const accentFixBtn = document.createElement('button');
+      accentFixBtn.type = 'button';
+      accentFixBtn.className = 'btn btn-secondary btn-sm';
+      accentFixBtn.textContent = 'Выделить последнее слово';
+      accentWarn.appendChild(accentWarnText);
+      accentWarn.appendChild(accentFixBtn);
+
+      function refreshHeroPreview() {
+        pBrand.textContent = siteData.brand.name || 'РАЗВИТИЕ РЯДОМ';
+        pPhone.textContent = (siteData.brand.phone || '') + (siteData.brand.address ? ' · ' + siteData.brand.address : '');
+        pKicker.textContent = siteData.hero.kicker || '';
+        pSub.textContent = siteData.hero.subtitle || '';
+        pBtn.textContent = siteData.hero.button || 'Подобрать занятия';
+        pName.textContent = siteData.hero.personName || '';
+        pRole.textContent = siteData.hero.personRole || '';
+        setPhotoPreviewInto(pPhotoFrame, siteData.hero.photo, 'Заглушка портрета');
+        const matched = renderHighlightedSerif(pTitle, siteData.hero.title, siteData.hero.accentWord);
+        const hasAccent = Boolean(String(siteData.hero.accentWord || '').trim());
+        if (hasAccent && !matched) {
+          accentWarnText.textContent = 'Слово «' + siteData.hero.accentWord + '» не найдено в заголовке — курсив не применится.';
+          accentWarn.classList.remove('hidden');
+        } else {
+          accentWarn.classList.add('hidden');
+        }
+      }
+
+      accentFixBtn.addEventListener('click', () => {
+        const words = String(siteData.hero.title || '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        siteData.hero.accentWord = words[words.length - 1];
+        markDirty();
+        renderPanel();
+      });
+
+      stage.appendChild(pBar);
+      stage.appendChild(pGrid);
+      stage.appendChild(accentWarn);
+      fields.appendChild(preview);
+
+      const subBrand = makeSubsection('Шапка и общие контакты', 'Показывается в самом верху страницы и автоматически дублируется в контактах.');
+      subBrand.appendChild(makeRow(
+        makeField('Название студии в шапке', siteData.brand.name, v => { siteData.brand.name = v; refreshHeroPreview(); }),
         makeField('Телефон на сайте', siteData.brand.phone, v => {
           siteData.brand.phone = v;
           const cleanDigits = v.replace(/[^\d+]/g, '');
           if (cleanDigits) siteData.brand.phoneHref = 'tel:' + cleanDigits;
-        }),
+          refreshHeroPreview();
+        }, { hint: 'Кнопка звонка сформируется автоматически' })
+      ));
+      subBrand.appendChild(makeRow(
         makeField('Адрес студии', siteData.brand.address, v => {
           siteData.brand.address = v;
           siteData.contactsSection.mapAddress = v;
-        })
+          refreshHeroPreview();
+        }),
+        makeField('Город и район в контактах', siteData.brand.district, v => { siteData.brand.district = v; })
       ));
-      fields.appendChild(makeRow(
-        makeField('Ссылка на ВКонтакте', siteData.brand.vkUrl, v => { siteData.brand.vkUrl = v; }),
-        makeField('Ссылка на MAX', siteData.brand.maxUrl, v => { siteData.brand.maxUrl = v; })
+      fields.appendChild(subBrand);
+
+      const subText = makeSubsection('Главный заголовок и кнопка', 'Первое сообщение, которое видят родители при открытии сайта.');
+      subText.appendChild(makeRow(
+        makeField('Строка над заголовком', siteData.hero.kicker, v => { siteData.hero.kicker = v; refreshHeroPreview(); }),
+        makeField('Выделенное слово (курсивом и цветом)', siteData.hero.accentWord, v => { siteData.hero.accentWord = v; refreshHeroPreview(); }, { hint: 'Должно точно повторять слово из заголовка ниже' })
       ));
-      const div = document.createElement('div');
-      div.className = 'divider';
-      fields.appendChild(div);
+      subText.appendChild(makeField('Главный заголовок', siteData.hero.title, v => { siteData.hero.title = v; refreshHeroPreview(); }, { maxSuggest: 70 }));
+      subText.appendChild(makeField('Подзаголовок под заголовком', siteData.hero.subtitle, v => { siteData.hero.subtitle = v; refreshHeroPreview(); }, { multiline: true, maxSuggest: 180 }));
+      subText.appendChild(makeField('Текст главной кнопки', siteData.hero.button, v => { siteData.hero.button = v; refreshHeroPreview(); }));
+      fields.appendChild(subText);
 
-      fields.appendChild(makeField('Главный заголовок', siteData.hero.title, v => { siteData.hero.title = v; }));
-      fields.appendChild(makeField('Подзаголовок', siteData.hero.subtitle, v => { siteData.hero.subtitle = v; }, true));
-      fields.appendChild(makeRow(
-        makeField('Текст главной кнопки', siteData.hero.button, v => { siteData.hero.button = v; }),
-        makeField('Подпись под фото (ФИО)', siteData.hero.personName, v => { siteData.hero.personName = v; })
+      const subPhoto = makeSubsection('Портрет на первом экране', 'Если фото ещё не загружено, на сайте показывается аккуратная карточка с вашими именем и специализацией.');
+      subPhoto.appendChild(makeRow(
+        makeField('Подпись под фото (ФИО)', siteData.hero.personName, v => { siteData.hero.personName = v; refreshHeroPreview(); }),
+        makeField('Должность / специализация', siteData.hero.personRole, v => { siteData.hero.personRole = v; refreshHeroPreview(); })
       ));
-      fields.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; }));
+      subPhoto.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; refreshHeroPreview(); }, 'Рекомендуется вертикальный или квадратный портрет.'));
+      fields.appendChild(subPhoto);
 
-      const div2 = document.createElement('div');
-      div2.className = 'divider';
-      fields.appendChild(div2);
-
-      fields.appendChild(makeRow(
-        makeField('EmailJS Service ID', siteData.contactsSection.emailjsServiceId, v => { siteData.contactsSection.emailjsServiceId = v.trim(); }, false, 'Например: service_xxxxxxx'),
-        makeField('EmailJS Template ID', siteData.contactsSection.emailjsTemplateId, v => { siteData.contactsSection.emailjsTemplateId = v.trim(); }, false, 'Например: template_xxxxxxx')
-      ));
-      fields.appendChild(makeField('EmailJS Public Key', siteData.contactsSection.emailjsPublicKey, v => { siteData.contactsSection.emailjsPublicKey = v.trim(); }, false, 'Ключ из раздела Account → Public Key'));
-
-      const ejHelp = document.createElement('details');
-      ejHelp.className = 'help-box';
-      const ejSum = document.createElement('summary');
-      ejSum.textContent = 'Как подключить отправку заявок через свой ящик (EmailJS)';
-      const ejList = document.createElement('ol');
-      [
-        'Зарегистрируйтесь бесплатно на emailjs.com.',
-        'В разделе Email Services нажмите Add New Service и подключите свой ящик (Yandex, Gmail или Mail.ru) — скопируйте Service ID.',
-        'В Email Templates создайте шаблон письма с переменными {{name}}, {{phone}}, {{direction}}, {{message}} и укажите свою почту в поле To Email — скопируйте Template ID.',
-        'В разделе Account откройте General, скопируйте Public Key, вставьте все три значения выше и нажмите «Сохранить изменения».'
-      ].forEach(txt => {
-        const li = document.createElement('li');
-        li.textContent = txt;
-        ejList.appendChild(li);
-      });
-      ejHelp.appendChild(ejSum);
-      ejHelp.appendChild(ejList);
-      fields.appendChild(ejHelp);
+      refreshHeroPreview();
     }
 
+    // 02. STATS
     if (activeTab === 'stats') {
       h2.textContent = 'Опыт в цифрах';
-      desc.textContent = 'Три ключевых показателя доверия под первым экраном.';
+      desc.textContent = 'Три ключевых показателя сразу под первым экраном — формируют первое доверие.';
       siteData.stats = siteData.stats || {};
-      fields.appendChild(makeRow(
-        makeField('Цифра 1', siteData.stats.stat1_num, v => { siteData.stats.stat1_num = v; }),
-        makeField('Подпись 1', siteData.stats.stat1_text, v => { siteData.stats.stat1_text = v; })
-      ));
-      fields.appendChild(makeRow(
-        makeField('Цифра 2', siteData.stats.stat2_num, v => { siteData.stats.stat2_num = v; }),
-        makeField('Подпись 2', siteData.stats.stat2_text, v => { siteData.stats.stat2_text = v; })
-      ));
-      fields.appendChild(makeRow(
-        makeField('Цифра 3', siteData.stats.stat3_num, v => { siteData.stats.stat3_num = v; }),
-        makeField('Подпись 3', siteData.stats.stat3_text, v => { siteData.stats.stat3_text = v; })
-      ));
+
+      const { box: preview, stage } = createPreviewShell('stats', 'Предварительный просмотр строки цифр', 'preview-stats');
+      const pGrid = document.createElement('div');
+      pGrid.className = 'preview-stats-grid';
+      const statCells = [1, 2, 3].map(() => {
+        const cell = document.createElement('div');
+        cell.className = 'preview-stat-cell';
+        const n = document.createElement('span');
+        n.className = 'preview-stat-num';
+        const t = document.createElement('span');
+        t.className = 'preview-stat-text';
+        cell.appendChild(n);
+        cell.appendChild(t);
+        pGrid.appendChild(cell);
+        return { n, t };
+      });
+      stage.appendChild(pGrid);
+      fields.appendChild(preview);
+
+      function refreshStatsPreview() {
+        [1, 2, 3].forEach((idx, i) => {
+          statCells[i].n.textContent = siteData.stats['stat' + idx + '_num'] || '—';
+          statCells[i].t.textContent = siteData.stats['stat' + idx + '_text'] || '';
+        });
+      }
+
+      [1, 2, 3].forEach(idx => {
+        const sub = makeSubsection('Показатель ' + idx);
+        sub.appendChild(makeRow(
+          makeField('Цифра ' + idx, siteData.stats['stat' + idx + '_num'], v => { siteData.stats['stat' + idx + '_num'] = v; refreshStatsPreview(); }, { placeholder: 'Например: 17+' }),
+          makeField('Подпись ' + idx, siteData.stats['stat' + idx + '_text'], v => { siteData.stats['stat' + idx + '_text'] = v; refreshStatsPreview(); })
+        ));
+        fields.appendChild(sub);
+      });
+
+      refreshStatsPreview();
     }
 
+    // 03. SERVICES
     if (activeTab === 'services') {
       h2.textContent = 'Направления работы';
-      desc.textContent = 'Карточки направлений: подготовка к школе, диагностика трудностей и поддержка родителей.';
+      desc.textContent = 'Карточки услуг: меняйте порядок стрелками ↑↓, дублируйте или добавляйте цену «от … ₽» и график прямо в карточку.';
       siteData.servicesSection = siteData.servicesSection || {};
       siteData.services = Array.isArray(siteData.services) ? siteData.services : [];
 
-      fields.appendChild(makeRow(
-        makeField('Надзаголовок раздела', siteData.servicesSection.kicker, v => { siteData.servicesSection.kicker = v; }),
-        makeField('Заголовок раздела', siteData.servicesSection.title, v => { siteData.servicesSection.title = v; })
-      ));
-      fields.appendChild(makeField('Пояснение рядом с заголовком', siteData.servicesSection.subtitle, v => { siteData.servicesSection.subtitle = v; }, true));
+      const cardKeys = siteData.services.map((_, i) => 'srv_' + i);
+      appendBatchCollapseButtons(headerActions, cardKeys);
 
-      const div = document.createElement('div');
-      div.className = 'divider';
-      fields.appendChild(div);
+      const { box: preview, stage } = createPreviewShell('services', 'Предварительный просмотр раздела «Направления»', 'preview-services');
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pTitle = document.createElement('h4');
+      pTitle.className = 'preview-serif';
+      const pSub = document.createElement('p');
+      pSub.className = 'preview-sub';
+      const pCards = document.createElement('div');
+      pCards.className = 'preview-cards-grid';
+      stage.appendChild(pKicker);
+      stage.appendChild(pTitle);
+      stage.appendChild(pSub);
+      stage.appendChild(pCards);
+      fields.appendChild(preview);
+
+      function refreshServicesPreview() {
+        pKicker.textContent = siteData.servicesSection.kicker || '';
+        pTitle.textContent = siteData.servicesSection.title || 'Направления работы';
+        pSub.textContent = siteData.servicesSection.subtitle || '';
+        pCards.textContent = '';
+        if (!siteData.services.length) {
+          const emptyP = document.createElement('p');
+          emptyP.className = 'preview-sub';
+          emptyP.textContent = 'Карточек направлений пока нет — добавьте первую ниже.';
+          pCards.appendChild(emptyP);
+          return;
+        }
+        siteData.services.forEach((srv, idx) => {
+          const iconChar = srv.icon === 'chat' ? '💬' : srv.icon === 'heart' ? '♡' : '↗';
+          const card = document.createElement('div');
+          card.className = 'preview-mini-card';
+          const ic = document.createElement('span');
+          ic.className = 'preview-mini-icon';
+          ic.textContent = iconChar;
+          const h5 = document.createElement('h5');
+          h5.textContent = srv.title || ('Направление ' + (idx + 1));
+          const p = document.createElement('p');
+          p.textContent = srv.description || '';
+          card.appendChild(ic);
+          card.appendChild(h5);
+          card.appendChild(p);
+          if (srv.price || srv.schedule) {
+            const metaRow = document.createElement('div');
+            metaRow.className = 'preview-mini-meta';
+            if (srv.price) {
+              const s = document.createElement('span');
+              s.textContent = srv.price;
+              metaRow.appendChild(s);
+            }
+            if (srv.schedule) {
+              const s = document.createElement('span');
+              s.textContent = srv.schedule;
+              metaRow.appendChild(s);
+            }
+            card.appendChild(metaRow);
+          }
+          if (srv.link_text) {
+            const lnk = document.createElement('span');
+            lnk.className = 'preview-mini-link';
+            lnk.textContent = srv.link_text + ' →';
+            card.appendChild(lnk);
+          }
+          pCards.appendChild(card);
+        });
+      }
+
+      const subHead = makeSubsection('Заголовок раздела', 'Показывается над сеткой карточек.');
+      subHead.appendChild(makeRow(
+        makeField('Надзаголовок раздела', siteData.servicesSection.kicker, v => { siteData.servicesSection.kicker = v; refreshServicesPreview(); }),
+        makeField('Заголовок раздела', siteData.servicesSection.title, v => { siteData.servicesSection.title = v; refreshServicesPreview(); })
+      ));
+      subHead.appendChild(makeField('Пояснение рядом с заголовком', siteData.servicesSection.subtitle, v => { siteData.servicesSection.subtitle = v; refreshServicesPreview(); }, { multiline: true }));
+      fields.appendChild(subHead);
+
+      const subList = makeSubsection('Список направлений (' + siteData.services.length + ')', 'Нажмите на заголовок карточки, чтобы свернуть или раскрыть её.');
 
       siteData.services.forEach((srv, idx) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        const head = document.createElement('div');
-        head.className = 'item-head';
-        const title = document.createElement('strong');
-        title.textContent = 'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : '');
-        head.appendChild(title);
+        const cardKey = 'srv_' + idx;
+        const summaryParts = [srv.price, srv.schedule].filter(Boolean);
+        const cardUi = createCollapsibleCard(cardKey, {
+          title: 'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
+          subtitle: summaryParts.length ? summaryParts.join(' · ') : 'Без цены и графика в карточке',
+        });
 
-        const actions = document.createElement('div');
-        actions.className = 'item-actions';
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-danger';
-        del.textContent = 'Удалить';
-        del.addEventListener('click', () => {
-          siteData.services.splice(idx, 1);
+        appendMoveControls(cardUi.actions, siteData.services, idx);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-secondary btn-sm';
+        copyBtn.textContent = 'Копия';
+        copyBtn.addEventListener('click', () => {
+          const clone = JSON.parse(JSON.stringify(srv));
+          clone.title = (clone.title || 'Направление') + ' (копия)';
+          siteData.services.splice(idx + 1, 0, clone);
           markDirty();
+          renderTabs();
           renderPanel();
         });
-        actions.appendChild(del);
-        head.appendChild(actions);
-        card.appendChild(head);
+        cardUi.actions.appendChild(copyBtn);
 
-        card.appendChild(makeRow(
-          makeField('Название направления', srv.title, v => { srv.title = v; title.textContent = 'Направление ' + (idx + 1) + (v ? ' — ' + v : ''); }),
-          makeField('Текст ссылки внизу', srv.link_text, v => { srv.link_text = v; }, false, 'Например: Узнать подробнее')
+        appendSafeDeleteButton(cardUi.actions, 'del_srv_' + idx, 'Удалить', () => {
+          siteData.services.splice(idx, 1);
+          markDirty();
+          renderTabs();
+          renderPanel();
+        });
+
+        const updateCardAndPreview = () => {
+          const parts = [srv.price, srv.schedule].filter(Boolean);
+          cardUi.setHeader(
+            'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
+            parts.length ? parts.join(' · ') : 'Без цены и графика в карточке'
+          );
+          refreshServicesPreview();
+        };
+
+        cardUi.body.appendChild(makeRow(
+          makeField('Название направления', srv.title, v => { srv.title = v; updateCardAndPreview(); }),
+          makeField('Текст ссылки внизу', srv.link_text, v => { srv.link_text = v; refreshServicesPreview(); }, { placeholder: 'Узнать подробнее', presets: ['Узнать подробнее', 'Обсудить ситуацию', 'Записаться'] })
         ));
-        card.appendChild(makeField('Описание', srv.description, v => { srv.description = v; }, true));
+        cardUi.body.appendChild(makeField('Описание', srv.description, v => { srv.description = v; refreshServicesPreview(); }, { multiline: true, maxSuggest: 160 }));
+        cardUi.body.appendChild(makeRow(
+          makeField('Стоимость в карточке (необязательно)', srv.price, v => { srv.price = v; updateCardAndPreview(); }, {
+            placeholder: 'Например: от 800 ₽',
+            hint: 'Оставьте пустым, если цены в отдельном разделе',
+            presets: ['от 800 ₽', 'от 1 000 ₽', 'по запросу', { label: 'Очистить', value: '' }],
+          }),
+          makeField('График в карточке (необязательно)', srv.schedule, v => { srv.schedule = v; updateCardAndPreview(); }, {
+            placeholder: 'Например: Будни 15:00–19:00',
+            presets: ['Будни 15:00–19:00', 'По записи', { label: 'Очистить', value: '' }],
+          })
+        ));
 
         const iconField = document.createElement('div');
         iconField.className = 'field';
@@ -1441,8 +3050,7 @@ h1,h2{
         iconLabel.textContent = 'Иконка карточки';
         iconField.appendChild(iconLabel);
         const iconSwitch = document.createElement('div');
-        iconSwitch.className = 'type-switch';
-        iconSwitch.style.gridTemplateColumns = 'repeat(3,1fr)';
+        iconSwitch.className = 'type-switch cols-3';
         const currentIcon = srv.icon || (idx === 1 ? 'chat' : idx === 2 ? 'heart' : 'arrow');
         [
           { id: 'arrow', label: '↗ Развитие' },
@@ -1461,9 +3069,9 @@ h1,h2{
           iconSwitch.appendChild(b);
         });
         iconField.appendChild(iconSwitch);
-        card.appendChild(iconField);
+        cardUi.body.appendChild(iconField);
 
-        fields.appendChild(card);
+        subList.appendChild(cardUi.card);
       });
 
       const addBtn = document.createElement('button');
@@ -1475,74 +3083,300 @@ h1,h2{
           icon: 'arrow',
           title: 'Новое направление',
           description: 'Короткое понятное описание формата занятий и чем он помогает ребёнку.',
+          price: '',
+          schedule: '',
           link_text: 'Узнать подробнее',
         });
         markDirty();
+        renderTabs();
         renderPanel();
       });
-      fields.appendChild(addBtn);
+      subList.appendChild(addBtn);
+      fields.appendChild(subList);
+
+      refreshServicesPreview();
     }
 
+    // 04. ABOUT
     if (activeTab === 'about') {
       h2.textContent = 'О руководителе';
-      desc.textContent = 'Информация о Марине Алексеевой, фотография и ключевые факты.';
+      desc.textContent = 'Рассказ о Марине Алексеевой, портретная фотография и два ключевых факта.';
       siteData.about = siteData.about || {};
 
-      fields.appendChild(makeField('Заголовок блока', siteData.about.title, v => { siteData.about.title = v; }));
-      fields.appendChild(makeField('Текст о руководителе', siteData.about.text, v => { siteData.about.text = v; }, true));
-      fields.appendChild(makePhotoControl('Фотография в разделе «О руководителе»', siteData.about.photo, v => { siteData.about.photo = v; }));
-      fields.appendChild(makeRow(
-        makeField('Блок 1: заголовок', siteData.about.fact1_title, v => { siteData.about.fact1_title = v; }),
-        makeField('Блок 1: текст', siteData.about.fact1_text, v => { siteData.about.fact1_text = v; })
+      const { box: preview, stage } = createPreviewShell('about', 'Предварительный просмотр блока «О руководителе»', 'preview-about');
+      const aGrid = document.createElement('div');
+      aGrid.className = 'preview-about-grid';
+
+      const aCard = document.createElement('div');
+      aCard.className = 'preview-photo-card';
+      const aPhoto = document.createElement('div');
+      aPhoto.className = 'preview-photo-frame';
+      const aMeta = document.createElement('div');
+      aMeta.className = 'preview-photo-meta';
+      const aName = document.createElement('strong');
+      const aRole = document.createElement('span');
+      aMeta.appendChild(aName);
+      aMeta.appendChild(aRole);
+      aCard.appendChild(aPhoto);
+      aCard.appendChild(aMeta);
+
+      const aCopy = document.createElement('div');
+      aCopy.className = 'preview-hero-copy';
+      const aKicker = document.createElement('span');
+      aKicker.className = 'preview-kicker';
+      const aTitle = document.createElement('h4');
+      aTitle.className = 'preview-serif';
+      const aText = document.createElement('p');
+      aText.className = 'preview-sub';
+      const pFacts = document.createElement('div');
+      pFacts.className = 'preview-facts-grid';
+      const factEls = [1, 2].map(() => {
+        const box = document.createElement('div');
+        box.className = 'preview-fact';
+        const st = document.createElement('strong');
+        const sp = document.createElement('span');
+        box.appendChild(st);
+        box.appendChild(sp);
+        pFacts.appendChild(box);
+        return { st, sp };
+      });
+      aCopy.appendChild(aKicker);
+      aCopy.appendChild(aTitle);
+      aCopy.appendChild(aText);
+      aCopy.appendChild(pFacts);
+
+      aGrid.appendChild(aCard);
+      aGrid.appendChild(aCopy);
+      stage.appendChild(aGrid);
+      fields.appendChild(preview);
+
+      function refreshAboutPreview() {
+        aKicker.textContent = siteData.about.kicker || '';
+        aTitle.textContent = siteData.about.title || '';
+        aText.textContent = siteData.about.text || '';
+        aName.textContent = siteData.about.personName || '';
+        aRole.textContent = siteData.about.personRole || '';
+        setPhotoPreviewInto(aPhoto, siteData.about.photo, 'Портрет руководителя');
+        factEls[0].st.textContent = siteData.about.fact1_title || 'Факт 1';
+        factEls[0].sp.textContent = siteData.about.fact1_text || '';
+        factEls[1].st.textContent = siteData.about.fact2_title || 'Факт 2';
+        factEls[1].sp.textContent = siteData.about.fact2_text || '';
+      }
+
+      const subText = makeSubsection('Заголовок и рассказ о руководителе');
+      subText.appendChild(makeRow(
+        makeField('Надзаголовок', siteData.about.kicker, v => { siteData.about.kicker = v; refreshAboutPreview(); }),
+        makeField('Заголовок блока', siteData.about.title, v => { siteData.about.title = v; refreshAboutPreview(); })
       ));
-      fields.appendChild(makeRow(
-        makeField('Блок 2: заголовок', siteData.about.fact2_title, v => { siteData.about.fact2_title = v; }),
-        makeField('Блок 2: текст', siteData.about.fact2_text, v => { siteData.about.fact2_text = v; })
+      subText.appendChild(makeField('Текст о руководителе', siteData.about.text, v => { siteData.about.text = v; refreshAboutPreview(); }, { multiline: true, showCount: true }));
+      fields.appendChild(subText);
+
+      const subPhoto = makeSubsection('Портрет и подпись на карточке');
+      subPhoto.appendChild(makeRow(
+        makeField('Имя на плашке у фото', siteData.about.personName, v => { siteData.about.personName = v; refreshAboutPreview(); }),
+        makeField('Подпись под именем', siteData.about.personRole, v => { siteData.about.personRole = v; refreshAboutPreview(); })
       ));
+      subPhoto.appendChild(makePhotoControl('Фотография в разделе «О руководителе»', siteData.about.photo, v => { siteData.about.photo = v; refreshAboutPreview(); }, 'Рекомендуется спокойный портрет руководителя.'));
+      fields.appendChild(subPhoto);
+
+      const subFacts = makeSubsection('Два факта под текстом', 'Короткие опоры для родителей: стаж и формат занятий.');
+      subFacts.appendChild(makeRow(
+        makeField('Блок 1: заголовок', siteData.about.fact1_title, v => { siteData.about.fact1_title = v; refreshAboutPreview(); }),
+        makeField('Блок 1: текст', siteData.about.fact1_text, v => { siteData.about.fact1_text = v; refreshAboutPreview(); })
+      ));
+      subFacts.appendChild(makeRow(
+        makeField('Блок 2: заголовок', siteData.about.fact2_title, v => { siteData.about.fact2_title = v; refreshAboutPreview(); }),
+        makeField('Блок 2: текст', siteData.about.fact2_text, v => { siteData.about.fact2_text = v; refreshAboutPreview(); })
+      ));
+      fields.appendChild(subFacts);
+
+      refreshAboutPreview();
     }
 
+    // 05. APPROACH
     if (activeTab === 'approach') {
       h2.textContent = 'Наш подход';
-      desc.textContent = 'Ключевая цитата и принципы работы в мини-группах.';
+      desc.textContent = 'Большая цитата с выделенной фразой и три принципа работы в мини-группах.';
       siteData.approach = siteData.approach || {};
-      fields.appendChild(makeField('Цитата', siteData.approach.title, v => { siteData.approach.title = v; }, true));
-      fields.appendChild(makeField('Поясняющий текст', siteData.approach.text, v => { siteData.approach.text = v; }, true));
-      fields.appendChild(makeField('Пункт 1', siteData.approach.point1, v => { siteData.approach.point1 = v; }));
-      fields.appendChild(makeField('Пункт 2', siteData.approach.point2, v => { siteData.approach.point2 = v; }));
-      fields.appendChild(makeField('Пункт 3', siteData.approach.point3, v => { siteData.approach.point3 = v; }));
+
+      const { box: preview, stage } = createPreviewShell('approach', 'Предварительный просмотр раздела «Наш подход»', 'preview-approach');
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pQuote = document.createElement('h4');
+      pQuote.className = 'preview-serif';
+      const pText = document.createElement('p');
+      pText.className = 'preview-sub';
+      const pPoints = document.createElement('div');
+      pPoints.className = 'preview-points';
+      const pointSpans = [1, 2, 3].map(num => {
+        const row = document.createElement('div');
+        row.className = 'preview-point';
+        const n = document.createElement('span');
+        n.textContent = '0' + num;
+        const txt = document.createElement('span');
+        row.appendChild(n);
+        row.appendChild(txt);
+        pPoints.appendChild(row);
+        return txt;
+      });
+      const quoteWarn = document.createElement('div');
+      quoteWarn.className = 'inline-alert warn hidden';
+      stage.appendChild(pKicker);
+      stage.appendChild(pQuote);
+      stage.appendChild(pText);
+      stage.appendChild(pPoints);
+      stage.appendChild(quoteWarn);
+      fields.appendChild(preview);
+
+      function refreshQuotePreview() {
+        pKicker.textContent = siteData.approach.kicker || '';
+        pText.textContent = siteData.approach.text || '';
+        pointSpans[0].textContent = siteData.approach.point1 || '—';
+        pointSpans[1].textContent = siteData.approach.point2 || '—';
+        pointSpans[2].textContent = siteData.approach.point3 || '—';
+        const matched = renderHighlightedSerif(pQuote, siteData.approach.title, siteData.approach.accentPhrase);
+        const hasPhrase = Boolean(String(siteData.approach.accentPhrase || '').trim());
+        if (hasPhrase && !matched) {
+          quoteWarn.textContent = 'Фраза «' + siteData.approach.accentPhrase + '» сейчас не найдена в тексте цитаты — выделение цветом не применится.';
+          quoteWarn.classList.remove('hidden');
+        } else {
+          quoteWarn.classList.add('hidden');
+        }
+      }
+
+      const subQuote = makeSubsection('Цитата и пояснение');
+      subQuote.appendChild(makeRow(
+        makeField('Надзаголовок', siteData.approach.kicker, v => { siteData.approach.kicker = v; refreshQuotePreview(); }),
+        makeField('Выделенная фраза в цитате', siteData.approach.accentPhrase, v => { siteData.approach.accentPhrase = v; refreshQuotePreview(); }, { hint: 'Должна точно встречаться в цитате ниже' })
+      ));
+      subQuote.appendChild(makeField('Цитата', siteData.approach.title, v => { siteData.approach.title = v; refreshQuotePreview(); }, { multiline: true }));
+      subQuote.appendChild(makeField('Поясняющий текст', siteData.approach.text, v => { siteData.approach.text = v; refreshQuotePreview(); }, { multiline: true }));
+      fields.appendChild(subQuote);
+
+      const subPoints = makeSubsection('Три принципа работы', 'Отображаются нумерованным списком 01, 02, 03.');
+      subPoints.appendChild(makeField('01 · Первый принцип', siteData.approach.point1, v => { siteData.approach.point1 = v; refreshQuotePreview(); }));
+      subPoints.appendChild(makeField('02 · Второй принцип', siteData.approach.point2, v => { siteData.approach.point2 = v; refreshQuotePreview(); }));
+      subPoints.appendChild(makeField('03 · Третий принцип', siteData.approach.point3, v => { siteData.approach.point3 = v; refreshQuotePreview(); }));
+      fields.appendChild(subPoints);
+
+      refreshQuotePreview();
     }
 
+    // 06. GALLERY
     if (activeTab === 'gallery') {
       h2.textContent = 'Фотографии занятий';
-      desc.textContent = 'Загрузите реальные фотографии из студии или оставьте заглушки до согласования.';
+      desc.textContent = 'Заголовки галереи, примечание о согласиях родителей и карточки с фотографиями.';
+      siteData.gallerySection = siteData.gallerySection || {};
       siteData.gallery = siteData.gallery || [];
 
+      const cardKeys = siteData.gallery.map((_, i) => 'gal_' + i);
+      appendBatchCollapseButtons(headerActions, cardKeys);
+
+      const { box: preview, stage } = createPreviewShell('gallery', 'Предварительный просмотр галереи на сайте', 'preview-gallery');
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pTitle = document.createElement('h4');
+      pTitle.className = 'preview-serif';
+      const pSub = document.createElement('p');
+      pSub.className = 'preview-sub';
+      const pTiles = document.createElement('div');
+      pTiles.className = 'preview-photo-grid';
+      const pNote = document.createElement('p');
+      pNote.className = 'preview-sub';
+      const pVkBtn = document.createElement('span');
+      pVkBtn.className = 'preview-mini-link';
+      stage.appendChild(pKicker);
+      stage.appendChild(pTitle);
+      stage.appendChild(pSub);
+      stage.appendChild(pTiles);
+      stage.appendChild(pNote);
+      stage.appendChild(pVkBtn);
+      fields.appendChild(preview);
+
+      function refreshGalleryPreview() {
+        pKicker.textContent = siteData.gallerySection.kicker || '';
+        pTitle.textContent = siteData.gallerySection.title || 'Фотографии занятий';
+        pSub.textContent = siteData.gallerySection.subtitle || '';
+        pNote.textContent = siteData.gallerySection.note || '';
+        pVkBtn.textContent = siteData.gallerySection.vkButtonText ? (siteData.gallerySection.vkButtonText + ' →') : '';
+        pTiles.textContent = '';
+        siteData.gallery.forEach((item, i) => {
+          const tile = document.createElement('div');
+          tile.className = 'preview-gal-tile';
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'preview-gal-img';
+          setPhotoPreviewInto(imgWrap, item.image, 'Заглушка #' + (i + 1));
+          const cap = document.createElement('div');
+          cap.className = 'preview-gal-cap';
+          if (item.category) {
+            const cat = document.createElement('span');
+            cat.className = 'preview-gal-cat';
+            cat.textContent = item.category;
+            cap.appendChild(cat);
+          }
+          const t = document.createElement('span');
+          t.className = 'preview-gal-title';
+          t.textContent = item.title || ('Фото ' + (i + 1));
+          cap.appendChild(t);
+          tile.appendChild(imgWrap);
+          tile.appendChild(cap);
+          pTiles.appendChild(tile);
+        });
+      }
+
+      const subHead = makeSubsection('Тексты и сноска галереи');
+      subHead.appendChild(makeRow(
+        makeField('Надзаголовок раздела', siteData.gallerySection.kicker, v => { siteData.gallerySection.kicker = v; refreshGalleryPreview(); }),
+        makeField('Заголовок раздела', siteData.gallerySection.title, v => { siteData.gallerySection.title = v; refreshGalleryPreview(); })
+      ));
+      subHead.appendChild(makeField('Описание раздела', siteData.gallerySection.subtitle, v => { siteData.gallerySection.subtitle = v; refreshGalleryPreview(); }, { multiline: true }));
+      subHead.appendChild(makeRow(
+        makeField('Сноска под фотографиями', siteData.gallerySection.note, v => { siteData.gallerySection.note = v; refreshGalleryPreview(); }, { multiline: true }),
+        makeField('Текст ссылки на ВКонтакте', siteData.gallerySection.vkButtonText, v => { siteData.gallerySection.vkButtonText = v; refreshGalleryPreview(); })
+      ));
+      fields.appendChild(subHead);
+
+      const uploadedCount = siteData.gallery.filter(x => x.image).length;
+      const subCards = makeSubsection(
+        'Карточки галереи (' + siteData.gallery.length + ')',
+        'Загружено реальных фото: ' + uploadedCount + ' из ' + siteData.gallery.length + '. Если фото ещё нет, на сайте показывается аккуратная карточка с подписью.'
+      );
+
       siteData.gallery.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        const head = document.createElement('div');
-        head.className = 'item-head';
-        const title = document.createElement('strong');
-        title.textContent = 'Карточка ' + (idx + 1);
-        head.appendChild(title);
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-danger';
-        del.textContent = 'Удалить';
-        del.addEventListener('click', () => {
+        const cardKey = 'gal_' + idx;
+        const cardUi = createCollapsibleCard(cardKey, {
+          title: 'Фото ' + (idx + 1) + (item.title ? ' — ' + item.title : ''),
+          subtitle: item.category || 'Без категории',
+          thumbUrl: item.image || '',
+        });
+
+        appendMoveControls(cardUi.actions, siteData.gallery, idx);
+        appendSafeDeleteButton(cardUi.actions, 'del_gal_' + idx, 'Удалить', () => {
           siteData.gallery.splice(idx, 1);
           markDirty();
+          renderTabs();
           renderPanel();
         });
-        head.appendChild(del);
-        card.appendChild(head);
 
-        card.appendChild(makeRow(
-          makeField('Подпись на фото', item.title, v => { item.title = v; item.alt = v; }),
-          makeField('Категория', item.category, v => { item.category = v; })
+        cardUi.body.appendChild(makeRow(
+          makeField('Подпись на фото', item.title, v => {
+            item.title = v;
+            item.alt = v;
+            cardUi.setHeader('Фото ' + (idx + 1) + (v ? ' — ' + v : ''), item.category || 'Без категории');
+            refreshGalleryPreview();
+          }),
+          makeField('Категория (маленький ярлык)', item.category, v => {
+            item.category = v;
+            cardUi.setHeader('Фото ' + (idx + 1) + (item.title ? ' — ' + item.title : ''), v || 'Без категории');
+            refreshGalleryPreview();
+          })
         ));
-        card.appendChild(makePhotoControl('Изображение', item.image, v => { item.image = v; }));
-        fields.appendChild(card);
+        cardUi.body.appendChild(makePhotoControl('Изображение', item.image, v => {
+          item.image = v;
+          renderPanel();
+        }, idx === 0 ? 'Первая карточка крупнее — лучше горизонтальное фото 4:3.' : 'Рекомендуется горизонтальное фото 4:3 или квадрат.'));
+
+        subCards.appendChild(cardUi.card);
       });
 
       const addBtn = document.createElement('button');
@@ -1557,42 +3391,117 @@ h1,h2{
           alt: 'Занятия в студии Развитие рядом',
         });
         markDirty();
+        renderTabs();
         renderPanel();
       });
-      fields.appendChild(addBtn);
+      subCards.appendChild(addBtn);
+      fields.appendChild(subCards);
+
+      refreshGalleryPreview();
     }
 
+    // 07. REVIEWS
     if (activeTab === 'reviews') {
       h2.textContent = 'Отзывы родителей';
-      desc.textContent = 'Вставьте реальные отзывы из сообщества ВКонтакте без изменения смысла.';
+      desc.textContent = 'Заголовки раздела и реальные отзывы из сообщества ВКонтакте без изменения смысла.';
+      siteData.reviewsSection = siteData.reviewsSection || {};
       siteData.reviews = siteData.reviews || [];
 
+      const cardKeys = siteData.reviews.map((_, i) => 'rev_' + i);
+      appendBatchCollapseButtons(headerActions, cardKeys);
+
+      const { box: preview, stage } = createPreviewShell('reviews', 'Предварительный просмотр блока отзывов', 'preview-reviews');
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pTitle = document.createElement('h4');
+      pTitle.className = 'preview-serif';
+      const pSub = document.createElement('p');
+      pSub.className = 'preview-sub';
+      const pCards = document.createElement('div');
+      pCards.className = 'preview-cards-grid';
+      const pVk = document.createElement('span');
+      pVk.className = 'preview-mini-link';
+      stage.appendChild(pKicker);
+      stage.appendChild(pTitle);
+      stage.appendChild(pSub);
+      stage.appendChild(pCards);
+      stage.appendChild(pVk);
+      fields.appendChild(preview);
+
+      function refreshReviewsPreview() {
+        pKicker.textContent = siteData.reviewsSection.kicker || '';
+        pTitle.textContent = siteData.reviewsSection.title || 'Отзывы родителей';
+        pSub.textContent = siteData.reviewsSection.subtitle || '';
+        pVk.textContent = siteData.reviewsSection.vkLinkText ? (siteData.reviewsSection.vkLinkText + ' →') : '';
+        pCards.textContent = '';
+        siteData.reviews.forEach(rev => {
+          const card = document.createElement('div');
+          card.className = 'preview-mini-card';
+          const q = document.createElement('p');
+          q.className = 'preview-rev-quote';
+          const txt = String(rev.text || '').trim();
+          q.textContent = txt ? ('«' + (txt.length > 135 ? txt.slice(0, 135) + '…' : txt) + '»') : '«Текст отзыва пока не заполнен»';
+          const a = document.createElement('span');
+          a.className = 'preview-rev-author';
+          a.textContent = rev.author || 'Родитель ученика';
+          const s = document.createElement('span');
+          s.className = 'preview-rev-src';
+          s.textContent = rev.source || '';
+          card.appendChild(q);
+          card.appendChild(a);
+          if (rev.source) card.appendChild(s);
+          pCards.appendChild(card);
+        });
+      }
+
+      const templateCount = siteData.reviews.filter(r => /здесь размещается/i.test(r.text || '')).length;
+      if (templateCount > 0) {
+        const warn = document.createElement('div');
+        warn.className = 'inline-alert info';
+        warn.textContent = 'Сейчас в списке ' + templateCount + ' шаблон(а) отзыва (текст начинается с «Здесь размещается…»). Замените их на реальные отзывы родителей, когда будете готовы.';
+        fields.appendChild(warn);
+      }
+
+      const subHead = makeSubsection('Заголовки раздела отзывов');
+      subHead.appendChild(makeRow(
+        makeField('Надзаголовок раздела', siteData.reviewsSection.kicker, v => { siteData.reviewsSection.kicker = v; refreshReviewsPreview(); }),
+        makeField('Заголовок раздела', siteData.reviewsSection.title, v => { siteData.reviewsSection.title = v; refreshReviewsPreview(); })
+      ));
+      subHead.appendChild(makeRow(
+        makeField('Пояснение рядом с заголовком', siteData.reviewsSection.subtitle, v => { siteData.reviewsSection.subtitle = v; refreshReviewsPreview(); }, { multiline: true }),
+        makeField('Текст ссылки на ВКонтакте', siteData.reviewsSection.vkLinkText, v => { siteData.reviewsSection.vkLinkText = v; refreshReviewsPreview(); })
+      ));
+      fields.appendChild(subHead);
+
+      const subList = makeSubsection('Карточки отзывов (' + siteData.reviews.length + ')');
       siteData.reviews.forEach((rev, idx) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        const head = document.createElement('div');
-        head.className = 'item-head';
-        const title = document.createElement('strong');
-        title.textContent = 'Отзыв ' + (idx + 1);
-        head.appendChild(title);
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-danger';
-        del.textContent = 'Удалить';
-        del.addEventListener('click', () => {
+        const cardKey = 'rev_' + idx;
+        const snippet = String(rev.text || '').trim().slice(0, 62) + (String(rev.text || '').trim().length > 62 ? '…' : '');
+        const cardUi = createCollapsibleCard(cardKey, {
+          title: 'Отзыв ' + (idx + 1) + (rev.author ? ' — ' + rev.author : ''),
+          subtitle: snippet || 'Пустой отзыв',
+        });
+
+        appendMoveControls(cardUi.actions, siteData.reviews, idx);
+        appendSafeDeleteButton(cardUi.actions, 'del_rev_' + idx, 'Удалить', () => {
           siteData.reviews.splice(idx, 1);
           markDirty();
+          renderTabs();
           renderPanel();
         });
-        head.appendChild(del);
-        card.appendChild(head);
 
-        card.appendChild(makeField('Текст отзыва', rev.text, v => { rev.text = v; }, true));
-        card.appendChild(makeRow(
-          makeField('Имя родителя', rev.author, v => { rev.author = v; }),
-          makeField('Источник', rev.source, v => { rev.source = v; })
+        const updateCardAndPreview = () => {
+          const sn = String(rev.text || '').trim().slice(0, 62) + (String(rev.text || '').trim().length > 62 ? '…' : '');
+          cardUi.setHeader('Отзыв ' + (idx + 1) + (rev.author ? ' — ' + rev.author : ''), sn || 'Пустой отзыв');
+          refreshReviewsPreview();
+        };
+
+        cardUi.body.appendChild(makeField('Текст отзыва', rev.text, v => { rev.text = v; updateCardAndPreview(); }, { multiline: true, showCount: true }));
+        cardUi.body.appendChild(makeRow(
+          makeField('Имя родителя', rev.author, v => { rev.author = v; updateCardAndPreview(); }),
+          makeField('Источник', rev.source, v => { rev.source = v; refreshReviewsPreview(); }, { presets: ['Источник: ВКонтакте', 'Личный отзыв родителя'] })
         ));
-        fields.appendChild(card);
+        subList.appendChild(cardUi.card);
       });
 
       const addBtn = document.createElement('button');
@@ -1602,27 +3511,36 @@ h1,h2{
       addBtn.addEventListener('click', () => {
         siteData.reviews.push({
           text: '',
-          author: 'Имя родителя',
+          author: 'Родитель ученика',
           source: 'Источник: ВКонтакте',
         });
         markDirty();
+        renderTabs();
         renderPanel();
       });
-      fields.appendChild(addBtn);
+      subList.appendChild(addBtn);
+      fields.appendChild(subList);
+
+      refreshReviewsPreview();
     }
 
+    // 08. CUSTOM SECTIONS (Universal Builder + Per-Section Live Preview)
     if (activeTab === 'custom') {
       h2.textContent = 'Дополнительные разделы';
-      desc.textContent = 'Создавайте новые блоки на сайте: либо информационный текст (расписание, цены, набор в группу), либо отдельный раздел с фотографиями.';
+      desc.textContent = 'Универсальный конструктор блоков: добавляйте на страницу объявления, цены в карточках, график, дипломы или подборки фотографий.';
       siteData.customSections = siteData.customSections || [];
+      siteData.brand = siteData.brand || {};
+
+      const cardKeys = siteData.customSections.map((_, i) => 'cust_' + i);
+      appendBatchCollapseButtons(headerActions, cardKeys);
 
       if (!siteData.customSections.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         const emptyTitle = document.createElement('strong');
-        emptyTitle.textContent = 'Пока нет дополнительных разделов';
+        emptyTitle.textContent = 'Дополнительных разделов пока нет';
         const emptyText = document.createElement('p');
-        emptyText.textContent = 'Выберите ниже, какой раздел хотите добавить: информационный блок с текстом и кнопкой или галерею с фотографиями.';
+        emptyText.textContent = 'Выберите ниже подходящий формат: текстовый блок с кнопкой (например, график и объявление), сетку карточек (цены «от … ₽», тарифы, ответы на вопросы) или галерею (фото, дипломы).';
         empty.appendChild(emptyTitle);
         empty.appendChild(emptyText);
         fields.appendChild(empty);
@@ -1630,135 +3548,299 @@ h1,h2{
 
       siteData.customSections.forEach((sec, idx) => {
         if (!sec.type) {
-          sec.type = (Array.isArray(sec.photos) && sec.photos.length) ? 'photos' : 'info';
+          if (Array.isArray(sec.items) && sec.items.length) sec.type = 'cards';
+          else if (Array.isArray(sec.photos) && sec.photos.length) sec.type = 'photos';
+          else sec.type = 'info';
         }
         sec.photos = Array.isArray(sec.photos) ? sec.photos : [];
+        sec.items = Array.isArray(sec.items) ? sec.items : [];
 
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        const head = document.createElement('div');
-        head.className = 'item-head';
-        const title = document.createElement('strong');
-        title.textContent = 'Раздел ' + (idx + 1) + ' · ' + (sec.type === 'photos' ? 'С фотографиями' : 'Информационный');
-        head.appendChild(title);
+        const typeLabel = sec.type === 'photos' ? 'Галерея' : sec.type === 'cards' ? 'Карточки' : 'Текст';
+        const cardKey = 'cust_' + idx;
+        const cardUi = createCollapsibleCard(cardKey, {
+          title: 'Раздел ' + (idx + 1) + ' (' + typeLabel + ')' + (sec.title ? ' — ' + sec.title : ''),
+          subtitle: sec.type === 'cards'
+            ? ('Карточек: ' + sec.items.length)
+            : sec.type === 'photos'
+              ? ('Фотографий: ' + sec.photos.length)
+              : (sec.kicker || 'Информационный блок'),
+        });
 
-        const actions = document.createElement('div');
-        actions.className = 'item-actions';
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-danger';
-        del.textContent = 'Удалить раздел';
-        del.addEventListener('click', () => {
+        appendMoveControls(cardUi.actions, siteData.customSections, idx);
+        appendSafeDeleteButton(cardUi.actions, 'del_cust_' + idx, 'Удалить', () => {
           siteData.customSections.splice(idx, 1);
           markDirty();
+          renderTabs();
           renderPanel();
         });
-        actions.appendChild(del);
-        head.appendChild(actions);
-        card.appendChild(head);
+
+        // Live preview inside this custom section
+        const { box: secPrev, stage: secStage } = createPreviewShell(
+          'cust_prev_' + idx,
+          'Живой предпросмотр раздела ' + (idx + 1),
+          idx === 0 ? 'preview-custom' : '',
+          true
+        );
+
+        function refreshCustomSectionPreview() {
+          secStage.textContent = '';
+          if (sec.kicker) {
+            const k = document.createElement('span');
+            k.className = 'preview-kicker';
+            k.textContent = sec.kicker;
+            secStage.appendChild(k);
+          }
+          const t = document.createElement('h4');
+          t.className = 'preview-serif';
+          t.textContent = sec.title || 'Заголовок раздела';
+          secStage.appendChild(t);
+
+          if (sec.text) {
+            const p = document.createElement('p');
+            p.className = 'preview-sub';
+            p.textContent = sec.text;
+            secStage.appendChild(p);
+          }
+
+          if (sec.type === 'cards') {
+            const grid = document.createElement('div');
+            grid.className = 'preview-cards-grid';
+            sec.items.forEach((it, ci) => {
+              const c = document.createElement('div');
+              c.className = 'preview-mini-card';
+              if (it.badge) {
+                const meta = document.createElement('div');
+                meta.className = 'preview-mini-meta';
+                const sp = document.createElement('span');
+                sp.textContent = it.badge;
+                meta.appendChild(sp);
+                c.appendChild(meta);
+              }
+              const h5 = document.createElement('h5');
+              h5.textContent = it.title || ('Позиция ' + (ci + 1));
+              const descP = document.createElement('p');
+              descP.textContent = it.text || '';
+              c.appendChild(h5);
+              if (it.text) c.appendChild(descP);
+              grid.appendChild(c);
+            });
+            secStage.appendChild(grid);
+          }
+
+          if (sec.type === 'photos') {
+            const pGrid = document.createElement('div');
+            pGrid.className = 'preview-photo-grid';
+            sec.photos.forEach((ph, pi) => {
+              const tile = document.createElement('div');
+              tile.className = 'preview-gal-tile';
+              const iw = document.createElement('div');
+              iw.className = 'preview-gal-img';
+              setPhotoPreviewInto(iw, ph.image, 'Фото #' + (pi + 1));
+              tile.appendChild(iw);
+              if (ph.title || ph.category) {
+                const cap = document.createElement('div');
+                cap.className = 'preview-gal-cap';
+                if (ph.category) {
+                  const cat = document.createElement('span');
+                  cat.className = 'preview-gal-cat';
+                  cat.textContent = ph.category;
+                  cap.appendChild(cat);
+                }
+                if (ph.title) {
+                  const pt = document.createElement('span');
+                  pt.className = 'preview-gal-title';
+                  pt.textContent = ph.title;
+                  cap.appendChild(pt);
+                }
+                tile.appendChild(cap);
+              }
+              pGrid.appendChild(tile);
+            });
+            secStage.appendChild(pGrid);
+          }
+
+          if (sec.ctaText) {
+            const btn = document.createElement('span');
+            btn.className = 'preview-btn-mock';
+            btn.textContent = sec.ctaText;
+            secStage.appendChild(btn);
+          }
+        }
+
+        cardUi.body.appendChild(secPrev);
 
         const typeField = document.createElement('div');
         typeField.className = 'field';
         const typeLbl = document.createElement('label');
-        typeLbl.textContent = 'Тип раздела';
+        typeLbl.textContent = 'Формат раздела';
         typeField.appendChild(typeLbl);
 
         const typeSwitch = document.createElement('div');
-        typeSwitch.className = 'type-switch';
-
-        const btnInfo = document.createElement('button');
-        btnInfo.type = 'button';
-        btnInfo.className = 'type-option' + (sec.type === 'info' ? ' active' : '');
-        btnInfo.textContent = 'Информационный раздел';
-        btnInfo.addEventListener('click', () => {
-          if (sec.type === 'info') return;
-          sec.type = 'info';
-          markDirty();
-          renderPanel();
+        typeSwitch.className = 'type-switch cols-3';
+        [
+          { id: 'info', label: 'Текстовый блок' },
+          { id: 'cards', label: 'Карточки / цены' },
+          { id: 'photos', label: 'Фото / дипломы' },
+        ].forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'type-option' + (sec.type === opt.id ? ' active' : '');
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            if (sec.type === opt.id) return;
+            sec.type = opt.id;
+            if (opt.id === 'photos' && !sec.photos.length) {
+              sec.photos.push({ title: 'Фотография 1', category: '', image: '', alt: '' });
+            }
+            if (opt.id === 'cards' && !sec.items.length) {
+              sec.items.push({ title: 'Название позиции', badge: 'от … ₽', text: 'Краткое описание формата или условий.' });
+            }
+            markDirty();
+            renderPanel();
+          });
+          typeSwitch.appendChild(btn);
         });
-
-        const btnPhotos = document.createElement('button');
-        btnPhotos.type = 'button';
-        btnPhotos.className = 'type-option' + (sec.type === 'photos' ? ' active' : '');
-        btnPhotos.textContent = 'Раздел с фотографиями';
-        btnPhotos.addEventListener('click', () => {
-          if (sec.type === 'photos') return;
-          sec.type = 'photos';
-          if (!sec.photos.length) {
-            sec.photos.push({ title: 'Фотография 1', category: '', image: '', alt: '' });
-          }
-          markDirty();
-          renderPanel();
-        });
-
-        typeSwitch.appendChild(btnInfo);
-        typeSwitch.appendChild(btnPhotos);
         typeField.appendChild(typeSwitch);
-        card.appendChild(typeField);
+        cardUi.body.appendChild(typeField);
 
-        card.appendChild(makeRow(
-          makeField('Надзаголовок (необязательно)', sec.kicker, v => { sec.kicker = v; }),
-          makeField('Заголовок раздела', sec.title, v => { sec.title = v; })
+        const updateCardAndPreview = () => {
+          const tLbl = sec.type === 'photos' ? 'Галерея' : sec.type === 'cards' ? 'Карточки' : 'Текст';
+          cardUi.setHeader(
+            'Раздел ' + (idx + 1) + ' (' + tLbl + ')' + (sec.title ? ' — ' + sec.title : ''),
+            sec.type === 'cards' ? ('Карточек: ' + sec.items.length) : sec.type === 'photos' ? ('Фотографий: ' + sec.photos.length) : (sec.kicker || 'Информационный блок')
+          );
+          refreshCustomSectionPreview();
+        };
+
+        cardUi.body.appendChild(makeRow(
+          makeField('Надзаголовок (необязательно)', sec.kicker, v => { sec.kicker = v; updateCardAndPreview(); }),
+          makeField('Заголовок раздела', sec.title, v => { sec.title = v; updateCardAndPreview(); })
         ));
-        card.appendChild(makeField(
-          sec.type === 'photos' ? 'Описание рядом с заголовком (необязательно)' : 'Текст раздела',
+        cardUi.body.appendChild(makeField(
+          sec.type === 'info' ? 'Основной текст раздела' : 'Пояснение рядом с заголовком (необязательно)',
           sec.text,
-          v => { sec.text = v; },
-          true
+          v => { sec.text = v; refreshCustomSectionPreview(); },
+          { multiline: true }
         ));
+
+        if (sec.type === 'cards') {
+          const itemsWrap = document.createElement('div');
+          itemsWrap.className = 'sublist';
+
+          sec.items.forEach((item, cIdx) => {
+            const sub = document.createElement('div');
+            sub.className = 'subrow';
+            const subHead = document.createElement('div');
+            subHead.className = 'subrow-head';
+            const subTitle = document.createElement('strong');
+            subTitle.textContent = 'Карточка ' + (cIdx + 1) + (item.title ? ' — ' + item.title : '');
+            const subActions = document.createElement('div');
+            subActions.className = 'item-actions';
+            appendMoveControls(subActions, sec.items, cIdx);
+            appendSafeDeleteButton(subActions, 'del_citem_' + idx + '_' + cIdx, 'Убрать', () => {
+              sec.items.splice(cIdx, 1);
+              markDirty();
+              renderPanel();
+            });
+            subHead.appendChild(subTitle);
+            subHead.appendChild(subActions);
+            sub.appendChild(subHead);
+
+            sub.appendChild(makeRow(
+              makeField('Заголовок карточки', item.title, v => {
+                item.title = v;
+                subTitle.textContent = 'Карточка ' + (cIdx + 1) + (v ? ' — ' + v : '');
+                refreshCustomSectionPreview();
+              }),
+              makeField('Цена или метка (необязательно)', item.badge, v => { item.badge = v; refreshCustomSectionPreview(); }, {
+                placeholder: 'Например: от 800 ₽',
+                presets: ['от 800 ₽', 'от 1 000 ₽', '2026 г.', { label: 'Очистить', value: '' }],
+              })
+            ));
+            sub.appendChild(makeField('Описание карточки', item.text, v => { item.text = v; refreshCustomSectionPreview(); }, { multiline: true }));
+            itemsWrap.appendChild(sub);
+          });
+
+          const addItemBtn = document.createElement('button');
+          addItemBtn.type = 'button';
+          addItemBtn.className = 'btn btn-add';
+          addItemBtn.textContent = '+ Добавить карточку в этот раздел';
+          addItemBtn.addEventListener('click', () => {
+            sec.items.push({ title: 'Новая позиция', badge: 'от … ₽', text: '' });
+            markDirty();
+            renderPanel();
+          });
+          itemsWrap.appendChild(addItemBtn);
+          cardUi.body.appendChild(itemsWrap);
+        }
 
         if (sec.type === 'photos') {
           const photosWrap = document.createElement('div');
-          photosWrap.className = 'section-photos-wrap';
+          photosWrap.className = 'sublist';
 
           sec.photos.forEach((photo, pIdx) => {
-            const pCard = document.createElement('div');
-            pCard.className = 'photo-subcard';
-
-            const pHead = document.createElement('div');
-            pHead.className = 'item-head';
-            const pTitle = document.createElement('strong');
-            pTitle.textContent = 'Фото ' + (pIdx + 1);
-            pHead.appendChild(pTitle);
-
-            const pDel = document.createElement('button');
-            pDel.type = 'button';
-            pDel.className = 'btn btn-danger';
-            pDel.textContent = 'Убрать фото';
-            pDel.addEventListener('click', () => {
+            const sub = document.createElement('div');
+            sub.className = 'subrow';
+            const subHead = document.createElement('div');
+            subHead.className = 'subrow-head';
+            const subTitle = document.createElement('strong');
+            subTitle.textContent = 'Фото ' + (pIdx + 1) + (photo.title ? ' — ' + photo.title : '');
+            const subActions = document.createElement('div');
+            subActions.className = 'item-actions';
+            appendMoveControls(subActions, sec.photos, pIdx);
+            appendSafeDeleteButton(subActions, 'del_cphoto_' + idx + '_' + pIdx, 'Убрать', () => {
               sec.photos.splice(pIdx, 1);
               markDirty();
               renderPanel();
             });
-            pHead.appendChild(pDel);
-            pCard.appendChild(pHead);
+            subHead.appendChild(subTitle);
+            subHead.appendChild(subActions);
+            sub.appendChild(subHead);
 
-            pCard.appendChild(makeRow(
-              makeField('Подпись к фото (необязательно)', photo.title, v => { photo.title = v; photo.alt = v; }),
-              makeField('Тег / рубрика (необязательно)', photo.category, v => { photo.category = v; })
+            sub.appendChild(makeRow(
+              makeField('Подпись (необязательно)', photo.title, v => {
+                photo.title = v;
+                photo.alt = v;
+                subTitle.textContent = 'Фото ' + (pIdx + 1) + (v ? ' — ' + v : '');
+                refreshCustomSectionPreview();
+              }),
+              makeField('Рубрика / год (необязательно)', photo.category, v => { photo.category = v; refreshCustomSectionPreview(); })
             ));
-            pCard.appendChild(makePhotoControl('Файл фотографии', photo.image, v => { photo.image = v; }));
-            photosWrap.appendChild(pCard);
+            sub.appendChild(makePhotoControl('Файл фотографии или скана', photo.image, v => {
+              photo.image = v;
+              refreshCustomSectionPreview();
+            }));
+            photosWrap.appendChild(sub);
           });
 
           const addPhotoBtn = document.createElement('button');
           addPhotoBtn.type = 'button';
           addPhotoBtn.className = 'btn btn-add';
-          addPhotoBtn.textContent = '+ Добавить фото в этот раздел';
+          addPhotoBtn.textContent = '+ Добавить фото или диплом';
           addPhotoBtn.addEventListener('click', () => {
             sec.photos.push({ title: '', category: '', image: '', alt: '' });
             markDirty();
             renderPanel();
           });
           photosWrap.appendChild(addPhotoBtn);
-          card.appendChild(photosWrap);
+          cardUi.body.appendChild(photosWrap);
         }
 
-        card.appendChild(makeRow(
-          makeField('Текст кнопки (необязательно)', sec.ctaText, v => { sec.ctaText = v; }),
-          makeField('Куда ведёт кнопка', sec.ctaHref, v => { sec.ctaHref = v; }, false, 'Например: #contacts или ссылка на ВКонтакте')
-        ));
-        fields.appendChild(card);
+        const ctaField = makeField('Текст кнопки (если не нужна — оставьте пустым)', sec.ctaText, v => { sec.ctaText = v; refreshCustomSectionPreview(); });
+        const hrefField = makeField('Куда ведёт кнопка', sec.ctaHref, v => { sec.ctaHref = v; }, {
+          placeholder: '#contacts',
+          hint: 'Выберите быстрый переход или вставьте свою ссылку',
+          presets: [
+            { label: 'Форма записи (#contacts)', value: '#contacts' },
+            { label: 'Направления (#services)', value: '#services' },
+            ...(siteData.brand.vkUrl ? [{ label: 'ВКонтакте', value: siteData.brand.vkUrl }] : []),
+            ...(siteData.brand.maxUrl ? [{ label: 'MAX', value: siteData.brand.maxUrl }] : []),
+          ],
+        });
+        cardUi.body.appendChild(makeRow(ctaField, hrefField));
+
+        refreshCustomSectionPreview();
+        fields.appendChild(cardUi.card);
       });
 
       const addRow = document.createElement('div');
@@ -1767,61 +3849,307 @@ h1,h2{
       const addInfoBtn = document.createElement('button');
       addInfoBtn.type = 'button';
       addInfoBtn.className = 'btn btn-add';
-      addInfoBtn.textContent = '+ Информационный раздел';
+      addInfoBtn.textContent = '+ Текстовый блок';
       addInfoBtn.addEventListener('click', () => {
         siteData.customSections.push({
           type: 'info',
           kicker: 'Набор в мини-группу',
-          title: 'Расписание и стоимость занятий',
-          text: 'Подробная информация о расписании групп и стоимости занятий.',
+          title: 'График и формат занятий',
+          text: 'Занятия проходят по будням с 15:00 до 19:00 в удобное для семьи время.',
           ctaText: 'Уточнить наличие мест',
           ctaHref: '#contacts',
           photos: [],
+          items: [],
         });
         markDirty();
+        renderTabs();
+        renderPanel();
+      });
+
+      const addCardsBtn = document.createElement('button');
+      addCardsBtn.type = 'button';
+      addCardsBtn.className = 'btn btn-add';
+      addCardsBtn.textContent = '+ Карточки (цены, тарифы)';
+      addCardsBtn.addEventListener('click', () => {
+        siteData.customSections.push({
+          type: 'cards',
+          kicker: 'Стоимость занятий',
+          title: 'Понятные условия обучения',
+          text: 'Итоговый формат подбирается после знакомства с ребёнком.',
+          ctaText: 'Подобрать формат',
+          ctaHref: '#contacts',
+          photos: [],
+          items: [
+            { title: 'Подготовка к школе (мини-группа)', badge: 'от … ₽', text: 'Занятия для детей 5–7 лет по будням с 15:00 до 19:00.' },
+            { title: 'Диагностика нейропсихолога', badge: 'от … ₽', text: 'Индивидуальная встреча и понятные рекомендации для родителей.' },
+          ],
+        });
+        markDirty();
+        renderTabs();
         renderPanel();
       });
 
       const addPhotoSecBtn = document.createElement('button');
       addPhotoSecBtn.type = 'button';
       addPhotoSecBtn.className = 'btn btn-add';
-      addPhotoSecBtn.textContent = '+ Раздел с фотографиями';
+      addPhotoSecBtn.textContent = '+ Галерея (фото, дипломы)';
       addPhotoSecBtn.addEventListener('click', () => {
         siteData.customSections.push({
           type: 'photos',
-          kicker: 'Фотоотчёт',
-          title: 'Моменты с наших занятий',
-          text: 'Живые фотографии из студии и творческих заданий.',
+          kicker: 'Квалификация',
+          title: 'Дипломы и сертификаты',
+          text: 'Подтверждение педагогического и нейропсихологического образования.',
           ctaText: '',
           ctaHref: '#contacts',
           photos: [
-            { title: 'Занятие в мини-группе', category: 'Студия', image: '', alt: 'Занятие в мини-группе' },
-            { title: 'Упражнения на внимание', category: 'Развитие', image: '', alt: 'Упражнения на внимание' },
+            { title: 'Диплом специалиста', category: 'Образование', image: '', alt: 'Диплом специалиста' },
+            { title: 'Сертификат повышения квалификации', category: 'Курсы', image: '', alt: 'Сертификат повышения квалификации' },
           ],
+          items: [],
         });
         markDirty();
+        renderTabs();
         renderPanel();
       });
 
       addRow.appendChild(addInfoBtn);
+      addRow.appendChild(addCardsBtn);
       addRow.appendChild(addPhotoSecBtn);
       fields.appendChild(addRow);
     }
 
-    if (activeTab === 'security') {
-      if (backendMode === 'github') {
-        h2.textContent = 'Подключение к GitHub';
-        desc.textContent = 'Изменения сохраняются напрямую в репозиторий GitHub Pages.';
+    // 09. CONTACTS, EMAILJS, LEGAL & MAP
+    if (activeTab === 'contacts') {
+      h2.textContent = 'Контакты, заявки и политика';
+      desc.textContent = 'Ссылки на мессенджеры и соцсети, тексты формы записи, приём заявок на почту, карта и юридические реквизиты.';
+      siteData.brand = siteData.brand || {};
+      siteData.contactsSection = siteData.contactsSection || {};
+      siteData.legal = siteData.legal || {};
 
+      const { box: preview, stage } = createPreviewShell('contacts', 'Предварительный просмотр контактов, кнопок и подвала', 'preview-contacts');
+      const pGrid = document.createElement('div');
+      pGrid.className = 'preview-contacts-grid';
+
+      const pLeft = document.createElement('div');
+      pLeft.className = 'preview-hero-copy';
+      const pKicker = document.createElement('span');
+      pKicker.className = 'preview-kicker';
+      const pTitle = document.createElement('h4');
+      pTitle.className = 'preview-serif';
+      const pSub = document.createElement('p');
+      pSub.className = 'preview-sub';
+      const pSocials = document.createElement('div');
+      pSocials.className = 'preview-social-row';
+      pLeft.appendChild(pKicker);
+      pLeft.appendChild(pTitle);
+      pLeft.appendChild(pSub);
+      pLeft.appendChild(pSocials);
+
+      const pFormCard = document.createElement('div');
+      pFormCard.className = 'preview-mini-card';
+      const pFormTitle = document.createElement('h5');
+      const pFormSub = document.createElement('p');
+      const pFormBtn = document.createElement('span');
+      pFormBtn.className = 'preview-btn-mock';
+      pFormCard.appendChild(pFormTitle);
+      pFormCard.appendChild(pFormSub);
+      pFormCard.appendChild(pFormBtn);
+
+      pGrid.appendChild(pLeft);
+      pGrid.appendChild(pFormCard);
+
+      const pLegal = document.createElement('div');
+      pLegal.className = 'preview-legal-strip';
+      const pLegalLine = document.createElement('span');
+      const pFooterLine = document.createElement('span');
+      pLegal.appendChild(pLegalLine);
+      pLegal.appendChild(pFooterLine);
+
+      stage.appendChild(pGrid);
+      stage.appendChild(pLegal);
+      fields.appendChild(preview);
+
+      function refreshContactsPreview() {
+        pKicker.textContent = siteData.contactsSection.kicker || '';
+        pTitle.textContent = siteData.contactsSection.title || 'Обратная связь';
+        pSub.textContent = siteData.contactsSection.subtitle || '';
+        pFormTitle.textContent = siteData.contactsSection.formTitle || 'Форма записи';
+        pFormSub.textContent = siteData.contactsSection.formSubtitle || '';
+        pFormBtn.textContent = siteData.contactsSection.submitButton || 'Отправить';
+
+        pSocials.textContent = '';
+        [
+          { name: 'ВКонтакте', url: siteData.brand.vkUrl },
+          { name: 'MAX', url: siteData.brand.maxUrl },
+          { name: 'Instagram', url: siteData.brand.instagramUrl },
+        ].forEach(soc => {
+          const chip = document.createElement('span');
+          const active = Boolean(String(soc.url || '').trim());
+          chip.className = 'preview-social-chip' + (active ? '' : ' is-hidden-site');
+          chip.textContent = active ? soc.name : (soc.name + ' (скрыта)');
+          pSocials.appendChild(chip);
+        });
+
+        pLegalLine.textContent = 'Политика конфиденциальности: ' + (siteData.legal.operator || '—') + (siteData.legal.inn ? ' · ИНН ' + siteData.legal.inn : '') + (siteData.legal.email ? ' · ' + siteData.legal.email : '');
+        pFooterLine.textContent = 'Подвал: ' + (siteData.brand.footerText || '—') + ' · Карта: ' + (siteData.contactsSection.mapAddress || '—');
+      }
+
+      const subSocial = makeSubsection('Мессенджеры и соцсети', 'Отображаются в блоке контактов и подвале. Пустая ссылка автоматически скрывает кнопку.');
+      subSocial.appendChild(makeRow(
+        makeField('Ссылка на ВКонтакте', siteData.brand.vkUrl, v => { siteData.brand.vkUrl = v.trim(); refreshContactsPreview(); }, { type: 'url' }),
+        makeField('Ссылка на MAX', siteData.brand.maxUrl, v => { siteData.brand.maxUrl = v.trim(); refreshContactsPreview(); }, { type: 'url' })
+      ));
+      subSocial.appendChild(makeField('Ссылка на Instagram (необязательно)', siteData.brand.instagramUrl, v => { siteData.brand.instagramUrl = v.trim(); refreshContactsPreview(); }, { type: 'url', hint: 'Если очистить и сохранить — кнопка Instagram исчезнет с сайта' }));
+      fields.appendChild(subSocial);
+
+      const subForm = makeSubsection('Тексты блока контактов и формы записи');
+      subForm.appendChild(makeRow(
+        makeField('Надзаголовок контактов', siteData.contactsSection.kicker, v => { siteData.contactsSection.kicker = v; refreshContactsPreview(); }),
+        makeField('Заголовок блока контактов', siteData.contactsSection.title, v => { siteData.contactsSection.title = v; refreshContactsPreview(); })
+      ));
+      subForm.appendChild(makeField('Подзаголовок контактов', siteData.contactsSection.subtitle, v => { siteData.contactsSection.subtitle = v; refreshContactsPreview(); }, { multiline: true }));
+      subForm.appendChild(makeRow(
+        makeField('Заголовок формы записи', siteData.contactsSection.formTitle, v => { siteData.contactsSection.formTitle = v; refreshContactsPreview(); }),
+        makeField('Текст кнопки отправки', siteData.contactsSection.submitButton, v => { siteData.contactsSection.submitButton = v; refreshContactsPreview(); })
+      ));
+      subForm.appendChild(makeField('Подзаголовок формы записи', siteData.contactsSection.formSubtitle, v => { siteData.contactsSection.formSubtitle = v; refreshContactsPreview(); }));
+      fields.appendChild(subForm);
+
+      const subEmail = makeSubsection('Приём заявок с сайта на электронную почту (EmailJS)', 'Когда родитель отправляет форму, письмо сразу приходит на подключённую почту.');
+      subEmail.appendChild(makeRow(
+        makeField('EmailJS Service ID', siteData.contactsSection.emailjsServiceId, v => { siteData.contactsSection.emailjsServiceId = v.trim(); }, { hint: 'Например: service_xxxxxxx' }),
+        makeField('EmailJS Template ID', siteData.contactsSection.emailjsTemplateId, v => { siteData.contactsSection.emailjsTemplateId = v.trim(); }, { hint: 'Например: template_xxxxxxx' })
+      ));
+      subEmail.appendChild(makeField('EmailJS Public Key', siteData.contactsSection.emailjsPublicKey, v => { siteData.contactsSection.emailjsPublicKey = v.trim(); }, { hint: 'Ключ из раздела Account → General → Public Key' }));
+
+      const ejHelp = document.createElement('details');
+      ejHelp.className = 'help-box';
+      const ejSum = document.createElement('summary');
+      ejSum.textContent = 'Как перевести заявки на свой почтовый ящик (пошагово)';
+      const ejList = document.createElement('ol');
+      [
+        'Зарегистрируйтесь бесплатно на сайте emailjs.com.',
+        'В разделе Email Services нажмите Add New Service и подключите свой ящик (Mail.ru, Yandex или Gmail) — скопируйте Service ID.',
+        'В Email Templates создайте шаблон с переменными {{name}}, {{phone}}, {{direction}}, {{message}} и укажите свою почту в поле To Email — скопируйте Template ID.',
+        'В разделе Account откройте General, скопируйте Public Key, вставьте все три значения выше и нажмите «Сохранить изменения».'
+      ].forEach(txt => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        ejList.appendChild(li);
+      });
+      ejHelp.appendChild(ejSum);
+      ejHelp.appendChild(ejList);
+      subEmail.appendChild(ejHelp);
+      fields.appendChild(subEmail);
+
+      const subLegal = makeSubsection('Реквизиты в Политике конфиденциальности', 'Автоматически подставляются на страницу /privacy.html.');
+      subLegal.appendChild(makeRow(
+        makeField('Оператор (ФИО и статус)', siteData.legal.operator, v => { siteData.legal.operator = v; refreshContactsPreview(); }),
+        makeField('ИНН', siteData.legal.inn, v => { siteData.legal.inn = v.trim(); refreshContactsPreview(); })
+      ));
+      subLegal.appendChild(makeRow(
+        makeField('Email для обращений по персональным данным', siteData.legal.email, v => { siteData.legal.email = v.trim(); refreshContactsPreview(); }),
+        makeField('Дата обновления Политики', siteData.legal.updatedAt, v => { siteData.legal.updatedAt = v; }, {
+          presets: [{
+            label: 'Поставить сегодняшнюю дату',
+            value: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }),
+          }],
+        })
+      ));
+      fields.appendChild(subLegal);
+
+      const advMap = document.createElement('details');
+      advMap.className = 'advanced-box';
+      const advSum = document.createElement('summary');
+      advSum.textContent = 'Расширенные настройки: карта Яндекса и подвал сайта';
+      const advBody = document.createElement('div');
+      advBody.className = 'advanced-body';
+      advBody.appendChild(makeRow(
+        makeField('Подпись над адресом карты', siteData.contactsSection.mapLabel, v => { siteData.contactsSection.mapLabel = v; }),
+        makeField('Адрес на карточке карты', siteData.contactsSection.mapAddress, v => { siteData.contactsSection.mapAddress = v; refreshContactsPreview(); })
+      ));
+      advBody.appendChild(makeRow(
+        makeField('Ссылка «Открыть карту»', siteData.contactsSection.mapUrl, v => { siteData.contactsSection.mapUrl = v; }, { type: 'url' }),
+        makeField('Подпись под картой', siteData.contactsSection.mapFooterText, v => { siteData.contactsSection.mapFooterText = v; })
+      ));
+      advBody.appendChild(makeField('Ссылка виджета Яндекс.Карт (iframe src)', siteData.contactsSection.mapEmbedUrl, v => { siteData.contactsSection.mapEmbedUrl = v; }, { type: 'url', hint: 'Меняйте только при переезде студии на другой адрес' }));
+      advBody.appendChild(makeField('Текст копирайта в самом низу сайта (подвал)', siteData.brand.footerText, v => { siteData.brand.footerText = v; refreshContactsPreview(); }));
+      advMap.appendChild(advSum);
+      advMap.appendChild(advBody);
+      fields.appendChild(advMap);
+
+      refreshContactsPreview();
+    }
+
+    // 10. SECURITY & BACKUP
+    if (activeTab === 'security') {
+      h2.textContent = 'Доступ и резервная копия';
+      desc.textContent = 'Подключение для публикации, скачивание резервной копии сайта и восстановление из JSON-файла.';
+
+      const subBackup = makeSubsection('Резервная копия содержимого (content.json)', 'Сохраните файл с текстами и настройками себе на компьютер или загрузите прошлую копию.');
+      const backupRow = document.createElement('div');
+      backupRow.className = 'add-row';
+
+      const exportCopyBtn = document.createElement('button');
+      exportCopyBtn.type = 'button';
+      exportCopyBtn.className = 'btn btn-secondary';
+      exportCopyBtn.textContent = 'Скачать копию сайта (.json)';
+      exportCopyBtn.addEventListener('click', downloadBackupJson);
+
+      const importInput = document.createElement('input');
+      importInput.type = 'file';
+      importInput.accept = 'application/json,.json';
+      importInput.className = 'hidden';
+      const importBtn = document.createElement('button');
+      importBtn.type = 'button';
+      importBtn.className = 'btn btn-secondary';
+      importBtn.textContent = 'Загрузить из копии (.json)';
+      importBtn.addEventListener('click', () => importInput.click());
+
+      const importStatus = document.createElement('div');
+      importStatus.className = 'notice hidden';
+
+      importInput.addEventListener('change', async () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        importStatus.className = 'notice hidden';
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== 'object' || !parsed.hero || !parsed.brand) {
+            throw new Error('Файл не похож на резервную копию сайта «Развитие рядом».');
+          }
+          siteData = parsed;
+          markDirty();
+          renderTabs();
+          importStatus.className = 'notice ok';
+          importStatus.textContent = 'Копия загружена в черновик. Нажмите «Сохранить изменения», чтобы опубликовать её на сайте.';
+        } catch (err) {
+          importStatus.className = 'notice err';
+          importStatus.textContent = err.message || 'Не удалось прочитать JSON-файл.';
+        } finally {
+          importInput.value = '';
+        }
+      });
+
+      backupRow.appendChild(exportCopyBtn);
+      backupRow.appendChild(importBtn);
+      backupRow.appendChild(importInput);
+      subBackup.appendChild(backupRow);
+      subBackup.appendChild(importStatus);
+      fields.appendChild(subBackup);
+
+      const subAccess = makeSubsection(backendMode === 'github' ? 'Подключение к GitHub Pages' : 'Пароль входа в редактор');
+      if (backendMode === 'github') {
         const info = document.createElement('div');
         info.className = 'notice ok';
         info.textContent = 'Репозиторий: ' + ghRepoSlug + ' · Ветка: ' + ghBranch;
-        fields.appendChild(info);
+        subAccess.appendChild(info);
 
         const hintNote = document.createElement('p');
         hintNote.className = 'hint';
         hintNote.textContent = 'После нажатия «Сохранить изменения» GitHub Pages обычно обновляет сайт в течение 30–60 секунд.';
-        fields.appendChild(hintNote);
+        subAccess.appendChild(hintNote);
 
         const forgetBtn = document.createElement('button');
         forgetBtn.type = 'button';
@@ -1831,94 +4159,128 @@ h1,h2{
         forgetBtn.addEventListener('click', () => {
           document.getElementById('logout-btn').click();
         });
-        fields.appendChild(forgetBtn);
+        subAccess.appendChild(forgetBtn);
+      } else if (envConfigured) {
+        const note = document.createElement('div');
+        note.className = 'notice ok';
+        note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
+        subAccess.appendChild(note);
       } else {
-        h2.textContent = 'Пароль доступа';
-        desc.textContent = 'Смена пароля для входа в редактор сайта.';
+        const statusMsg = document.createElement('div');
+        statusMsg.className = 'notice hidden';
+        subAccess.appendChild(statusMsg);
 
-        if (envConfigured) {
-          const note = document.createElement('div');
-          note.className = 'notice ok';
-          note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
-          fields.appendChild(note);
-        } else {
-          const statusMsg = document.createElement('div');
+        const form = document.createElement('form');
+        form.className = 'fields';
+
+        const curWrap = document.createElement('div');
+        curWrap.className = 'field';
+        const curLbl = document.createElement('label');
+        curLbl.textContent = 'Текущий пароль';
+        const curInp = document.createElement('input');
+        curInp.type = 'password';
+        curInp.required = true;
+        curWrap.appendChild(curLbl);
+        curWrap.appendChild(curInp);
+
+        const newWrap = document.createElement('div');
+        newWrap.className = 'field';
+        const newLbl = document.createElement('label');
+        newLbl.textContent = 'Новый пароль (от 6 символов)';
+        const newInp = document.createElement('input');
+        newInp.type = 'password';
+        newInp.minLength = 6;
+        newInp.required = true;
+        newWrap.appendChild(newLbl);
+        newWrap.appendChild(newInp);
+
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.className = 'btn btn-primary btn-pill';
+        submit.style.justifySelf = 'start';
+        submit.textContent = 'Обновить пароль';
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
           statusMsg.className = 'notice hidden';
-          fields.appendChild(statusMsg);
-
-          const form = document.createElement('form');
-          form.className = 'fields';
-
-          const curWrap = document.createElement('div');
-          curWrap.className = 'field';
-          const curLbl = document.createElement('label');
-          curLbl.textContent = 'Текущий пароль';
-          const curInp = document.createElement('input');
-          curInp.type = 'password';
-          curInp.required = true;
-          curWrap.appendChild(curLbl);
-          curWrap.appendChild(curInp);
-
-          const newWrap = document.createElement('div');
-          newWrap.className = 'field';
-          const newLbl = document.createElement('label');
-          newLbl.textContent = 'Новый пароль (от 6 символов)';
-          const newInp = document.createElement('input');
-          newInp.type = 'password';
-          newInp.minLength = 6;
-          newInp.required = true;
-          newWrap.appendChild(newLbl);
-          newWrap.appendChild(newInp);
-
-          const submit = document.createElement('button');
-          submit.type = 'submit';
-          submit.className = 'btn btn-primary';
-          submit.style.justifySelf = 'start';
-          submit.textContent = 'Обновить пароль';
-
-          form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            statusMsg.className = 'notice hidden';
-            submit.disabled = true;
-            try {
-              const res = await fetch('../api/admin/change-password', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: 'Bearer ' + authToken,
-                },
-                body: JSON.stringify({
-                  currentPassword: curInp.value,
-                  newPassword: newInp.value,
-                }),
-              });
-              const data = await res.json();
-              if (!res.ok) {
-                throw new Error(data.error || 'Не удалось сменить пароль');
-              }
-              curInp.value = '';
-              newInp.value = '';
-              statusMsg.className = 'notice ok';
-              statusMsg.textContent = 'Пароль успешно обновлён.';
-            } catch (err) {
-              statusMsg.className = 'notice err';
-              statusMsg.textContent = err.message || 'Ошибка при смене пароля';
-            } finally {
-              submit.disabled = false;
+          submit.disabled = true;
+          try {
+            const res = await fetch('../api/admin/change-password', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + authToken,
+              },
+              body: JSON.stringify({
+                currentPassword: curInp.value,
+                newPassword: newInp.value,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error || 'Не удалось сменить пароль');
             }
-          });
+            curInp.value = '';
+            newInp.value = '';
+            statusMsg.className = 'notice ok';
+            statusMsg.textContent = 'Пароль успешно обновлён.';
+          } catch (err) {
+            statusMsg.className = 'notice err';
+            statusMsg.textContent = err.message || 'Ошибка при смене пароля';
+          } finally {
+            submit.disabled = false;
+          }
+        });
 
-          form.appendChild(curWrap);
-          form.appendChild(newWrap);
-          form.appendChild(submit);
-          fields.appendChild(form);
-        }
+        form.appendChild(curWrap);
+        form.appendChild(newWrap);
+        form.appendChild(submit);
+        subAccess.appendChild(form);
       }
+      fields.appendChild(subAccess);
     }
 
-    panel.appendChild(h2);
-    panel.appendChild(desc);
+    // Sequential Next / Prev Section Pager
+    const pager = document.createElement('div');
+    pager.className = 'panel-pager';
+    const prevTab = activeIdx > 0 ? ALL_TABS[activeIdx - 1] : null;
+    const nextTab = activeIdx < ALL_TABS.length - 1 ? ALL_TABS[activeIdx + 1] : null;
+
+    if (prevTab) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'btn btn-secondary btn-sm';
+      prevBtn.textContent = '← ' + prevTab.num + '. ' + prevTab.label;
+      prevBtn.addEventListener('click', () => {
+        activeTab = prevTab.id;
+        pendingDeleteIds.clear();
+        renderTabs();
+        renderPanel(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      pager.appendChild(prevBtn);
+    } else {
+      pager.appendChild(document.createElement('span'));
+    }
+
+    if (nextTab) {
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-secondary btn-sm';
+      nextBtn.textContent = nextTab.num + '. ' + nextTab.label + ' →';
+      nextBtn.addEventListener('click', () => {
+        activeTab = nextTab.id;
+        pendingDeleteIds.clear();
+        renderTabs();
+        renderPanel(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      pager.appendChild(nextBtn);
+    }
+
+    panel.appendChild(header);
     panel.appendChild(fields);
+    panel.appendChild(pager);
   }
 
   async function saveContentToGitHub(payloadStr) {
@@ -1949,15 +4311,19 @@ h1,h2{
     }
   }
 
-  document.getElementById('save-btn').addEventListener('click', async () => {
+  async function saveAllChanges() {
     if (!siteData || !authToken) return;
     const btn = document.getElementById('save-btn');
+    const dockBtn = document.getElementById('dock-save-btn');
     btn.disabled = true;
+    dockBtn.disabled = true;
     btn.textContent = 'Сохранение…';
+    dockBtn.textContent = 'Сохранение…';
     try {
       if (backendMode === 'github') {
         const jsonText = JSON.stringify(siteData, null, 2) + '\n';
         await saveContentToGitHub(jsonText);
+        savedSnapshot = JSON.stringify(siteData);
         hasUnsaved = false;
         showSaveStatus('ok', 'Отправлено в GitHub (обновится через ~1 мин)');
       } else {
@@ -1974,6 +4340,7 @@ h1,h2{
           throw new Error(result.error || 'Ошибка сохранения');
         }
         siteData = result.data;
+        savedSnapshot = JSON.stringify(siteData);
         hasUnsaved = false;
         showSaveStatus('ok', 'Изменения сохранены на сайте');
       }
@@ -1981,11 +4348,29 @@ h1,h2{
       showSaveStatus('err', err.message || 'Не удалось сохранить');
     } finally {
       btn.disabled = false;
+      dockBtn.disabled = false;
       btn.textContent = 'Сохранить изменения';
+      dockBtn.textContent = 'Сохранить на сайт';
     }
-  });
+  }
 
-  // Interactive Guided Onboarding Tour (preserves all unsaved data)
+  document.getElementById('save-btn').addEventListener('click', saveAllChanges);
+  document.getElementById('dock-save-btn').addEventListener('click', saveAllChanges);
+
+  function downloadBackupJson() {
+    if (!siteData) return;
+    const blob = new Blob([JSON.stringify(siteData, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Comprehensive 13-Step Sequential Onboarding Tour Across Every Section
   const tourLayer = document.getElementById('tour-layer');
   const tourBackdrop = document.getElementById('tour-backdrop');
   const tourSpotlight = document.getElementById('tour-spotlight');
@@ -1993,6 +4378,8 @@ h1,h2{
   const tourStepLabel = document.getElementById('tour-step-label');
   const tourTitle = document.getElementById('tour-title');
   const tourDesc = document.getElementById('tour-desc');
+  const tourChecklist = document.getElementById('tour-checklist');
+  const tourTip = document.getElementById('tour-tip');
   const tourProgressBar = document.getElementById('tour-progress-bar');
   const tourPrevBtn = document.getElementById('tour-prev-btn');
   const tourNextBtn = document.getElementById('tour-next-btn');
@@ -2003,38 +4390,159 @@ h1,h2{
 
   const TOUR_STEPS = [
     {
-      title: 'Добро пожаловать в редактор',
-      desc: 'Здесь можно менять все тексты, направления работы и фотографии на сайте. Пока вы не нажмёте «Сохранить изменения», посетители видят прежнюю версию сайта — можно смело всё изучать.',
+      title: 'Безопасный режим черновика',
+      desc: 'Все изменения сначала хранятся только у вас в браузере. Пока вы не нажмёте «Сохранить изменения», посетители видят прежний сайт — можно смело всё проверять.',
+      points: [
+        'Вверху всегда виден статус: «Изменений нет» или «Есть несохранённые правки».',
+        'Кнопка «Отменить правки» сразу откатит черновик к последнему сохранённому варианту.',
+      ],
+      tip: 'В каждом разделе сверху есть кнопка «Как устроен раздел?» — она открывает обучение сразу на нужном месте.',
       target: () => document.querySelector('.topbar-left'),
       tab: null,
     },
     {
-      title: 'Разделы сайта слева',
-      desc: 'Переключайтесь между блоками: первый экран, опыт в цифрах, направления работы, «О руководителе», фотографии занятий, отзывы и дополнительные разделы.',
+      title: 'Навигация по всем 10 разделам сайта',
+      desc: 'Меню слева повторяет структуру страницы сверху вниз: от первого экрана и цифр до контактов и резервной копии.',
+      points: [
+        'Справа от карточных разделов показывается количество добавленных элементов.',
+        'Перелистывать разделы по порядку можно и кнопками «←» и «→» в самом низу страницы.',
+      ],
+      tip: null,
       target: () => document.getElementById('tabs'),
       tab: 'hero',
     },
     {
-      title: 'Направления работы и тексты',
-      desc: 'В разделе «Направления работы» находятся карточки услуг: подготовка к школе, диагностика и поддержка родителей. Меняйте описания, график или добавляйте новые направления.',
-      target: () => document.getElementById('panel-body'),
+      title: 'Раздел 01 · Первый экран и шапка',
+      desc: 'Главное впечатление от сайта: шапка с телефоном и адресом, крупный заголовок, кнопка записи и портрет руководителя.',
+      points: [
+        'Сверху работает живой предпросмотр — любые правки видны мгновенно.',
+        'Если выделенное курсивом слово не совпадёт с заголовком, редактор подскажет и предложит исправить в один клик.',
+        'Телефон автоматически превращается в рабочую ссылку для звонка с мобильного.',
+      ],
+      tip: 'Портретную фотографию можно выбрать кнопкой или просто перетащить в рамку загрузки.',
+      target: () => document.getElementById('preview-hero') || document.getElementById('panel-body'),
+      tab: 'hero',
+      previewKey: 'hero',
+    },
+    {
+      title: 'Раздел 02 · Опыт в цифрах',
+      desc: 'Три ключевые цифры сразу под первым экраном («17+», «500+», «20 000+»), которые быстро объясняют опыт студии.',
+      points: [
+        'Предпросмотр показывает, как три колонки выглядят рядом друг с другом.',
+        'Подписи старайтесь держать короткими — 2–4 слова смотрятся аккуратнее всего.',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-stats') || document.getElementById('panel-body'),
+      tab: 'stats',
+      previewKey: 'stats',
+    },
+    {
+      title: 'Раздел 03 · Направления работы',
+      desc: 'Карточки основных форматов занятий для детей и консультаций для родителей.',
+      points: [
+        'Порядок карточек меняется стрелками ↑↓, похожую карточку можно размножить кнопкой «Копия».',
+        'При желании добавьте цену (например, «от 800 ₽») и график прямо внутрь карточки — или оставьте пустыми, если цены указаны в отдельном блоке.',
+        'Удаление срабатывает только после подтверждения «Точно удалить» — случайно ничего не сотрётся.',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-services') || document.getElementById('panel-body'),
       tab: 'services',
+      previewKey: 'services',
     },
     {
-      title: 'Загрузка фотографий',
-      desc: 'Нажмите «Загрузить фото» и выберите снимок с компьютера (JPG, PNG или WEBP до 5 МБ). Фотография сразу появится на превью, а кнопкой «Оставить заглушку» её можно скрыть.',
-      target: () => document.querySelector('.photo-box') || document.getElementById('panel-body'),
+      title: 'Раздел 04 · О руководителе',
+      desc: 'Личный рассказ о Марине Алексеевой, фотография и два опорных факта — опыт и формат мини-групп.',
+      points: [
+        'На живом предпросмотре сразу видно, как портрет сочетается с текстом и плашками «Опыт» и «Формат».',
+        'Если фото ещё не загружено, сайт показывает аккуратную именную карточку.',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-about') || document.getElementById('panel-body'),
+      tab: 'about',
+      previewKey: 'about',
+    },
+    {
+      title: 'Раздел 05 · Наш подход',
+      desc: 'Крупная цитата студии с выделенной цветом фразой и нумерованный список из трёх принципов работы.',
+      points: [
+        'Предпросмотр сразу подсветит оранжевым нужную фразу внутри цитаты и проверит точное совпадение букв.',
+        'Принципы 01, 02 и 03 удобно редактировать по одному под цитатой.',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-approach') || document.getElementById('panel-body'),
+      tab: 'approach',
+      previewKey: 'approach',
+    },
+    {
+      title: 'Раздел 06 · Фотографии занятий',
+      desc: 'Живая галерея с подписью к каждому фото, категорией, примечанием о согласиях родителей и ссылкой на ВКонтакте.',
+      points: [
+        'Над полями показана вся сетка фотографий — видно, где уже загружены реальные кадры, а где стоит заглушка.',
+        'Сворачивайте карточки кнопкой «Свернуть все» и меняйте порядок стрелками ↑↓.',
+        'Большие снимки с телефона редактор автоматически уменьшит до нужного размера перед отправкой.',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-gallery') || document.getElementById('panel-body'),
       tab: 'gallery',
+      previewKey: 'gallery',
     },
     {
-      title: 'Свои разделы: текст или фото',
-      desc: 'В «Дополнительных разделах» можно выбрать тип нового блока: «Информационный раздел» (текст, расписание, кнопка) или «Раздел с фотографиями» (целая галерея новых снимков).',
-      target: () => document.querySelector('.add-row') || document.getElementById('panel-body'),
+      title: 'Раздел 07 · Отзывы родителей',
+      desc: 'Раздел с отзывами из сообщества ВКонтакте или от родителей учеников.',
+      points: [
+        'Если среди отзывов остались временные шаблоны («Здесь размещается…»), сверху появится мягкое напоминание.',
+        'Для удобства заполнения поля источника есть быстрые кнопки «Источник: ВКонтакте» и «Личный отзыв родителя».',
+      ],
+      tip: null,
+      target: () => document.getElementById('preview-reviews') || document.getElementById('panel-body'),
+      tab: 'reviews',
+      previewKey: 'reviews',
+    },
+    {
+      title: 'Раздел 08 · Дополнительные разделы',
+      desc: 'Универсальный конструктор, которым можно расширять сайт без программиста — у каждого блока внутри есть свой живой предпросмотр.',
+      points: [
+        '«Текстовый блок» — для графика работы (будни 15:00–19:00), объявлений или набора в группы.',
+        '«Карточки / цены» — для таблицы цен «от … ₽», абонементов, тарифов или частых вопросов.',
+        '«Фото / дипломы» — для отдельной подборки дипломов, сертификатов или снимков кабинета.',
+      ],
+      tip: 'Для кнопки внизу раздела не нужно знать адреса — выберите готовый переход на форму записи, ВКонтакте или MAX.',
+      target: () => document.getElementById('preview-custom') || document.querySelector('.add-row') || document.getElementById('panel-body'),
       tab: 'custom',
+      ensureFirstCustomOpen: true,
     },
     {
-      title: 'Сохранение и публикация',
-      desc: 'Когда закончите, нажмите «Сохранить изменения» — сайт обновится примерно за 30–60 секунд. Чтобы пройти эту подсказку снова в любой момент (данные не пропадут), нажмите «Повторить обучение».',
+      title: 'Раздел 09 · Контакты, заявки и Политика',
+      desc: 'Управление мессенджерами, формой обратной связи, приёмом заявок на почту и юридическими реквизитами.',
+      points: [
+        'Если очистить ссылку на Instagram, кнопка автоматически скроется с сайта (видно на предпросмотре).',
+        'Ключи EmailJS отвечают за отправку заявок на вашу почту (внутри есть пошаговая памятка).',
+        'ФИО, ИНН и email автоматически обновляют страницу Политики конфиденциальности.',
+      ],
+      tip: 'Редко используемые настройки карты Яндекса и текста подвала убраны в свёрнутый блок внизу.',
+      target: () => document.getElementById('preview-contacts') || document.getElementById('panel-body'),
+      tab: 'contacts',
+      previewKey: 'contacts',
+    },
+    {
+      title: 'Раздел 10 · Доступ и резервная копия',
+      desc: 'Здесь можно скачать файл со всем содержимым сайта на компьютер (content.json) и в любой момент загрузить его обратно.',
+      points: [
+        'При работе на GitHub Pages здесь показаны подключённый репозиторий и кнопка удаления сохранённого токена.',
+        'На собственном сервере в этом же разделе меняется пароль входа в редактор.',
+      ],
+      tip: null,
+      target: () => document.getElementById('panel-body'),
+      tab: 'security',
+    },
+    {
+      title: 'Публикация изменений на сайт',
+      desc: 'Когда всё проверено на предпросмотре, нажмите «Сохранить изменения» вверху (или на нижней панели, или клавиши Ctrl+S).',
+      points: [
+        'На GitHub Pages изменения появляются на основном сайте примерно через 30–60 секунд.',
+        'Вернуться к этому обучению можно в любой момент по кнопке «Полное обучение» в шапке.',
+      ],
+      tip: null,
       target: () => document.getElementById('save-btn'),
       tab: null,
     },
@@ -2063,22 +4571,25 @@ h1,h2{
       tourSpotlight.style.height = height + 'px';
 
       const popRect = tourPopover.getBoundingClientRect();
-      const popW = popRect.width || Math.min(390, vw - 32);
-      const popH = popRect.height || 240;
+      const popW = popRect.width || Math.min(430, vw - 28);
+      const popH = Math.min(popRect.height || 300, vh - 28);
 
-      let popTop = rect.bottom + 18;
-      if (popTop + popH > vh - 16) {
-        popTop = rect.top - popH - 18;
+      let popTop = rect.bottom + 16;
+      if (popTop + popH > vh - 14) {
+        popTop = rect.top - popH - 16;
       }
-      if (popTop < 16) {
-        popTop = Math.max(16, Math.min(vh - popH - 16, rect.top + 16));
+      if (popTop < 14) {
+        popTop = Math.max(14, Math.min(vh - popH - 14, rect.top + 14));
       }
 
       let popLeft = rect.left;
-      if (popLeft + popW > vw - 16) {
-        popLeft = vw - popW - 16;
+      if (rect.width > vw * 0.52 && rect.left > 240) {
+        popLeft = Math.max(14, rect.left - popW - 20);
       }
-      popLeft = Math.max(16, popLeft);
+      if (popLeft + popW > vw - 14) {
+        popLeft = vw - popW - 14;
+      }
+      popLeft = Math.max(14, popLeft);
 
       tourPopover.style.top = popTop + 'px';
       tourPopover.style.left = popLeft + 'px';
@@ -2097,18 +4608,56 @@ h1,h2{
     const step = TOUR_STEPS[tourIndex];
     if (!step) return;
 
+    let needsRender = false;
+    if (step.previewKey && collapsedPreviews.has(step.previewKey)) {
+      collapsedPreviews.delete(step.previewKey);
+      needsRender = true;
+    }
+    if (step.ensureFirstCustomOpen) {
+      if (collapsedCards.has('cust_0')) {
+        collapsedCards.delete('cust_0');
+        needsRender = true;
+      }
+      if (collapsedPreviews.has('cust_prev_0')) {
+        collapsedPreviews.delete('cust_prev_0');
+        needsRender = true;
+      }
+    }
+
     if (step.tab && activeTab !== step.tab) {
       activeTab = step.tab;
       renderTabs();
       renderPanel(true);
+    } else if (needsRender) {
+      renderPanel(false);
     }
 
     tourStepLabel.textContent = 'Шаг ' + (tourIndex + 1) + ' из ' + TOUR_STEPS.length;
     tourTitle.textContent = step.title;
     tourDesc.textContent = step.desc;
+
+    tourChecklist.textContent = '';
+    if (Array.isArray(step.points) && step.points.length) {
+      step.points.forEach(pt => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        tourChecklist.appendChild(li);
+      });
+      tourChecklist.classList.remove('hidden');
+    } else {
+      tourChecklist.classList.add('hidden');
+    }
+
+    if (step.tip) {
+      tourTip.textContent = step.tip;
+      tourTip.classList.remove('hidden');
+    } else {
+      tourTip.classList.add('hidden');
+    }
+
     tourProgressBar.style.width = (((tourIndex + 1) / TOUR_STEPS.length) * 100) + '%';
     tourPrevBtn.classList.toggle('hidden', tourIndex === 0);
-    tourNextBtn.textContent = tourIndex === TOUR_STEPS.length - 1 ? 'Готово' : 'Далее';
+    tourNextBtn.textContent = tourIndex === TOUR_STEPS.length - 1 ? 'Завершить' : 'Далее';
 
     const targetEl = step.target ? step.target() : null;
     if (targetEl && typeof targetEl.scrollIntoView === 'function') {
@@ -2118,13 +4667,18 @@ h1,h2{
     setTimeout(() => positionTourStep(), 280);
   }
 
-  function startTour() {
+  function startTour(startIndex = 0) {
     if (!siteData) return;
     tourSavedTab = activeTab;
-    tourIndex = 0;
+    tourIndex = Math.max(0, Math.min(TOUR_STEPS.length - 1, startIndex));
     tourActive = true;
     tourLayer.classList.remove('hidden');
     renderTourStep();
+  }
+
+  function startTourAtTab(tabId) {
+    const idx = TOUR_STEPS.findIndex(s => s.tab === tabId);
+    startTour(idx >= 0 ? idx : 0);
   }
 
   function closeTour(markAsDone = true) {
@@ -2149,11 +4703,11 @@ h1,h2{
       done = false;
     }
     if (!done) {
-      setTimeout(() => startTour(), 240);
+      setTimeout(() => startTour(0), 240);
     }
   }
 
-  document.getElementById('tour-restart-btn').addEventListener('click', () => startTour());
+  document.getElementById('tour-restart-btn').addEventListener('click', () => startTour(0));
   document.getElementById('tour-close-btn').addEventListener('click', () => closeTour(true));
   document.getElementById('tour-skip-btn').addEventListener('click', () => closeTour(true));
   tourPrevBtn.addEventListener('click', () => {
@@ -2173,9 +4727,19 @@ h1,h2{
   window.addEventListener('resize', () => {
     if (tourActive) positionTourStep();
   });
+  window.addEventListener('scroll', () => {
+    if (tourActive) positionTourStep();
+  }, { passive: true });
   document.addEventListener('keydown', (e) => {
-    if (tourActive && e.key === 'Escape') {
-      closeTour(true);
+    if (tourActive) {
+      if (e.key === 'Escape') closeTour(true);
+      else if (e.key === 'ArrowRight') tourNextBtn.click();
+      else if (e.key === 'ArrowLeft' && tourIndex > 0) tourPrevBtn.click();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && siteData && authToken) {
+      e.preventDefault();
+      saveAllChanges();
     }
   });
   window.addEventListener('beforeunload', (e) => {
@@ -2183,19 +4747,6 @@ h1,h2{
       e.preventDefault();
       e.returnValue = '';
     }
-  });
-
-  document.getElementById('export-btn').addEventListener('click', () => {
-    if (!siteData) return;
-    const blob = new Blob([JSON.stringify(siteData, null, 2) + '\n'], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'content.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
   });
 
   initAuth();
