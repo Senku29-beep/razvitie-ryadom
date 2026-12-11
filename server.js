@@ -164,6 +164,7 @@ function validateAndSanitizeContent(body) {
     next.brand.maxUrl = sanitizeSafeUrl(next.brand.maxUrl);
     next.brand.instagramUrl = sanitizeSafeUrl(next.brand.instagramUrl);
     next.brand.phoneHref = sanitizeSafeUrl(next.brand.phoneHref);
+    next.brand.footerText = String(next.brand.footerText || '').trim().slice(0, 400);
   }
 
   if (next.hero && typeof next.hero === 'object') {
@@ -219,7 +220,7 @@ function validateAndSanitizeContent(body) {
   next.customSections = next.customSections
     .filter((item) => item && typeof item === 'object' && isSafeString(item.title, 200))
     .map((item) => {
-      const type = item.type === 'photos' ? 'photos' : 'info';
+      const type = item.type === 'photos' ? 'photos' : item.type === 'cards' ? 'cards' : 'info';
       const photos = Array.isArray(item.photos)
         ? item.photos
             .filter((p) => p && typeof p === 'object')
@@ -230,6 +231,15 @@ function validateAndSanitizeContent(body) {
               alt: String(p.alt || p.title || '').trim(),
             }))
         : [];
+      const items = Array.isArray(item.items)
+        ? item.items
+            .filter((card) => card && typeof card === 'object')
+            .map((card) => ({
+              title: String(card.title || '').trim().slice(0, 200),
+              badge: String(card.badge || '').trim().slice(0, 100),
+              text: String(card.text || '').trim().slice(0, 1500),
+            }))
+        : [];
       return {
         type,
         kicker: String(item.kicker || '').trim(),
@@ -238,14 +248,26 @@ function validateAndSanitizeContent(body) {
         ctaText: String(item.ctaText || '').trim(),
         ctaHref: sanitizeSafeUrl(item.ctaHref || '#contacts') || '#contacts',
         photos,
+        items,
       };
     });
 
   if (next.contactsSection && typeof next.contactsSection === 'object') {
     next.contactsSection.mapUrl = sanitizeSafeUrl(next.contactsSection.mapUrl);
+    next.contactsSection.mapEmbedUrl = sanitizeSafeUrl(next.contactsSection.mapEmbedUrl);
+    next.contactsSection.mapFooterText = String(next.contactsSection.mapFooterText || '').trim().slice(0, 300);
     next.contactsSection.emailjsServiceId = String(next.contactsSection.emailjsServiceId || '').trim().slice(0, 120);
     next.contactsSection.emailjsTemplateId = String(next.contactsSection.emailjsTemplateId || '').trim().slice(0, 120);
     next.contactsSection.emailjsPublicKey = String(next.contactsSection.emailjsPublicKey || '').trim().slice(0, 120);
+  }
+
+  if (next.legal && typeof next.legal === 'object') {
+    next.legal = {
+      operator: String(next.legal.operator || '').trim().slice(0, 300),
+      inn: String(next.legal.inn || '').trim().slice(0, 30),
+      email: String(next.legal.email || '').trim().slice(0, 150),
+      updatedAt: String(next.legal.updatedAt || '').trim().slice(0, 60),
+    };
   }
 
   return { data: next };
