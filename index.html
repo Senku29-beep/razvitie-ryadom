@@ -584,11 +584,27 @@ textarea:focus-visible{
   line-height:1.65;
   color:var(--body);
 }
+.service-meta{
+  position:relative;
+  z-index:1;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--blue);
+}
+.service-meta-price{
+  color:var(--orange-hover);
+}
 .service-link{
   position:relative;
   z-index:1;
   margin-top:auto;
-  padding:26px 0 0;
+  padding:22px 0 0;
   display:inline-flex;
   align-items:center;
   gap:6px;
@@ -1059,6 +1075,52 @@ textarea:focus-visible{
   display:flex;
   justify-content:flex-end;
 }
+.custom-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.custom-cards-grid.cols-2{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.custom-cards-grid.cols-1{
+  grid-template-columns:1fr;
+  max-width:720px;
+}
+.custom-item-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.custom-item-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.custom-item-top h3{
+  font-family:"Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size:18px;
+  font-weight:800;
+  color:var(--blue);
+  line-height:1.3;
+}
+.custom-item-badge{
+  font-size:14px;
+  font-weight:800;
+  color:var(--orange-hover);
+  white-space:nowrap;
+}
+.custom-item-card p{
+  font-size:14.5px;
+  line-height:1.62;
+  color:var(--body);
+}
 
 /* Contact */
 .contact{
@@ -1360,7 +1422,7 @@ textarea:focus-visible{
   .service-grid{gap:14px}
   .service-card{padding:22px 20px 24px}
   .service-card h3{font-size:19px}
-  .review-grid{grid-template-columns:1fr}
+  .review-grid,.custom-cards-grid,.custom-cards-grid.cols-2{grid-template-columns:1fr}
   .custom-photo-grid,.custom-photo-grid.cols-2{grid-template-columns:repeat(2,1fr)}
   .section-head{display:block}
   .section-head p{margin-top:14px}
@@ -1698,6 +1760,7 @@ textarea:focus-visible{
 
           <div class="map-wrap">
             <iframe
+              id="map-iframe"
               src="https://yandex.ru/map-widget/v1/?ll=39.912917%2C57.585193&z=17&pt=39.912917,57.585193,pm2rdm"
               title="Карта: Ярославль, улица Колмогорова, 14"
               loading="lazy"
@@ -1706,7 +1769,7 @@ textarea:focus-visible{
           </div>
 
           <div class="map-footer">
-            <span>Студия дополнительного образования «Развитие рядом»</span>
+            <span id="map-footer-text">Студия дополнительного образования «Развитие рядом»</span>
             <a id="map-phone-link" href="tel:+79103759192">Позвонить →</a>
           </div>
         </div>
@@ -1717,7 +1780,7 @@ textarea:focus-visible{
 
 <footer class="footer">
   <div class="container footer-row">
-    <div>© «Развитие рядом» · Студия дополнительного образования · Ярославль, ул. Колмогорова, 14</div>
+    <div id="footer-text">© «Развитие рядом» · Студия дополнительного образования · Ярославль, ул. Колмогорова, 14</div>
     <div class="footer-links">
       <a href="privacy.html">Политика конфиденциальности</a>
       <a id="footer-vk" href="https://vk.ru/razvitieryadom" target="_blank" rel="noopener">ВКонтакте</a>
@@ -1746,7 +1809,6 @@ textarea:focus-visible{
     </div>
   </div>
 </div>
-
 <script>
 (function() {
   const menu = document.getElementById('menu');
@@ -1967,6 +2029,23 @@ textarea:focus-visible{
         card.appendChild(p);
       }
 
+      if (srv.price || srv.schedule) {
+        const meta = document.createElement('div');
+        meta.className = 'service-meta';
+        if (srv.price) {
+          const priceEl = document.createElement('span');
+          priceEl.className = 'service-meta-price';
+          priceEl.textContent = srv.price;
+          meta.appendChild(priceEl);
+        }
+        if (srv.schedule) {
+          const schedEl = document.createElement('span');
+          schedEl.textContent = srv.schedule;
+          meta.appendChild(schedEl);
+        }
+        card.appendChild(meta);
+      }
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'service-link';
@@ -2075,9 +2154,75 @@ textarea:focus-visible{
       const inner = document.createElement('div');
       inner.className = 'container';
 
-      const isPhotoSection = sec.type === 'photos' || (Array.isArray(sec.photos) && sec.photos.length > 0 && sec.type !== 'info');
+      const isPhotoSection = sec.type === 'photos' || (Array.isArray(sec.photos) && sec.photos.length > 0 && sec.type !== 'info' && sec.type !== 'cards');
+      const isCardsSection = sec.type === 'cards';
 
-      if (isPhotoSection) {
+      if (isCardsSection) {
+        const head = document.createElement('div');
+        head.className = 'section-head';
+        const copy = document.createElement('div');
+        copy.className = 'copy';
+        if (sec.kicker) {
+          const kicker = document.createElement('div');
+          kicker.className = 'kicker';
+          kicker.textContent = sec.kicker;
+          copy.appendChild(kicker);
+        }
+        const h2 = document.createElement('h2');
+        h2.textContent = sec.title || '';
+        copy.appendChild(h2);
+        head.appendChild(copy);
+
+        if (sec.text) {
+          const p = document.createElement('p');
+          p.textContent = sec.text;
+          head.appendChild(p);
+        }
+        inner.appendChild(head);
+
+        const rawItems = Array.isArray(sec.items) ? sec.items : [];
+        if (rawItems.length) {
+          const grid = document.createElement('div');
+          grid.className = 'custom-cards-grid';
+          if (rawItems.length === 1) grid.classList.add('cols-1');
+          else if (rawItems.length === 2 || rawItems.length === 4) grid.classList.add('cols-2');
+
+          rawItems.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'custom-item-card';
+            const top = document.createElement('div');
+            top.className = 'custom-item-top';
+            const h3 = document.createElement('h3');
+            h3.textContent = item.title || '';
+            top.appendChild(h3);
+            if (item.badge) {
+              const badge = document.createElement('span');
+              badge.className = 'custom-item-badge';
+              badge.textContent = item.badge;
+              top.appendChild(badge);
+            }
+            card.appendChild(top);
+            if (item.text) {
+              const p = document.createElement('p');
+              p.textContent = item.text;
+              card.appendChild(p);
+            }
+            grid.appendChild(card);
+          });
+          inner.appendChild(grid);
+        }
+
+        if (sec.ctaText) {
+          const footer = document.createElement('div');
+          footer.className = 'custom-photo-footer';
+          const btn = document.createElement('a');
+          btn.className = 'btn btn-primary';
+          btn.href = sanitizeUrl(sec.ctaHref, '#contacts');
+          btn.textContent = sec.ctaText;
+          footer.appendChild(btn);
+          inner.appendChild(footer);
+        }
+      } else if (isPhotoSection) {
         const head = document.createElement('div');
         head.className = 'section-head';
         const copy = document.createElement('div');
@@ -2209,30 +2354,50 @@ textarea:focus-visible{
     })
     .then(data => {
       if (data.brand) {
-        document.getElementById('brand-name').textContent = data.brand.name;
-        document.getElementById('header-phone').textContent = data.brand.phone;
+        if (data.brand.name) document.getElementById('brand-name').textContent = data.brand.name;
+        if (data.brand.phone) {
+          document.getElementById('header-phone').textContent = data.brand.phone;
+          document.getElementById('contacts-phone').textContent = data.brand.phone;
+        }
         document.getElementById('header-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
-        document.getElementById('contacts-phone').textContent = data.brand.phone;
         document.getElementById('contacts-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
-        document.getElementById('contacts-district').textContent = data.brand.district;
+        if (data.brand.district) document.getElementById('contacts-district').textContent = data.brand.district;
         document.getElementById('map-phone-link').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
+        if (data.brand.footerText) document.getElementById('footer-text').textContent = data.brand.footerText;
 
-        if (data.brand.vkUrl) {
-          const safeVk = sanitizeUrl(data.brand.vkUrl, 'https://vk.ru/razvitieryadom');
-          ['link-vk', 'gallery-vk-link', 'reviews-vk-link', 'footer-vk'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.href = safeVk;
-          });
-        }
-        if (data.brand.maxUrl) {
-          const safeMax = sanitizeUrl(data.brand.maxUrl);
-          ['link-max', 'footer-max'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el && safeMax) el.href = safeMax;
-          });
-        }
-        if (data.brand.instagramUrl) {
-          document.getElementById('link-instagram').href = sanitizeUrl(data.brand.instagramUrl);
+        const safeVk = sanitizeUrl(data.brand.vkUrl || '');
+        ['link-vk', 'gallery-vk-link', 'reviews-vk-link', 'footer-vk'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (safeVk) {
+            el.href = safeVk;
+            el.style.display = '';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+
+        const safeMax = sanitizeUrl(data.brand.maxUrl || '');
+        ['link-max', 'footer-max'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (safeMax) {
+            el.href = safeMax;
+            el.style.display = '';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+
+        const safeIg = sanitizeUrl(data.brand.instagramUrl || '');
+        const igEl = document.getElementById('link-instagram');
+        if (igEl) {
+          if (safeIg) {
+            igEl.href = safeIg;
+            igEl.style.display = '';
+          } else {
+            igEl.style.display = 'none';
+          }
         }
       }
 
@@ -2336,7 +2501,15 @@ textarea:focus-visible{
         document.getElementById('form-submit-btn').textContent = data.contactsSection.submitButton;
         document.getElementById('map-label').textContent = data.contactsSection.mapLabel;
         document.getElementById('map-address').textContent = data.contactsSection.mapAddress;
-        document.getElementById('map-open-link').href = data.contactsSection.mapUrl;
+        document.getElementById('map-open-link').href = sanitizeUrl(data.contactsSection.mapUrl, '#contacts');
+        const safeMapEmbed = sanitizeUrl(data.contactsSection.mapEmbedUrl || '');
+        const mapIframe = document.getElementById('map-iframe');
+        if (mapIframe && safeMapEmbed) {
+          mapIframe.src = safeMapEmbed;
+        }
+        if (data.contactsSection.mapFooterText) {
+          document.getElementById('map-footer-text').textContent = data.contactsSection.mapFooterText;
+        }
         emailjsConfig.serviceId = String(data.contactsSection.emailjsServiceId || '').trim();
         emailjsConfig.templateId = String(data.contactsSection.emailjsTemplateId || '').trim();
         emailjsConfig.publicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
