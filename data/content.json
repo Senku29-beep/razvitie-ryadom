@@ -8,7 +8,8 @@
     "district": "Ярославль · Фрунзенский район",
     "vkUrl": "https://vk.ru/razvitieryadom",
     "maxUrl": "https://max.ru/join/IFEm73pmlnZJiNwKORY5CoIMdl4fGCEydq06lV0MHKo",
-    "instagramUrl": "https://www.instagram.com/razvitieryadom"
+    "instagramUrl": "https://www.instagram.com/razvitieryadom",
+    "footerText": "© «Развитие рядом» · Студия дополнительного образования · Ярославль, ул. Колмогорова, 14"
   },
   "hero": {
     "kicker": "Ярославль · Фрунзенский район · ул. Колмогорова, 14",
@@ -39,18 +40,24 @@
       "icon": "arrow",
       "title": "Готовимся к школе",
       "description": "Занятия для детей 5–7 лет. Чтобы ребёнку было легче в первом классе и он постепенно привыкал учиться самостоятельно.",
+      "price": "",
+      "schedule": "",
       "link_text": "Узнать подробнее"
     },
     {
       "icon": "chat",
       "title": "Понимаем трудности ребёнка",
       "description": "Диагностика готовности к школе и трудностей в обучении. Разбираемся, почему ребёнку трудно и как ему помочь.",
+      "price": "",
+      "schedule": "",
       "link_text": "Обсудить ситуацию"
     },
     {
       "icon": "heart",
       "title": "Поддерживаем родителей",
       "description": "Консультации и встречи для родителей. Понятные и выполнимые решения для повседневной жизни.",
+      "price": "",
+      "schedule": "",
       "link_text": "Задать вопрос"
     }
   ],
@@ -137,7 +144,18 @@
       "source": "Источник: ВКонтакте"
     }
   ],
-  "customSections": [],
+  "customSections": [
+    {
+      "type": "info",
+      "kicker": "График и стоимость",
+      "title": "Занятия по будням с 15:00 до 19:00",
+      "text": "Фиксированного расписания нет — каждый учебный год оно составляется заново под набранные мини-группы. Занятия проходят по будням с 15:00 до 19:00 в удобное для семьи время. Подберём подходящий формат и подскажем стоимость под возраст и задачи ребёнка.",
+      "ctaText": "Уточнить время и стоимость",
+      "ctaHref": "#contacts",
+      "photos": [],
+      "items": []
+    }
+  ],
   "contactsSection": {
     "kicker": "Обратная связь",
     "title": "Не знаете, с чего начать?",
@@ -148,8 +166,16 @@
     "mapLabel": "Где мы находимся",
     "mapAddress": "Ярославль, ул. Колмогорова, 14",
     "mapUrl": "https://yandex.ru/maps/?text=Ярославль%2C%20улица%20Колмогорова%2C%2014",
+    "mapEmbedUrl": "https://yandex.ru/map-widget/v1/?ll=39.912917%2C57.585193&z=17&pt=39.912917,57.585193,pm2rdm",
+    "mapFooterText": "Студия дополнительного образования «Развитие рядом»",
     "emailjsServiceId": "service_3a7siza",
     "emailjsTemplateId": "template_fsml9av",
     "emailjsPublicKey": "lFEYmkIpZjJQiikbK"
+  },
+  "legal": {
+    "operator": "Индивидуальный предприниматель Алексеева Марина Вячеславовна",
+    "inn": "441100616970",
+    "email": "shatunova_89@mail.ru",
+    "updatedAt": "11 декабря 2026 г."
   }
 }
