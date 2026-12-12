@@ -23,6 +23,7 @@
   "name": "Развитие рядом — студия дополнительного образования",
   "description": "Подготовка к школе в Ярославле во Фрунзенском районе, диагностика трудностей обучения, занятия с детским нейропсихологом и поддержка родителей.",
   "telephone": "+7-910-375-91-92",
+  "email": "razvitieryadom@mail.ru",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ул. Колмогорова, 14",
@@ -1148,6 +1149,14 @@ textarea:focus-visible{
   font-weight:800;
   font-variant-numeric:tabular-nums;
 }
+.contact-direct a.contact-direct-email{
+  font-size:15px;
+  font-weight:700;
+  margin-top:6px;
+}
+.contact-direct a.contact-direct-email:hover{
+  color:var(--orange-hover);
+}
 .contact-direct span{
   display:block;
   color:var(--muted);
@@ -1689,6 +1698,7 @@ textarea:focus-visible{
         </div>
         <div class="contact-direct">
           <a id="contacts-phone" href="tel:+79103759192">+7 910 375-91-92</a>
+          <a id="contacts-email" class="contact-direct-email" href="mailto:razvitieryadom@mail.ru">razvitieryadom@mail.ru</a>
           <span id="contacts-district">Ярославль · Фрунзенский район</span>
         </div>
       </div>
@@ -1809,6 +1819,7 @@ textarea:focus-visible{
     </div>
   </div>
 </div>
+
 <script>
 (function() {
   const menu = document.getElementById('menu');
@@ -2513,6 +2524,20 @@ textarea:focus-visible{
         emailjsConfig.serviceId = String(data.contactsSection.emailjsServiceId || '').trim();
         emailjsConfig.templateId = String(data.contactsSection.emailjsTemplateId || '').trim();
         emailjsConfig.publicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
+      }
+
+      if (data.legal) {
+        const contactsEmailEl = document.getElementById('contacts-email');
+        if (contactsEmailEl) {
+          const cleanEmail = String(data.legal.email || '').trim();
+          if (cleanEmail) {
+            contactsEmailEl.textContent = cleanEmail;
+            contactsEmailEl.href = 'mailto:' + cleanEmail;
+            contactsEmailEl.style.display = '';
+          } else {
+            contactsEmailEl.style.display = 'none';
+          }
+        }
       }
     })
     .catch(err => {
