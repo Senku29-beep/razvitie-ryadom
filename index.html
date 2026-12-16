@@ -351,7 +351,7 @@ textarea:focus-visible{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center top;
+  object-position:center 20%;
   position:relative;
   z-index:1;
 }
@@ -681,7 +681,7 @@ textarea:focus-visible{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center top;
+  object-position:center 14%;
 }
 .about-tag{
   position:absolute;
@@ -787,7 +787,7 @@ textarea:focus-visible{
 .gallery-grid{
   display:grid;
   grid-template-columns:1.25fr 1fr 1fr;
-  grid-template-rows:240px 240px;
+  grid-template-rows:268px 268px;
   gap:14px;
 }
 .gallery-tile{
@@ -817,8 +817,12 @@ textarea:focus-visible{
   width:100%;
   height:100%;
   object-fit:cover;
+  object-position:center 24%;
   transition:transform .35s ease;
 }
+.gallery-tile img[src*="gallery-thinking"]{object-position:center 18%}
+.gallery-tile img[src*="gallery-math"]{object-position:center 40%}
+.gallery-tile img[src*="gallery-reading"]{object-position:center 88%}
 .gallery-tile:hover img{
   transform:scale(1.04);
 }
@@ -898,14 +902,19 @@ textarea:focus-visible{
   box-shadow:0 24px 80px rgba(0,0,0,.35);
 }
 .lightbox-media{
-  aspect-ratio:16 / 10;
-  background:var(--surface);
+  background:var(--blue-deep);
   position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:280px;
+  max-height:74vh;
 }
 .lightbox-media img{
   width:100%;
-  height:100%;
-  object-fit:cover;
+  height:auto;
+  max-height:74vh;
+  object-fit:contain;
 }
 .lightbox-bar{
   padding:18px 22px;
@@ -1478,7 +1487,8 @@ textarea:focus-visible{
   .facts,.form-row{grid-template-columns:1fr}
   .gallery-grid{
     grid-template-columns:1fr;
-    grid-template-rows:repeat(5, 220px);
+    grid-template-rows:none;
+    grid-auto-rows:260px;
   }
   .gallery-tile:nth-child(1){grid-row:span 1}
   .custom-photo-grid,.custom-photo-grid.cols-2{grid-template-columns:1fr}
@@ -1537,7 +1547,7 @@ textarea:focus-visible{
 
       <div class="hero-visual" aria-label="Рамка для фотографии руководителя студии">
         <div class="hero-frame">
-          <div class="portrait-card has-silhouette" id="hero-photo-frame"></div>
+          <div class="portrait-card" id="hero-photo-frame"><img src="images/marina-1.jpg" alt="Алексеева Марина Вячеславовна — руководитель студии «Развитие рядом»"></div>
           <div class="portrait-label">
             <strong id="hero-person-name">Алексеева Марина Вячеславовна</strong>
             <span id="hero-person-role">Учитель · педагог-нейропсихолог</span>
@@ -1607,7 +1617,7 @@ textarea:focus-visible{
   <section class="section about" id="about">
     <div class="container about-grid">
       <div class="about-photo">
-        <div class="about-person" id="about-photo-frame"></div>
+        <div class="about-person" id="about-photo-frame"><img src="images/marina-3.jpg" alt="Марина Алексеева"></div>
         <div class="about-tag">
           <strong id="about-person-name">Марина Алексеева</strong>
           <span id="about-person-role">Учитель · педагог-нейропсихолог</span>
@@ -1847,10 +1857,16 @@ textarea:focus-visible{
     a.addEventListener('click', () => setMenuOpen(false));
   });
 
+  let previewAssetMap = new Map();
+  let hasLivePreviewData = false;
+
   function sanitizeUrl(url, fallback = '') {
     if (typeof url !== 'string') return fallback;
     const trimmed = url.trim();
     if (!trimmed) return fallback;
+    if (previewAssetMap.has(trimmed)) {
+      return previewAssetMap.get(trimmed);
+    }
     if (trimmed.startsWith('#')) return trimmed;
     const lower = trimmed.toLowerCase();
     if (lower.startsWith('javascript:') || lower.startsWith('data:') || lower.startsWith('vbscript:')) {
@@ -1999,11 +2015,9 @@ textarea:focus-visible{
   function renderServices(services) {
     const container = document.getElementById('services-container');
     const selectEl = document.getElementById('input-direction');
-    if (!container) return;
+    if (!container || !Array.isArray(services)) return;
 
-    const list = Array.isArray(services) ? services : [];
-    if (!list.length) return;
-
+    const list = services;
     container.textContent = '';
     if (selectEl) {
       selectEl.textContent = '';
@@ -2358,186 +2372,221 @@ textarea:focus-visible{
     });
   }
 
+  function applySiteData(data, previewAssets) {
+    if (!data || typeof data !== 'object') return;
+    if (previewAssets && typeof previewAssets === 'object') {
+      const nextMap = new Map();
+      Object.keys(previewAssets).forEach(k => {
+        const v = previewAssets[k];
+        if (typeof v === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) {
+          nextMap.set(k, v);
+        }
+      });
+      previewAssetMap = nextMap;
+    }
+
+    if (data.brand) {
+      document.getElementById('brand-name').textContent = String(data.brand.name ?? '');
+      document.getElementById('header-phone').textContent = String(data.brand.phone ?? '');
+      document.getElementById('contacts-phone').textContent = String(data.brand.phone ?? '');
+      document.getElementById('header-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
+      document.getElementById('contacts-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
+      document.getElementById('contacts-district').textContent = String(data.brand.district ?? '');
+      document.getElementById('map-phone-link').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
+      document.getElementById('footer-text').textContent = String(data.brand.footerText ?? '');
+
+      const safeVk = sanitizeUrl(data.brand.vkUrl || '');
+      ['link-vk', 'gallery-vk-link', 'reviews-vk-link', 'footer-vk'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (safeVk) {
+          el.href = safeVk;
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      const safeMax = sanitizeUrl(data.brand.maxUrl || '');
+      ['link-max', 'footer-max'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (safeMax) {
+          el.href = safeMax;
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      const safeIg = sanitizeUrl(data.brand.instagramUrl || '');
+      const igEl = document.getElementById('link-instagram');
+      if (igEl) {
+        if (safeIg) {
+          igEl.href = safeIg;
+          igEl.style.display = '';
+        } else {
+          igEl.style.display = 'none';
+        }
+      }
+    }
+
+    if (data.hero) {
+      const kickerText = document.getElementById('hero-kicker').querySelector('span:last-child');
+      if (kickerText) kickerText.textContent = String(data.hero.kicker ?? '');
+      renderHighlightedText(document.getElementById('hero-title'), String(data.hero.title ?? ''), String(data.hero.accentWord ?? ''));
+      document.getElementById('hero-subtitle').textContent = String(data.hero.subtitle ?? '');
+      document.getElementById('hero-btn').textContent = String(data.hero.button ?? '');
+      renderPortraitSlot(
+        'hero-photo-frame',
+        data.hero.photo,
+        data.hero.photoAlt,
+        data.hero.personName,
+        'has-silhouette'
+      );
+      document.getElementById('hero-person-name').textContent = String(data.hero.personName ?? '');
+      document.getElementById('hero-person-role').textContent = String(data.hero.personRole ?? '');
+    }
+
+    if (data.stats) {
+      document.getElementById('stat1-num').textContent = String(data.stats.stat1_num ?? '');
+      document.getElementById('stat1-text').textContent = String(data.stats.stat1_text ?? '');
+      document.getElementById('stat2-num').textContent = String(data.stats.stat2_num ?? '');
+      document.getElementById('stat2-text').textContent = String(data.stats.stat2_text ?? '');
+      document.getElementById('trust-stat1').textContent = String(data.stats.stat1_num ?? '');
+      document.getElementById('trust-text1').textContent = String(data.stats.stat1_text ?? '');
+      document.getElementById('trust-stat2').textContent = String(data.stats.stat2_num ?? '');
+      document.getElementById('trust-text2').textContent = String(data.stats.stat2_text ?? '');
+      document.getElementById('trust-stat3').textContent = String(data.stats.stat3_num ?? '');
+      document.getElementById('trust-text3').textContent = String(data.stats.stat3_text ?? '');
+    }
+
+    if (data.servicesSection) {
+      document.getElementById('services-kicker').textContent = String(data.servicesSection.kicker ?? '');
+      document.getElementById('services-title').textContent = String(data.servicesSection.title ?? '');
+      document.getElementById('services-subtitle').textContent = String(data.servicesSection.subtitle ?? '');
+    }
+    renderServices(data.services);
+
+    if (data.about) {
+      document.getElementById('about-kicker').textContent = String(data.about.kicker ?? '');
+      document.getElementById('about-title').textContent = String(data.about.title ?? '');
+      document.getElementById('about-text').textContent = String(data.about.text ?? '');
+      renderPortraitSlot(
+        'about-photo-frame',
+        data.about.photo,
+        data.about.personName,
+        data.about.personName,
+        ''
+      );
+      document.getElementById('about-person-name').textContent = String(data.about.personName ?? '');
+      document.getElementById('about-person-role').textContent = String(data.about.personRole ?? '');
+      document.getElementById('fact1-title').textContent = String(data.about.fact1_title ?? '');
+      document.getElementById('fact1-text').textContent = String(data.about.fact1_text ?? '');
+      document.getElementById('fact2-title').textContent = String(data.about.fact2_title ?? '');
+      document.getElementById('fact2-text').textContent = String(data.about.fact2_text ?? '');
+    }
+
+    if (data.approach) {
+      document.getElementById('approach-kicker').textContent = String(data.approach.kicker ?? '');
+      renderHighlightedText(
+        document.getElementById('approach-title'),
+        String(data.approach.title ?? ''),
+        String(data.approach.accentPhrase ?? '')
+      );
+      document.getElementById('approach-text').textContent = String(data.approach.text ?? '');
+      document.getElementById('approach-point1').textContent = String(data.approach.point1 ?? '');
+      document.getElementById('approach-point2').textContent = String(data.approach.point2 ?? '');
+      document.getElementById('approach-point3').textContent = String(data.approach.point3 ?? '');
+    }
+
+    if (data.gallerySection) {
+      document.getElementById('gallery-kicker').textContent = String(data.gallerySection.kicker ?? '');
+      document.getElementById('gallery-title').textContent = String(data.gallerySection.title ?? '');
+      document.getElementById('gallery-subtitle').textContent = String(data.gallerySection.subtitle ?? '');
+      document.getElementById('gallery-note').textContent = String(data.gallerySection.note ?? '');
+      const vkBtnText = String(data.gallerySection.vkButtonText ?? '').trim();
+      document.getElementById('gallery-vk-link').textContent = vkBtnText ? vkBtnText + ' →' : '';
+    }
+    renderGallery(data.gallery);
+
+    if (data.reviewsSection) {
+      document.getElementById('reviews-kicker').textContent = String(data.reviewsSection.kicker ?? '');
+      document.getElementById('reviews-title').textContent = String(data.reviewsSection.title ?? '');
+      document.getElementById('reviews-subtitle').textContent = String(data.reviewsSection.subtitle ?? '');
+      const revVkText = String(data.reviewsSection.vkLinkText ?? '').trim();
+      document.getElementById('reviews-vk-link').textContent = revVkText ? revVkText + ' →' : '';
+    }
+    renderReviews(data.reviews);
+    renderCustomSections(data.customSections);
+
+    if (data.contactsSection) {
+      document.getElementById('contacts-kicker').textContent = String(data.contactsSection.kicker ?? '');
+      document.getElementById('contacts-title').textContent = String(data.contactsSection.title ?? '');
+      document.getElementById('contacts-subtitle').textContent = String(data.contactsSection.subtitle ?? '');
+      document.getElementById('form-title').textContent = String(data.contactsSection.formTitle ?? '');
+      document.getElementById('form-subtitle').textContent = String(data.contactsSection.formSubtitle ?? '');
+      document.getElementById('form-submit-btn').textContent = String(data.contactsSection.submitButton ?? '');
+      document.getElementById('map-label').textContent = String(data.contactsSection.mapLabel ?? '');
+      document.getElementById('map-address').textContent = String(data.contactsSection.mapAddress ?? '');
+      document.getElementById('map-open-link').href = sanitizeUrl(data.contactsSection.mapUrl, '#contacts');
+      const safeMapEmbed = sanitizeUrl(data.contactsSection.mapEmbedUrl || '');
+      const mapIframe = document.getElementById('map-iframe');
+      if (mapIframe && safeMapEmbed && mapIframe.getAttribute('src') !== safeMapEmbed) {
+        mapIframe.src = safeMapEmbed;
+      }
+      document.getElementById('map-footer-text').textContent = String(data.contactsSection.mapFooterText ?? '');
+      emailjsConfig.serviceId = String(data.contactsSection.emailjsServiceId || '').trim();
+      emailjsConfig.templateId = String(data.contactsSection.emailjsTemplateId || '').trim();
+      emailjsConfig.publicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
+    }
+
+    if (data.legal) {
+      const contactsEmailEl = document.getElementById('contacts-email');
+      if (contactsEmailEl) {
+        const cleanEmail = String(data.legal.email || '').trim();
+        if (cleanEmail) {
+          contactsEmailEl.textContent = cleanEmail;
+          contactsEmailEl.href = 'mailto:' + cleanEmail;
+          contactsEmailEl.style.display = '';
+        } else {
+          contactsEmailEl.style.display = 'none';
+        }
+      }
+    }
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'rr-preview-update' && msg.payload) {
+      hasLivePreviewData = true;
+      applySiteData(msg.payload, msg.previewAssets || null);
+    } else if (msg.type === 'rr-preview-scroll' && msg.sectionId) {
+      const target = document.getElementById(msg.sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (msg.sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  });
+
+  if (window.parent && window.parent !== window) {
+    try {
+      window.parent.postMessage({ type: 'rr-preview-ready' }, window.location.origin);
+    } catch {}
+  }
+
   fetch('data/content.json', { cache: 'no-store' })
     .then(response => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
     })
     .then(data => {
-      if (data.brand) {
-        if (data.brand.name) document.getElementById('brand-name').textContent = data.brand.name;
-        if (data.brand.phone) {
-          document.getElementById('header-phone').textContent = data.brand.phone;
-          document.getElementById('contacts-phone').textContent = data.brand.phone;
-        }
-        document.getElementById('header-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
-        document.getElementById('contacts-phone').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
-        if (data.brand.district) document.getElementById('contacts-district').textContent = data.brand.district;
-        document.getElementById('map-phone-link').href = sanitizeUrl(data.brand.phoneHref, 'tel:+79103759192');
-        if (data.brand.footerText) document.getElementById('footer-text').textContent = data.brand.footerText;
-
-        const safeVk = sanitizeUrl(data.brand.vkUrl || '');
-        ['link-vk', 'gallery-vk-link', 'reviews-vk-link', 'footer-vk'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          if (safeVk) {
-            el.href = safeVk;
-            el.style.display = '';
-          } else {
-            el.style.display = 'none';
-          }
-        });
-
-        const safeMax = sanitizeUrl(data.brand.maxUrl || '');
-        ['link-max', 'footer-max'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          if (safeMax) {
-            el.href = safeMax;
-            el.style.display = '';
-          } else {
-            el.style.display = 'none';
-          }
-        });
-
-        const safeIg = sanitizeUrl(data.brand.instagramUrl || '');
-        const igEl = document.getElementById('link-instagram');
-        if (igEl) {
-          if (safeIg) {
-            igEl.href = safeIg;
-            igEl.style.display = '';
-          } else {
-            igEl.style.display = 'none';
-          }
-        }
-      }
-
-      if (data.hero) {
-        const kickerText = document.getElementById('hero-kicker').querySelector('span:last-child');
-        if (kickerText && data.hero.kicker) kickerText.textContent = data.hero.kicker;
-        renderHighlightedText(document.getElementById('hero-title'), data.hero.title, data.hero.accentWord || 'поддержкой.');
-        document.getElementById('hero-subtitle').textContent = data.hero.subtitle;
-        document.getElementById('hero-btn').textContent = data.hero.button;
-        renderPortraitSlot(
-          'hero-photo-frame',
-          data.hero.photo,
-          data.hero.photoAlt,
-          data.hero.personName,
-          'has-silhouette'
-        );
-        if (data.hero.personName) document.getElementById('hero-person-name').textContent = data.hero.personName;
-        if (data.hero.personRole) document.getElementById('hero-person-role').textContent = data.hero.personRole;
-      }
-
-      if (data.stats) {
-        document.getElementById('stat1-num').textContent = data.stats.stat1_num;
-        document.getElementById('stat1-text').textContent = data.stats.stat1_text;
-        document.getElementById('stat2-num').textContent = data.stats.stat2_num;
-        document.getElementById('stat2-text').textContent = data.stats.stat2_text;
-        document.getElementById('trust-stat1').textContent = data.stats.stat1_num;
-        document.getElementById('trust-text1').textContent = data.stats.stat1_text;
-        document.getElementById('trust-stat2').textContent = data.stats.stat2_num;
-        document.getElementById('trust-text2').textContent = data.stats.stat2_text;
-        document.getElementById('trust-stat3').textContent = data.stats.stat3_num;
-        document.getElementById('trust-text3').textContent = data.stats.stat3_text;
-      }
-
-      if (data.servicesSection) {
-        if (data.servicesSection.kicker) document.getElementById('services-kicker').textContent = data.servicesSection.kicker;
-        if (data.servicesSection.title) document.getElementById('services-title').textContent = data.servicesSection.title;
-        if (data.servicesSection.subtitle) document.getElementById('services-subtitle').textContent = data.servicesSection.subtitle;
-      }
-      renderServices(data.services);
-
-      if (data.about) {
-        if (data.about.kicker) document.getElementById('about-kicker').textContent = data.about.kicker;
-        document.getElementById('about-title').textContent = data.about.title;
-        document.getElementById('about-text').textContent = data.about.text;
-        renderPortraitSlot(
-          'about-photo-frame',
-          data.about.photo,
-          data.about.personName,
-          data.about.personName,
-          ''
-        );
-        if (data.about.personName) document.getElementById('about-person-name').textContent = data.about.personName;
-        if (data.about.personRole) document.getElementById('about-person-role').textContent = data.about.personRole;
-        document.getElementById('fact1-title').textContent = data.about.fact1_title;
-        document.getElementById('fact1-text').textContent = data.about.fact1_text;
-        document.getElementById('fact2-title').textContent = data.about.fact2_title;
-        document.getElementById('fact2-text').textContent = data.about.fact2_text;
-      }
-
-      if (data.approach) {
-        if (data.approach.kicker) document.getElementById('approach-kicker').textContent = data.approach.kicker;
-        renderHighlightedText(
-          document.getElementById('approach-title'),
-          data.approach.title,
-          data.approach.accentPhrase || 'учить его учиться'
-        );
-        document.getElementById('approach-text').textContent = data.approach.text;
-        document.getElementById('approach-point1').textContent = data.approach.point1;
-        document.getElementById('approach-point2').textContent = data.approach.point2;
-        document.getElementById('approach-point3').textContent = data.approach.point3;
-      }
-
-      if (data.gallerySection) {
-        document.getElementById('gallery-kicker').textContent = data.gallerySection.kicker;
-        document.getElementById('gallery-title').textContent = data.gallerySection.title;
-        document.getElementById('gallery-subtitle').textContent = data.gallerySection.subtitle;
-        document.getElementById('gallery-note').textContent = data.gallerySection.note;
-        if (data.gallerySection.vkButtonText) {
-          document.getElementById('gallery-vk-link').textContent = data.gallerySection.vkButtonText + ' →';
-        }
-      }
-      renderGallery(data.gallery);
-
-      if (data.reviewsSection) {
-        document.getElementById('reviews-kicker').textContent = data.reviewsSection.kicker;
-        document.getElementById('reviews-title').textContent = data.reviewsSection.title;
-        document.getElementById('reviews-subtitle').textContent = data.reviewsSection.subtitle;
-        if (data.reviewsSection.vkLinkText) {
-          document.getElementById('reviews-vk-link').textContent = data.reviewsSection.vkLinkText + ' →';
-        }
-      }
-      renderReviews(data.reviews);
-      renderCustomSections(data.customSections);
-
-      if (data.contactsSection) {
-        document.getElementById('contacts-kicker').textContent = data.contactsSection.kicker;
-        document.getElementById('contacts-title').textContent = data.contactsSection.title;
-        document.getElementById('contacts-subtitle').textContent = data.contactsSection.subtitle;
-        document.getElementById('form-title').textContent = data.contactsSection.formTitle;
-        document.getElementById('form-subtitle').textContent = data.contactsSection.formSubtitle;
-        document.getElementById('form-submit-btn').textContent = data.contactsSection.submitButton;
-        document.getElementById('map-label').textContent = data.contactsSection.mapLabel;
-        document.getElementById('map-address').textContent = data.contactsSection.mapAddress;
-        document.getElementById('map-open-link').href = sanitizeUrl(data.contactsSection.mapUrl, '#contacts');
-        const safeMapEmbed = sanitizeUrl(data.contactsSection.mapEmbedUrl || '');
-        const mapIframe = document.getElementById('map-iframe');
-        if (mapIframe && safeMapEmbed) {
-          mapIframe.src = safeMapEmbed;
-        }
-        if (data.contactsSection.mapFooterText) {
-          document.getElementById('map-footer-text').textContent = data.contactsSection.mapFooterText;
-        }
-        emailjsConfig.serviceId = String(data.contactsSection.emailjsServiceId || '').trim();
-        emailjsConfig.templateId = String(data.contactsSection.emailjsTemplateId || '').trim();
-        emailjsConfig.publicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
-      }
-
-      if (data.legal) {
-        const contactsEmailEl = document.getElementById('contacts-email');
-        if (contactsEmailEl) {
-          const cleanEmail = String(data.legal.email || '').trim();
-          if (cleanEmail) {
-            contactsEmailEl.textContent = cleanEmail;
-            contactsEmailEl.href = 'mailto:' + cleanEmail;
-            contactsEmailEl.style.display = '';
-          } else {
-            contactsEmailEl.style.display = 'none';
-          }
-        }
+      if (!hasLivePreviewData) {
+        applySiteData(data);
       }
     })
     .catch(err => {
