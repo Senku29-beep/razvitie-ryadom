@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Редактор сайта — Развитие рядом</title>
+<title>Редактор сайта — Панель управления</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --white:#FFFFFF;
-  --surface:#F8F7F4;
-  --surface-alt:#F1EFE9;
+  --surface:#F7F6F2;
+  --surface-alt:#EFECE4;
   --ink:#151719;
   --body:#42474B;
-  --muted:#666C70;
+  --muted:#646B70;
   --orange:#FF9900;
   --orange-hover:#E68A00;
-  --orange-soft:#FFF4E0;
+  --orange-soft:#FFF3DF;
   --blue:#193E50;
   --blue-deep:#122E3C;
   --blue-soft:#EEF3F6;
-  --line:#E6E4DD;
-  --line-strong:#D5D2C8;
+  --line:#E4E1D8;
+  --line-strong:#D0CCC0;
   --shadow:0 20px 56px rgba(25,62,80,.08);
   --danger:#B42318;
   --danger-bg:#FEF3F2;
@@ -60,15 +60,12 @@ h1,h2{
   font-family:"Playfair Display",Georgia,serif;
   letter-spacing:-.02em;
   color:var(--blue);
+  text-wrap:balance;
 }
 .hidden{display:none!important}
 .num{font-variant-numeric:tabular-nums}
 
 @keyframes panelEnter{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes cardEnter{
   from{opacity:0;transform:translateY(6px)}
   to{opacity:1;transform:translateY(0)}
 }
@@ -80,17 +77,17 @@ h1,h2{
   align-items:center;
   justify-content:center;
   padding:24px;
-  background:linear-gradient(155deg,#FFFFFF 0%,#F8F7F4 100%);
+  background:linear-gradient(155deg,#FFFFFF 0%,var(--surface) 100%);
 }
 .auth-card{
   width:100%;
   max-width:460px;
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:24px;
+  border-radius:22px;
   padding:36px;
   box-shadow:var(--shadow);
-  animation:panelEnter .32s cubic-bezier(.22,1,.36,1) both;
+  animation:panelEnter .28s cubic-bezier(.16,1,.3,1) both;
 }
 .auth-brand{
   display:flex;
@@ -98,18 +95,38 @@ h1,h2{
   gap:14px;
   margin-bottom:24px;
 }
-.auth-brand img{
-  width:48px;
-  height:48px;
+.brand-mark{
+  width:44px;
+  height:44px;
   border-radius:12px;
-  object-fit:cover;
   border:1px solid var(--line);
+  background:var(--blue);
+  color:var(--white);
+  display:grid;
+  place-items:center;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:19px;
+  font-weight:700;
+  overflow:hidden;
+  flex:none;
+}
+.brand-mark img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.brand-mark.sm{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  font-size:16px;
 }
 .auth-brand strong{
   display:block;
   font-size:15px;
   font-weight:800;
-  letter-spacing:.03em;
+  letter-spacing:.02em;
   color:var(--blue);
 }
 .auth-brand span{
@@ -118,7 +135,7 @@ h1,h2{
   color:var(--muted);
 }
 .auth-card h1{
-  margin:0 0 10px;
+  margin:0 0 8px;
   font-size:28px;
   line-height:1.15;
 }
@@ -128,23 +145,23 @@ h1,h2{
   color:var(--body);
 }
 
-/* Topbar */
+/* Topbar (3-zone workspace header) */
 .topbar{
   position:sticky;
   top:0;
   z-index:60;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
 .topbar-inner{
-  max-width:1280px;
+  max-width:1440px;
   margin:0 auto;
-  padding:12px 24px;
+  padding:11px 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:20px;
 }
 .topbar-left{
   display:flex;
@@ -152,32 +169,42 @@ h1,h2{
   gap:12px;
   min-width:0;
 }
-.topbar-logo{
-  width:40px;
-  height:40px;
-  border-radius:10px;
-  object-fit:cover;
-  border:1px solid var(--line);
-  flex:none;
-}
 .topbar-meta{
   display:grid;
-  gap:2px;
+  gap:1px;
   min-width:0;
 }
 .topbar-title-row{
   display:flex;
   align-items:center;
   gap:10px;
-  flex-wrap:wrap;
+  min-width:0;
 }
 .topbar-title{
   font-size:14px;
   font-weight:800;
   color:var(--blue);
-  letter-spacing:.01em;
   white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:260px;
 }
+.topbar-sep{
+  color:var(--line-strong);
+  font-size:12px;
+  flex:none;
+}
+.save-state{
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  flex:none;
+}
+.save-state.clean{color:var(--muted)}
+.save-state.dirty{color:var(--warn)}
+.save-state.ok{color:var(--ok)}
+.save-state.err{color:var(--danger)}
 .topbar-crumb{
   font-size:12px;
   color:var(--muted);
@@ -189,70 +216,123 @@ h1,h2{
   display:flex;
   align-items:center;
   gap:8px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
   flex-shrink:0;
 }
-.save-state{
-  display:inline-flex;
-  align-items:center;
-  font-size:12px;
-  font-weight:700;
-  padding:4px 10px;
-  border-radius:8px;
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-.save-state.clean{
-  background:var(--surface);
-  color:var(--muted);
-  border:1px solid var(--line);
-}
-.save-state.dirty{
-  background:var(--warn-bg);
-  color:var(--warn);
-  border:1px solid var(--warn-line);
-}
-.save-state.ok{
-  background:var(--ok-bg);
-  color:var(--ok);
-  border:1px solid var(--ok-line);
-}
-.save-state.err{
-  background:var(--danger-bg);
-  color:var(--danger);
-  border:1px solid var(--danger-line);
-}
 
-/* Layout */
-.layout{
-  max-width:1280px;
+/* Workspace Layout (Supports Split Live Preview) */
+.workspace{
+  max-width:1440px;
   margin:0 auto;
-  padding:24px 24px 96px;
+  padding:22px 24px 96px;
   display:grid;
-  grid-template-columns:276px minmax(0,1fr);
-  gap:24px;
+  grid-template-columns:272px minmax(0,1fr);
+  gap:22px;
   align-items:start;
 }
+.workspace.is-split{
+  grid-template-columns:244px minmax(460px,1fr) minmax(430px,44%);
+  gap:18px;
+}
+
+/* Sidebar */
 .sidebar{
   position:sticky;
-  top:84px;
+  top:78px;
+  max-height:calc(100vh - 98px);
+  overflow-y:auto;
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:18px;
   padding:14px 10px;
   display:grid;
   gap:12px;
 }
+.sidebar-search{
+  padding:0 4px;
+  display:grid;
+  gap:6px;
+}
+.search-input-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-input{
+  width:100%;
+  min-height:38px;
+  padding:7px 32px 7px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:13px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.search-input:focus{
+  background:var(--white);
+  border-color:var(--orange);
+  outline:none;
+}
+.search-clear{
+  position:absolute;
+  right:6px;
+  width:26px;
+  height:26px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+}
+.search-clear:hover{
+  background:var(--surface-alt);
+  color:var(--blue);
+}
+.search-results{
+  display:grid;
+  gap:2px;
+  border-top:1px solid var(--line);
+  padding-top:8px;
+}
+.search-hit{
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:8px 10px;
+  border-radius:9px;
+  cursor:pointer;
+  display:grid;
+  gap:1px;
+  transition:background .14s ease;
+}
+.search-hit:hover{background:var(--surface)}
+.search-hit strong{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--blue);
+}
+.search-hit span{
+  font-size:11.5px;
+  color:var(--muted);
+}
+.search-empty{
+  padding:8px 10px;
+  font-size:12px;
+  color:var(--muted);
+}
+
 .nav-group{
   display:grid;
-  gap:3px;
+  gap:2px;
 }
 .nav-group-title{
-  padding:4px 12px 2px;
+  padding:4px 10px 2px;
   font-size:11px;
   font-weight:800;
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   text-transform:uppercase;
   color:var(--muted);
 }
@@ -261,9 +341,9 @@ h1,h2{
   border:0;
   background:transparent;
   text-align:left;
-  padding:10px 12px;
-  min-height:42px;
-  border-radius:12px;
+  padding:9px 10px;
+  min-height:40px;
+  border-radius:10px;
   font-size:13px;
   font-weight:600;
   color:var(--body);
@@ -272,12 +352,12 @@ h1,h2{
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  transition:background .16s ease, color .16s ease;
+  transition:background .15s ease, color .15s ease;
 }
 .tab-btn-main{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:8px;
   min-width:0;
 }
 .tab-num{
@@ -316,7 +396,7 @@ h1,h2{
   border-top:1px solid var(--line);
   padding:10px 10px 2px;
   display:grid;
-  gap:6px;
+  gap:4px;
 }
 .sidebar-tip{
   margin:0;
@@ -325,15 +405,16 @@ h1,h2{
   color:var(--muted);
 }
 
-/* Main Panel */
+/* Main Editor Panel */
 .panel{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:22px;
-  padding:30px 32px;
+  border-radius:18px;
+  padding:28px 30px;
+  min-width:0;
 }
 .panel.is-animating{
-  animation:panelEnter .24s cubic-bezier(.22,1,.36,1) both;
+  animation:panelEnter .2s cubic-bezier(.16,1,.3,1) both;
 }
 .panel-header{
   display:flex;
@@ -341,25 +422,25 @@ h1,h2{
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  padding-bottom:20px;
+  padding-bottom:18px;
   border-bottom:1px solid var(--line);
-  margin-bottom:24px;
+  margin-bottom:22px;
 }
 .panel-header-text{
   display:grid;
-  gap:6px;
-  max-width:680px;
+  gap:5px;
+  max-width:640px;
 }
 .panel-eyebrow{
   font-size:12px;
   font-weight:700;
   color:var(--orange-hover);
-  letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
 }
 .panel h2{
   margin:0;
-  font-size:28px;
-  line-height:1.15;
+  font-size:26px;
+  line-height:1.18;
 }
 .panel-desc{
   margin:0;
@@ -375,7 +456,7 @@ h1,h2{
 
 .fields{
   display:grid;
-  gap:20px;
+  gap:22px;
 }
 .subsection{
   display:grid;
@@ -389,7 +470,7 @@ h1,h2{
 }
 .subsection-head{
   display:grid;
-  gap:3px;
+  gap:2px;
 }
 .subsection-head h3{
   margin:0;
@@ -403,14 +484,86 @@ h1,h2{
   color:var(--muted);
 }
 
+/* Overview Dashboard (Tab 00) */
+.checklist-table{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--white);
+}
+.check-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px 16px;
+  border-top:1px solid var(--line);
+}
+.check-row:first-child{border-top:0}
+.check-row-main{
+  display:grid;
+  gap:2px;
+  min-width:0;
+}
+.check-row-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--blue);
+}
+.check-row-meta{
+  font-size:12.5px;
+  color:var(--muted);
+}
+.check-row-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.status-label{
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.status-label.ok{color:var(--ok)}
+.status-label.warn{color:var(--warn)}
+
+.quick-actions-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.quick-action-btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:14px;
+  padding:15px 16px;
+  text-align:left;
+  cursor:pointer;
+  display:grid;
+  gap:4px;
+  align-content:start;
+  transition:border-color .15s ease, background .15s ease;
+}
+.quick-action-btn:hover{
+  border-color:var(--blue);
+  background:var(--white);
+}
+.quick-action-btn strong{
+  font-size:14px;
+  font-weight:700;
+  color:var(--blue);
+}
+.quick-action-btn span{
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--muted);
+}
+
+/* Inputs & Form Rows */
 .field-row{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-.field-row-3{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:14px;
 }
 .field{
@@ -436,11 +589,12 @@ h1,h2{
 .field input[type="text"],
 .field input[type="password"],
 .field input[type="url"],
-.field textarea{
+.field textarea,
+.field select{
   width:100%;
   border:1px solid var(--line-strong);
-  border-radius:12px;
-  padding:10px 13px;
+  border-radius:10px;
+  padding:10px 12px;
   min-height:42px;
   background:var(--surface);
   color:var(--ink);
@@ -448,14 +602,15 @@ h1,h2{
   transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .field input:focus,
-.field textarea:focus{
+.field textarea:focus,
+.field select:focus{
   background:var(--white);
   border-color:var(--orange);
   box-shadow:0 0 0 3px rgba(255,153,0,.15);
   outline:none;
 }
 .field textarea{
-  min-height:88px;
+  min-height:86px;
   resize:vertical;
   line-height:1.5;
 }
@@ -465,10 +620,9 @@ h1,h2{
   line-height:1.45;
 }
 
-/* Inline validation / tip banner */
 .inline-alert{
   padding:11px 14px;
-  border-radius:12px;
+  border-radius:10px;
   font-size:13px;
   line-height:1.45;
   display:flex;
@@ -488,17 +642,14 @@ h1,h2{
   border:1px solid #D3DFE6;
 }
 
-/* Live Section Preview System */
+/* Inline Section Preview System */
 .preview-box{
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px 20px;
+  border-radius:14px;
+  padding:16px 18px;
   background:var(--surface);
   display:grid;
   gap:12px;
-}
-.preview-box.is-compact{
-  padding:14px 16px;
 }
 .preview-top{
   display:flex;
@@ -510,7 +661,7 @@ h1,h2{
 .preview-caption{
   font-size:11px;
   font-weight:800;
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   text-transform:uppercase;
   color:var(--muted);
 }
@@ -524,6 +675,7 @@ h1,h2{
   font-size:11px;
   font-weight:700;
   cursor:pointer;
+  white-space:nowrap;
 }
 .preview-toggle-btn:hover{
   border-color:var(--blue);
@@ -533,11 +685,8 @@ h1,h2{
   display:grid;
   gap:12px;
 }
-.preview-box.is-collapsed .preview-stage{
-  display:none;
-}
+.preview-box.is-collapsed .preview-stage{display:none}
 
-/* Hero Preview */
 .preview-hero-bar{
   display:flex;
   align-items:center;
@@ -556,25 +705,22 @@ h1,h2{
 }
 .preview-hero-grid{
   display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(170px,.65fr);
-  gap:18px;
+  grid-template-columns:minmax(0,1.35fr) minmax(165px,.65fr);
+  gap:16px;
   align-items:center;
 }
-.preview-hero-copy{
-  display:grid;
-  gap:9px;
-}
+.preview-hero-copy{display:grid;gap:8px}
 .preview-photo-card{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:12px;
   padding:10px;
   display:grid;
   gap:8px;
 }
 .preview-photo-frame{
   aspect-ratio:4/3;
-  border-radius:10px;
+  border-radius:8px;
   overflow:hidden;
   background:var(--blue-soft);
   display:grid;
@@ -585,11 +731,7 @@ h1,h2{
   text-align:center;
   padding:8px;
 }
-.preview-photo-frame img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+.preview-photo-frame img{width:100%;height:100%;object-fit:cover}
 .preview-photo-meta strong{
   display:block;
   font-size:12px;
@@ -601,7 +743,6 @@ h1,h2{
   font-size:11px;
   color:var(--muted);
 }
-
 .preview-kicker{
   font-size:11px;
   font-weight:800;
@@ -612,8 +753,8 @@ h1,h2{
 .preview-serif{
   margin:0;
   font-family:"Playfair Display",Georgia,serif;
-  font-size:23px;
-  line-height:1.18;
+  font-size:21px;
+  line-height:1.2;
   color:var(--blue);
   font-weight:600;
 }
@@ -639,58 +780,45 @@ h1,h2{
   font-size:12px;
   font-weight:700;
 }
-
-/* Stats Preview */
 .preview-stats-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
+  gap:10px;
 }
 .preview-stat-cell{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px 14px;
+  border-radius:10px;
+  padding:11px 13px;
   display:grid;
   gap:2px;
 }
 .preview-stat-num{
   font-family:"Playfair Display",Georgia,serif;
-  font-size:24px;
+  font-size:22px;
   font-weight:700;
   color:var(--blue);
   font-variant-numeric:tabular-nums;
 }
-.preview-stat-text{
-  font-size:12px;
-  color:var(--body);
-}
-
-/* Services & Custom Cards Preview */
+.preview-stat-text{font-size:12px;color:var(--body)}
 .preview-cards-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:10px;
 }
 .preview-mini-card{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:13px 14px;
+  border-radius:12px;
+  padding:12px 14px;
   display:grid;
-  gap:6px;
+  gap:5px;
   align-content:start;
 }
 .preview-mini-icon{
-  width:28px;
-  height:28px;
-  border-radius:8px;
-  background:var(--orange-soft);
-  color:var(--blue);
-  display:grid;
-  place-items:center;
   font-size:13px;
   font-weight:800;
+  color:var(--orange-hover);
 }
 .preview-mini-card h5{
   margin:0;
@@ -706,31 +834,21 @@ h1,h2{
   color:var(--body);
 }
 .preview-mini-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   color:var(--blue);
   font-variant-numeric:tabular-nums;
-}
-.preview-mini-meta span{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:2px 7px;
+  padding-top:4px;
+  border-top:1px solid var(--line);
 }
 .preview-mini-link{
   font-size:12px;
   font-weight:700;
   color:var(--orange-hover);
-  margin-top:2px;
 }
-
-/* About Preview */
 .preview-about-grid{
   display:grid;
-  grid-template-columns:180px minmax(0,1fr);
+  grid-template-columns:170px minmax(0,1fr);
   gap:16px;
   align-items:start;
 }
@@ -742,21 +860,11 @@ h1,h2{
 .preview-fact{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px 12px;
+  border-radius:10px;
+  padding:9px 12px;
 }
-.preview-fact strong{
-  display:block;
-  font-size:12px;
-  color:var(--blue);
-}
-.preview-fact span{
-  display:block;
-  font-size:12px;
-  color:var(--body);
-}
-
-/* Approach Preview */
+.preview-fact strong{display:block;font-size:12px;color:var(--blue)}
+.preview-fact span{display:block;font-size:12px;color:var(--body)}
 .preview-points{
   display:grid;
   gap:6px;
@@ -775,17 +883,15 @@ h1,h2{
   color:var(--orange-hover);
   font-variant-numeric:tabular-nums;
 }
-
-/* Gallery & Photo Preview */
 .preview-photo-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
   gap:10px;
 }
 .preview-gal-tile{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:12px;
+  border-radius:10px;
   overflow:hidden;
   display:grid;
 }
@@ -798,71 +904,17 @@ h1,h2{
   font-size:11px;
   font-weight:700;
 }
-.preview-gal-img img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.preview-gal-cap{
-  padding:8px 10px;
-  display:grid;
-  gap:2px;
-}
-.preview-gal-cat{
-  font-size:10px;
-  font-weight:700;
-  color:var(--orange-hover);
-}
-.preview-gal-title{
-  font-size:12px;
-  font-weight:700;
-  color:var(--blue);
-  line-height:1.3;
-}
-
-/* Reviews Preview */
-.preview-rev-quote{
-  margin:0;
-  font-size:12px;
-  line-height:1.5;
-  color:var(--body);
-}
-.preview-rev-author{
-  font-size:12px;
-  font-weight:800;
-  color:var(--blue);
-}
-.preview-rev-src{
-  font-size:11px;
-  color:var(--muted);
-}
-
-/* Contacts Preview */
+.preview-gal-img img{width:100%;height:100%;object-fit:cover}
+.preview-gal-cap{padding:8px 10px;display:grid;gap:2px}
+.preview-gal-cat{font-size:10.5px;font-weight:700;color:var(--orange-hover)}
+.preview-gal-title{font-size:12px;font-weight:700;color:var(--blue);line-height:1.3}
+.preview-rev-quote{margin:0;font-size:12px;line-height:1.5;color:var(--body)}
+.preview-rev-author{font-size:12px;font-weight:800;color:var(--blue)}
+.preview-rev-src{font-size:11px;color:var(--muted)}
 .preview-contacts-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
-}
-.preview-social-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-.preview-social-chip{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 10px;
-  border-radius:8px;
-  background:var(--white);
-  border:1px solid var(--line);
-  font-size:12px;
-  font-weight:700;
-  color:var(--blue);
-}
-.preview-social-chip.is-hidden-site{
-  color:var(--muted);
-  border-style:dashed;
-  text-decoration:line-through;
 }
 .preview-legal-strip{
   font-size:12px;
@@ -873,20 +925,111 @@ h1,h2{
   gap:3px;
 }
 
+/* Live Interactive Website Split/Drawer Preview */
+.live-pane{
+  position:sticky;
+  top:78px;
+  height:calc(100vh - 98px);
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.live-pane-bar{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--white);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.live-pane-title{
+  font-size:12px;
+  font-weight:800;
+  color:var(--blue);
+  white-space:nowrap;
+}
+.live-pane-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.seg-group{
+  display:inline-flex;
+  padding:3px;
+  border-radius:9px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  gap:2px;
+}
+.seg-btn{
+  border:0;
+  background:transparent;
+  border-radius:6px;
+  padding:4px 10px;
+  min-height:28px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--body);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.seg-btn:hover{color:var(--blue)}
+.seg-btn.active{
+  background:var(--white);
+  color:var(--blue);
+  box-shadow:0 1px 3px rgba(25,62,80,.1);
+}
+.live-pane-stage{
+  flex:1;
+  position:relative;
+  background:var(--surface-alt);
+  overflow:auto;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:12px;
+}
+.live-frame-box{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 12px 32px rgba(25,62,80,.1);
+  width:100%;
+  height:100%;
+}
+.live-frame-box.is-mobile{
+  width:390px;
+  max-width:100%;
+  height:100%;
+  border-radius:22px;
+  border:6px solid var(--blue-deep);
+}
+.live-frame-box iframe{
+  border:0;
+  display:block;
+  background:var(--white);
+  transform-origin:top left;
+}
+
 /* Collapsible Item Cards */
 .item-card{
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:14px;
   background:var(--white);
   overflow:hidden;
-  animation:cardEnter .2s cubic-bezier(.22,1,.36,1) both;
-  transition:border-color .18s ease;
+  transition:border-color .16s ease;
 }
-.item-card:hover{
-  border-color:var(--line-strong);
-}
+.item-card:hover{border-color:var(--line-strong)}
 .item-head{
-  padding:12px 16px;
+  padding:11px 14px;
   background:var(--surface);
   display:flex;
   justify-content:space-between;
@@ -894,9 +1037,7 @@ h1,h2{
   gap:12px;
   flex-wrap:wrap;
 }
-.item-card.is-open .item-head{
-  border-bottom:1px solid var(--line);
-}
+.item-card.is-open .item-head{border-bottom:1px solid var(--line)}
 .item-head-left{
   display:flex;
   align-items:center;
@@ -921,24 +1062,22 @@ h1,h2{
 .item-chevron{
   width:24px;
   height:24px;
-  border-radius:8px;
+  border-radius:7px;
   border:1px solid var(--line);
   background:var(--white);
   color:var(--blue);
   display:grid;
   place-items:center;
-  font-size:11px;
+  font-size:12px;
   font-weight:800;
   flex:none;
   transition:transform .16s ease;
 }
-.item-card.is-open .item-chevron{
-  transform:rotate(90deg);
-}
+.item-card.is-open .item-chevron{transform:rotate(90deg)}
 .item-mini-thumb{
-  width:38px;
-  height:38px;
-  border-radius:9px;
+  width:36px;
+  height:36px;
+  border-radius:8px;
   overflow:hidden;
   border:1px solid var(--line);
   background:var(--white);
@@ -948,16 +1087,8 @@ h1,h2{
   color:var(--muted);
   flex:none;
 }
-.item-mini-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.item-title-wrap{
-  display:grid;
-  gap:1px;
-  min-width:0;
-}
+.item-mini-thumb img{width:100%;height:100%;object-fit:cover}
+.item-title-wrap{display:grid;gap:1px;min-width:0}
 .item-title-wrap strong{
   font-size:14px;
   font-weight:700;
@@ -981,24 +1112,22 @@ h1,h2{
   flex-shrink:0;
 }
 .item-body{
-  padding:18px 18px 20px;
+  padding:18px;
   display:grid;
-  gap:16px;
+  gap:15px;
 }
-.item-card:not(.is-open) .item-body{
-  display:none;
-}
+.item-card:not(.is-open) .item-body{display:none}
 
 .sublist{
   display:grid;
-  gap:14px;
+  gap:12px;
   padding-top:14px;
   border-top:1px solid var(--line);
 }
 .subrow{
   padding:14px;
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:12px;
   background:var(--surface);
   display:grid;
   gap:12px;
@@ -1010,11 +1139,7 @@ h1,h2{
   gap:10px;
   flex-wrap:wrap;
 }
-.subrow-head strong{
-  font-size:13px;
-  font-weight:800;
-  color:var(--blue);
-}
+.subrow-head strong{font-size:13px;font-weight:800;color:var(--blue)}
 
 /* Segmented controls */
 .type-switch{
@@ -1022,17 +1147,15 @@ h1,h2{
   grid-template-columns:1fr 1fr;
   gap:4px;
   padding:4px;
-  border-radius:12px;
+  border-radius:10px;
   background:var(--surface);
   border:1px solid var(--line);
 }
-.type-switch.cols-3{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
+.type-switch.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .type-option{
   border:0;
   background:transparent;
-  border-radius:9px;
+  border-radius:7px;
   padding:8px 10px;
   min-height:36px;
   font-size:12px;
@@ -1044,16 +1167,9 @@ h1,h2{
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.type-option:hover{
-  color:var(--blue);
-  background:var(--white);
-}
-.type-option.active{
-  background:var(--blue);
-  color:var(--white);
-}
+.type-option:hover{color:var(--blue);background:var(--white)}
+.type-option.active{background:var(--blue);color:var(--white)}
 
-/* Quick Presets */
 .preset-row{
   display:flex;
   flex-wrap:wrap;
@@ -1064,7 +1180,7 @@ h1,h2{
   border:1px solid var(--line);
   background:var(--white);
   color:var(--body);
-  border-radius:8px;
+  border-radius:7px;
   padding:4px 10px;
   min-height:30px;
   font-size:12px;
@@ -1072,19 +1188,16 @@ h1,h2{
   cursor:pointer;
   white-space:nowrap;
 }
-.preset-btn:hover{
-  border-color:var(--blue);
-  color:var(--blue);
-}
+.preset-btn:hover{border-color:var(--blue);color:var(--blue)}
 
-/* Photo Upload Widget with Drag & Drop */
+/* Photo Upload & Reuse Widget */
 .photo-box{
   display:flex;
   align-items:center;
   gap:16px;
   padding:14px;
   border:1px dashed #C7C2B6;
-  border-radius:14px;
+  border-radius:12px;
   background:var(--surface);
   flex-wrap:wrap;
   transition:border-color .16s ease, background .16s ease;
@@ -1094,9 +1207,9 @@ h1,h2{
   background:var(--orange-soft);
 }
 .photo-thumb{
-  width:88px;
-  height:88px;
-  border-radius:12px;
+  width:84px;
+  height:84px;
+  border-radius:10px;
   overflow:hidden;
   background:var(--white);
   border:1px solid var(--line);
@@ -1109,33 +1222,34 @@ h1,h2{
   padding:6px;
   flex:none;
 }
-.photo-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.photo-right{
-  display:grid;
-  gap:8px;
-  flex:1 1 220px;
-}
-.photo-controls{
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-right{display:grid;gap:8px;flex:1 1 220px}
+.photo-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.photo-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.photo-reuse-grid{
   display:flex;
-  gap:8px;
   flex-wrap:wrap;
-  align-items:center;
+  gap:8px;
+  padding-top:6px;
 }
-.photo-meta{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.45;
+.photo-reuse-item{
+  width:64px;
+  height:64px;
+  border:2px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+  padding:0;
+  background:var(--white);
+  cursor:pointer;
 }
+.photo-reuse-item:hover{border-color:var(--orange)}
+.photo-reuse-item img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Collapsible details boxes */
 .help-box,
 .advanced-box{
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:12px;
   background:var(--surface);
   padding:13px 16px;
   font-size:13px;
@@ -1162,9 +1276,7 @@ h1,h2{
   color:var(--muted);
 }
 .help-box[open] summary::after,
-.advanced-box[open] summary::after{
-  content:'Свернуть';
-}
+.advanced-box[open] summary::after{content:'Свернуть'}
 .help-box ol{
   margin:12px 0 0;
   padding-left:20px;
@@ -1203,29 +1315,21 @@ h1,h2{
 }
 .empty-state{
   border:1px dashed #CBC7BC;
-  border-radius:16px;
-  padding:28px 22px;
+  border-radius:14px;
+  padding:26px 20px;
   background:var(--surface);
   text-align:center;
   display:grid;
   gap:8px;
   justify-items:center;
 }
-.empty-state strong{
-  font-size:15px;
-  color:var(--blue);
-}
-.empty-state p{
-  margin:0;
-  font-size:13px;
-  color:var(--muted);
-  max-width:520px;
-}
+.empty-state strong{font-size:15px;color:var(--blue)}
+.empty-state p{margin:0;font-size:13px;color:var(--muted);max-width:520px}
 
 /* Panel sequential footer pager */
 .panel-pager{
   margin-top:26px;
-  padding-top:20px;
+  padding-top:18px;
   border-top:1px solid var(--line);
   display:flex;
   align-items:center;
@@ -1252,30 +1356,13 @@ h1,h2{
   transition:background .15s ease, border-color .15s ease, color .15s ease;
 }
 .btn-pill{border-radius:999px}
-.btn-primary{
-  background:var(--orange);
-  color:#111;
-}
-.btn-primary:hover{
-  background:var(--orange-hover);
-}
-.btn-secondary{
-  background:var(--white);
-  color:var(--blue);
-  border-color:var(--line);
-}
-.btn-secondary:hover{
-  border-color:var(--blue);
-}
-.btn-ghost{
-  background:transparent;
-  color:var(--body);
-  border-color:transparent;
-}
-.btn-ghost:hover{
-  background:var(--surface);
-  color:var(--blue);
-}
+.btn-primary{background:var(--orange);color:#111}
+.btn-primary:hover{background:var(--orange-hover)}
+.btn-secondary{background:var(--white);color:var(--blue);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--blue)}
+.btn-secondary.is-active{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--body);border-color:transparent}
+.btn-ghost:hover{background:var(--surface);color:var(--blue)}
 .btn-danger{
   background:var(--danger-bg);
   color:var(--danger);
@@ -1292,49 +1379,26 @@ h1,h2{
   padding:0 11px;
   font-size:12px;
 }
-.btn-sm{
-  min-height:34px;
-  padding:0 12px;
-  font-size:12px;
-}
-.btn-move{
-  min-width:34px;
-  min-height:34px;
-  padding:0 9px;
-  font-size:13px;
-}
-.btn-move:disabled,
-.btn:disabled{
-  opacity:.42;
-  cursor:not-allowed;
-}
+.btn-sm{min-height:34px;padding:0 12px;font-size:12px}
+.btn-move{min-width:34px;min-height:34px;padding:0 9px;font-size:13px}
+.btn-move:disabled,.btn:disabled{opacity:.42;cursor:not-allowed}
 .btn-add{
   background:var(--orange-soft);
   color:var(--blue);
   border:1px dashed var(--orange);
   min-height:42px;
 }
-.btn-add:hover{
-  background:#FFE8C2;
-}
+.btn-add:hover{background:#FFE8C2}
 
 .notice{
   padding:12px 14px;
-  border-radius:12px;
+  border-radius:10px;
   font-size:13px;
   font-weight:600;
   margin-bottom:14px;
 }
-.notice.ok{
-  background:var(--ok-bg);
-  color:var(--ok);
-  border:1px solid var(--ok-line);
-}
-.notice.err{
-  background:var(--danger-bg);
-  color:var(--danger);
-  border:1px solid var(--danger-line);
-}
+.notice.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.notice.err{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line)}
 
 /* Sticky Save Dock on Dirty */
 .save-dock{
@@ -1349,7 +1413,7 @@ h1,h2{
   padding:10px 20px;
 }
 .save-dock-inner{
-  max-width:1280px;
+  max-width:1440px;
   margin:0 auto;
   display:flex;
   align-items:center;
@@ -1357,35 +1421,18 @@ h1,h2{
   gap:12px;
   flex-wrap:wrap;
 }
-.save-dock-text{
-  font-size:13px;
-  font-weight:700;
-  color:var(--blue);
-}
-.save-dock-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
+.save-dock-text{font-size:13px;font-weight:700;color:var(--blue)}
+.save-dock-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 /* Interactive Onboarding Tour */
-.tour-layer{
-  position:fixed;
-  inset:0;
-  z-index:300;
-  pointer-events:auto;
-}
-.tour-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(18,46,60,.52);
-}
+.tour-layer{position:fixed;inset:0;z-index:300;pointer-events:auto}
+.tour-backdrop{position:fixed;inset:0;background:rgba(18,46,60,.52)}
 .tour-spotlight{
   position:fixed;
-  border-radius:16px;
+  border-radius:14px;
   box-shadow:0 0 0 9999px rgba(18,46,60,.58), 0 0 0 3px var(--orange);
   pointer-events:none;
-  transition:top .24s cubic-bezier(.22,1,.36,1), left .24s cubic-bezier(.22,1,.36,1), width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1);
+  transition:top .22s cubic-bezier(.16,1,.3,1), left .22s cubic-bezier(.16,1,.3,1), width .22s cubic-bezier(.16,1,.3,1), height .22s cubic-bezier(.16,1,.3,1);
   z-index:301;
 }
 .tour-popover{
@@ -1396,19 +1443,13 @@ h1,h2{
   overflow-y:auto;
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:18px;
   padding:22px;
   box-shadow:0 24px 64px rgba(18,46,60,.28);
   display:grid;
   gap:11px;
-  transition:top .22s cubic-bezier(.22,1,.36,1), left .22s cubic-bezier(.22,1,.36,1);
 }
-.tour-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .tour-step-label{
   font-size:11px;
   font-weight:800;
@@ -1420,7 +1461,7 @@ h1,h2{
 .tour-close{
   width:32px;
   height:32px;
-  border-radius:10px;
+  border-radius:9px;
   border:1px solid var(--line);
   background:var(--surface);
   color:var(--blue);
@@ -1437,24 +1478,13 @@ h1,h2{
   line-height:1.2;
   color:var(--blue);
 }
-.tour-popover p{
-  margin:0;
-  font-size:14px;
-  line-height:1.58;
-  color:var(--body);
-}
-.tour-checklist{
-  margin:0;
-  padding:0;
-  list-style:none;
-  display:grid;
-  gap:6px;
-}
+.tour-popover p{margin:0;font-size:14px;line-height:1.58;color:var(--body)}
+.tour-checklist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .tour-checklist li{
   font-size:13px;
   line-height:1.45;
   color:var(--blue);
-  padding-left:16px;
+  padding-left:15px;
   position:relative;
 }
 .tour-checklist li::before{
@@ -1466,69 +1496,51 @@ h1,h2{
 }
 .tour-tip{
   padding:9px 12px;
-  border-radius:10px;
+  border-radius:9px;
   background:var(--surface);
   border:1px solid var(--line);
   font-size:12px;
   color:var(--blue);
   line-height:1.45;
 }
-.tour-progress{
-  height:4px;
-  border-radius:999px;
-  background:var(--surface-alt);
-  overflow:hidden;
-}
-.tour-progress-bar{
-  height:100%;
-  background:var(--orange);
-  border-radius:999px;
-  transition:width .24s ease;
-}
-.tour-actions{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:2px;
-}
-.tour-actions-right{
-  display:flex;
-  gap:8px;
-}
+.tour-progress{height:4px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+.tour-progress-bar{height:100%;background:var(--orange);border-radius:999px;transition:width .24s ease}
+.tour-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.tour-actions-right{display:flex;gap:8px}
 
+@media(max-width:1220px){
+  .workspace.is-split{grid-template-columns:256px minmax(0,1fr)}
+  .workspace.is-split .live-pane{
+    position:fixed;
+    inset:72px 16px 16px 16px;
+    height:auto;
+    z-index:120;
+    box-shadow:0 24px 64px rgba(18,46,60,.28);
+  }
+}
 @media(max-width:940px){
-  .layout{grid-template-columns:1fr;padding:18px 14px 96px;gap:16px}
-  .sidebar{
-    position:static;
-    padding:12px;
-  }
-  .nav-group{
-    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  }
+  .workspace,
+  .workspace.is-split{grid-template-columns:1fr;padding:16px 14px 96px;gap:16px}
+  .sidebar{position:static;max-height:none;padding:12px}
+  .nav-group{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
   .nav-group-title{grid-column:1 / -1}
   .sidebar-foot{display:none}
-  .panel{padding:22px 18px}
-  .topbar-inner{padding:12px 14px;flex-wrap:wrap}
-  .topbar-actions{width:100%;justify-content:flex-start}
+  .panel{padding:20px 16px}
+  .topbar-inner{padding:10px 14px;flex-wrap:wrap;gap:10px}
+  .topbar-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
 }
 @media(max-width:680px){
   .field-row,
-  .field-row-3,
   .preview-hero-grid,
   .preview-about-grid,
   .preview-stats-grid,
   .preview-facts-grid,
-  .preview-contacts-grid{
-    grid-template-columns:1fr;
-  }
-  .type-switch,
-  .type-switch.cols-3{
-    grid-template-columns:1fr;
-    width:100%;
-  }
+  .preview-contacts-grid{grid-template-columns:1fr}
+  .type-switch,.type-switch.cols-3{grid-template-columns:1fr;width:100%}
+  .check-row{flex-direction:column;align-items:flex-start}
   .save-dock-inner{flex-direction:column;align-items:stretch}
   .save-dock-actions{justify-content:flex-end}
+  .btn{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -1537,18 +1549,20 @@ h1,h2{
 </head>
 <body>
 
-<!-- Экран входа / первого создания пароля -->
+<!-- Экран входа -->
 <div class="auth-wrap" id="auth-screen">
   <div class="auth-card">
     <div class="auth-brand">
-      <img src="../logo.jpg" alt="Логотип Развитие рядом">
+      <div class="brand-mark" id="auth-brand-mark">
+        <img src="../logo.jpg" alt="Логотип сайта" id="auth-logo-img">
+      </div>
       <div>
-        <strong>РАЗВИТИЕ РЯДОМ</strong>
-        <span>Студия дополнительного образования</span>
+        <strong id="auth-brand-name">РЕДАКТОР САЙТА</strong>
+        <span id="auth-brand-sub">Панель управления содержимым</span>
       </div>
     </div>
     <h1 id="auth-title">Вход в редактор</h1>
-    <p id="auth-desc">Введите пароль, чтобы редактировать тексты, цены, фотографии и реквизиты на сайте.</p>
+    <p id="auth-desc">Введите пароль, чтобы редактировать тексты, цены, фотографии и контакты на сайте.</p>
 
     <div class="notice err hidden" id="auth-error"></div>
 
@@ -1556,7 +1570,7 @@ h1,h2{
       <div class="fields hidden" id="gh-fields">
         <div class="field">
           <label for="gh-repo">Репозиторий GitHub (владелец/название)</label>
-          <input type="text" id="gh-repo" placeholder="username/razvitie-ryadom" autocomplete="off">
+          <input type="text" id="gh-repo" placeholder="username/site-repo" autocomplete="off">
         </div>
         <div class="field">
           <label for="gh-branch">Ветка</label>
@@ -1595,18 +1609,23 @@ h1,h2{
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <img class="topbar-logo" src="../logo.jpg" alt="Развитие рядом">
+        <div class="brand-mark sm" id="topbar-brand-mark">
+          <img src="../logo.jpg" alt="Логотип сайта" id="topbar-logo-img">
+        </div>
         <div class="topbar-meta">
           <div class="topbar-title-row">
-            <span class="topbar-title">Редактор сайта</span>
+            <span class="topbar-title" id="topbar-brand-name">Редактор сайта</span>
+            <span class="topbar-sep" aria-hidden="true">/</span>
             <span class="save-state clean" id="save-status">Изменений нет</span>
           </div>
-          <span class="topbar-crumb" id="topbar-crumb">Разделы / 01. Первый экран и шапка</span>
+          <span class="topbar-crumb" id="topbar-crumb">Обзор и чеклист</span>
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="tour-restart-btn">Полное обучение</button>
-        <button type="button" class="btn btn-secondary btn-sm hidden" id="discard-btn">Отменить правки</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="live-preview-toggle-btn">Предпросмотр сайта</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="undo-btn" title="Отменить последнее изменение (Ctrl+Z)" disabled>Шаг назад</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tour-restart-btn">Обучение</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="discard-btn">Отменить всё</button>
         <a href="../" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Открыть сайт ↗</a>
         <button type="button" class="btn btn-primary btn-pill" id="save-btn">Сохранить изменения</button>
         <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Выйти</button>
@@ -1614,29 +1633,49 @@ h1,h2{
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="sidebar" id="tabs" aria-label="Разделы редактора"></aside>
+  <main class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Разделы редактора"></aside>
     <section class="panel" id="panel-body"></section>
+
+    <aside class="live-pane hidden" id="live-pane" aria-label="Живой предпросмотр сайта">
+      <div class="live-pane-bar">
+        <span class="live-pane-title">Живой предпросмотр сайта</span>
+        <div class="live-pane-controls">
+          <div class="seg-group" role="group" aria-label="Устройство предпросмотра">
+            <button type="button" class="seg-btn active" id="preview-mode-desktop">ПК</button>
+            <button type="button" class="seg-btn" id="preview-mode-mobile">Телефон</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="preview-scroll-btn" title="Прокрутить сайт к текущему разделу">К разделу</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="preview-close-btn" aria-label="Закрыть предпросмотр">✕</button>
+        </div>
+      </div>
+      <div class="live-pane-stage" id="live-pane-stage">
+        <div class="live-frame-box" id="live-frame-box">
+          <iframe id="live-preview-iframe" title="Предпросмотр сайта в реальном времени"></iframe>
+        </div>
+      </div>
+    </aside>
   </main>
 
   <div class="save-dock hidden" id="save-dock">
     <div class="save-dock-inner">
       <span class="save-dock-text" id="save-dock-text">Есть несохранённые правки — посетители пока видят прежнюю версию сайта.</span>
       <div class="save-dock-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="dock-discard-btn">Отменить</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="dock-undo-btn" disabled>Шаг назад</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="dock-discard-btn">Отменить всё</button>
         <button type="button" class="btn btn-primary btn-sm btn-pill" id="dock-save-btn">Сохранить на сайт</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Подробное пошаговое обучение -->
+<!-- Пошаговое обучение -->
 <div class="tour-layer hidden" id="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title">
   <div class="tour-backdrop hidden" id="tour-backdrop"></div>
   <div class="tour-spotlight hidden" id="tour-spotlight"></div>
   <div class="tour-popover" id="tour-popover">
     <div class="tour-top">
-      <span class="tour-step-label" id="tour-step-label">Шаг 1 из 13</span>
+      <span class="tour-step-label" id="tour-step-label">Шаг 1 из 14</span>
       <button type="button" class="tour-close" id="tour-close-btn" aria-label="Закрыть обучение">✕</button>
     </div>
     <h3 id="tour-title"></h3>
@@ -1656,14 +1695,15 @@ h1,h2{
 
 <script>
 (function() {
-  let backendMode = 'server'; // 'server' | 'github'
+  let backendMode = 'server';
   let authToken = null;
   let needsSetup = false;
   let envConfigured = false;
   let siteData = null;
   let savedSnapshot = '';
-  let activeTab = 'hero';
+  let activeTab = 'overview';
   let hasUnsaved = false;
+  let searchQuery = '';
 
   let ghRepoSlug = '';
   let ghBranch = 'main';
@@ -1673,44 +1713,80 @@ h1,h2{
   const collapsedPreviews = new Set();
   const pendingDeleteIds = new Set();
 
+  // Undo history stack (in-memory draft steps)
+  const undoStack = [];
+  let lastCommittedUndoJson = '';
+  let undoRecordTimer = null;
+
+  // Live Site Preview state
+  let livePreviewOpen = false;
+  let livePreviewDevice = 'desktop'; // 'desktop' | 'mobile'
+  let livePreviewLoaded = false;
+  let livePreviewTimer = null;
+
   const GH_CONFIG_KEY = 'rr_gh_config_v1';
   const GH_TOKEN_KEY = 'rr_gh_token_v1';
-  const TOUR_DONE_KEY = 'rr_admin_tour_v3';
+  const TOUR_DONE_KEY = 'rr_admin_tour_v4';
 
   const TAB_GROUPS = [
     {
-      title: 'Главная страница',
+      title: 'Начало',
       items: [
-        { id: 'hero', num: '01', label: 'Первый экран и шапка' },
-        { id: 'stats', num: '02', label: 'Опыт в цифрах' },
-        { id: 'services', num: '03', label: 'Направления работы', countKey: 'services' },
-        { id: 'about', num: '04', label: 'О руководителе' },
-        { id: 'approach', num: '05', label: 'Наш подход' },
+        { id: 'overview', num: '00', label: 'Обзор и чеклист', siteSection: 'top' },
       ],
     },
     {
-      title: 'Фото и отзывы',
+      title: 'Главная страница',
       items: [
-        { id: 'gallery', num: '06', label: 'Фотографии занятий', countKey: 'gallery' },
-        { id: 'reviews', num: '07', label: 'Отзывы родителей', countKey: 'reviews' },
+        { id: 'hero', num: '01', label: 'Первый экран и шапка', siteSection: 'top' },
+        { id: 'stats', num: '02', label: 'Показатели в цифрах', siteSection: 'top' },
+        { id: 'services', num: '03', label: 'Услуги и направления', countKey: 'services', siteSection: 'services' },
+        { id: 'about', num: '04', label: 'О руководителе / команде', siteSection: 'about' },
+        { id: 'approach', num: '05', label: 'Подход и принципы', siteSection: 'approach' },
+      ],
+    },
+    {
+      title: 'Медиа и доверие',
+      items: [
+        { id: 'gallery', num: '06', label: 'Фотогалерея', countKey: 'gallery', siteSection: 'gallery' },
+        { id: 'reviews', num: '07', label: 'Отзывы клиентов', countKey: 'reviews', siteSection: 'reviews' },
       ],
     },
     {
       title: 'Блоки и контакты',
       items: [
-        { id: 'custom', num: '08', label: 'Дополнительные разделы', countKey: 'customSections' },
-        { id: 'contacts', num: '09', label: 'Контакты, заявки, политика' },
+        { id: 'custom', num: '08', label: 'Дополнительные разделы', countKey: 'customSections', siteSection: 'custom-sections-container' },
+        { id: 'contacts', num: '09', label: 'Контакты, заявки, политика', siteSection: 'contacts' },
       ],
     },
     {
       title: 'Система',
       items: [
-        { id: 'security', num: '10', label: 'Доступ и копия сайта' },
+        { id: 'security', num: '10', label: 'Доступ и копия сайта', siteSection: null },
       ],
     },
   ];
 
   const ALL_TABS = TAB_GROUPS.flatMap(g => g.items);
+
+  const SEARCH_INDEX = [
+    { tab: 'hero', title: 'Название компании и логотип в шапке', keys: 'название бренд шапка заголовок логотип' },
+    { tab: 'hero', title: 'Телефон и адрес на главном экране', keys: 'телефон номер звонок адрес город район' },
+    { tab: 'hero', title: 'Главный заголовок, кнопка и портрет', keys: 'заголовок кнопка портрет фото первый экран' },
+    { tab: 'stats', title: 'Три ключевые цифры (опыт, клиенты)', keys: 'цифры статистика опыт клиенты' },
+    { tab: 'services', title: 'Услуги, цены в карточках и график', keys: 'услуги направления цены стоимость прайс тариф график' },
+    { tab: 'about', title: 'О руководителе или компании, факты', keys: 'о себе руководитель специалист команда фото факты' },
+    { tab: 'approach', title: 'Цитата и три принципа работы', keys: 'подход цитата принципы преимущества' },
+    { tab: 'gallery', title: 'Фотографии и подписи галереи', keys: 'фото фотогалерея картинки снимки работы' },
+    { tab: 'reviews', title: 'Отзывы клиентов и ссылка на источник', keys: 'отзывы клиенты родители' },
+    { tab: 'custom', title: 'Конструктор блоков: цены, график, дипломы', keys: 'дополнительный раздел блок цены тарифы дипломы график расписание' },
+    { tab: 'contacts', title: 'Соцсети и мессенджеры (ВК, MAX, Instagram)', keys: 'соцсети вк вконтакте telegram max instagram ссылки' },
+    { tab: 'contacts', title: 'Форма записи и приём заявок (EmailJS)', keys: 'форма заявки почта email emailjs письма' },
+    { tab: 'contacts', title: 'Email, ИНН и Политика конфиденциальности', keys: 'почта email инн оператор политика конфиденциальность реквизиты' },
+    { tab: 'contacts', title: 'Яндекс.Карта и подвал сайта', keys: 'карта яндекс адрес подвал копирайт' },
+    { tab: 'security', title: 'Скачать / загрузить резервную копию (JSON)', keys: 'копия бэкап json экспорт импорт восстановление' },
+    { tab: 'security', title: 'Сменить пароль или посмотреть токен GitHub', keys: 'пароль доступ github токен' },
+  ];
 
   const authScreen = document.getElementById('auth-screen');
   const editorScreen = document.getElementById('editor-screen');
@@ -1719,11 +1795,62 @@ h1,h2{
   const saveStatus = document.getElementById('save-status');
   const topbarCrumb = document.getElementById('topbar-crumb');
   const discardBtn = document.getElementById('discard-btn');
+  const undoBtn = document.getElementById('undo-btn');
+  const dockUndoBtn = document.getElementById('dock-undo-btn');
   const saveDock = document.getElementById('save-dock');
+  const workspaceEl = document.getElementById('workspace');
+  const livePane = document.getElementById('live-pane');
+  const liveFrameBox = document.getElementById('live-frame-box');
+  const livePaneStage = document.getElementById('live-pane-stage');
+  const liveIframe = document.getElementById('live-preview-iframe');
+  const liveToggleBtn = document.getElementById('live-preview-toggle-btn');
+
+  // Graceful fallback if logo.jpg doesn't exist
+  function wireLogoFallback(imgId, markId) {
+    const img = document.getElementById(imgId);
+    const mark = document.getElementById(markId);
+    if (!img || !mark) return;
+    img.addEventListener('error', () => {
+      img.remove();
+      const brandName = (siteData && siteData.brand && siteData.brand.name) ? String(siteData.brand.name).trim() : 'Р';
+      mark.textContent = brandName.charAt(0).toUpperCase() || 'Р';
+    });
+  }
+  wireLogoFallback('auth-logo-img', 'auth-brand-mark');
+  wireLogoFallback('topbar-logo-img', 'topbar-brand-mark');
+
+  function syncDynamicBrandHeaders(data) {
+    const brandName = (data && data.brand && data.brand.name) ? String(data.brand.name).trim() : '';
+    const brandSub = (data && data.brand && data.brand.subtitle) ? String(data.brand.subtitle).trim() : '';
+    if (brandName) {
+      document.title = 'Редактор сайта — ' + brandName;
+      document.getElementById('auth-brand-name').textContent = brandName;
+      document.getElementById('topbar-brand-name').textContent = brandName;
+    } else {
+      document.title = 'Редактор сайта — Панель управления';
+      document.getElementById('auth-brand-name').textContent = 'РЕДАКТОР САЙТА';
+      document.getElementById('topbar-brand-name').textContent = 'Редактор сайта';
+    }
+    if (brandSub) {
+      document.getElementById('auth-brand-sub').textContent = brandSub;
+    }
+  }
+
+  // Silently preload public brand info for auth screen
+  fetch('../data/content.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) syncDynamicBrandHeaders(d); })
+    .catch(() => {});
 
   function showAuthError(msg) {
     authError.textContent = msg;
     authError.classList.remove('hidden');
+  }
+
+  function updateUndoButtons() {
+    const canUndo = undoStack.length > 0;
+    undoBtn.disabled = !canUndo;
+    dockUndoBtn.disabled = !canUndo;
   }
 
   function updateStatusUi(state, text) {
@@ -1731,6 +1858,7 @@ h1,h2{
     saveStatus.textContent = text;
     discardBtn.classList.toggle('hidden', !hasUnsaved);
     saveDock.classList.toggle('hidden', !hasUnsaved);
+    updateUndoButtons();
   }
 
   function showSaveStatus(type, msg, autoClear = true) {
@@ -1738,33 +1866,179 @@ h1,h2{
     if (autoClear) {
       setTimeout(() => {
         if (saveStatus.textContent === msg) {
-          if (hasUnsaved) {
-            updateStatusUi('dirty', 'Есть несохранённые правки');
-          } else {
-            updateStatusUi('clean', 'Изменений нет');
-          }
+          updateStatusUi(hasUnsaved ? 'dirty' : 'clean', hasUnsaved ? 'Есть несохранённые правки' : 'Изменений нет');
         }
       }, 4500);
     }
   }
 
-  function markDirty() {
+  function scheduleLivePreviewSync() {
+    if (!livePreviewOpen || !siteData) return;
+    clearTimeout(livePreviewTimer);
+    livePreviewTimer = setTimeout(() => {
+      pushLivePreviewData();
+    }, 70);
+  }
+
+  function pushLivePreviewData() {
+    if (!livePreviewOpen || !livePreviewLoaded || !siteData || !liveIframe.contentWindow) return;
+    try {
+      liveIframe.contentWindow.postMessage(
+        {
+          type: 'rr-preview-update',
+          payload: siteData,
+          previewAssets: Object.fromEntries(localPreviewMap),
+        },
+        window.location.origin
+      );
+    } catch {}
+  }
+
+  function scrollLivePreviewToActiveTab() {
+    if (!livePreviewOpen || !livePreviewLoaded || !liveIframe.contentWindow) return;
+    const meta = ALL_TABS.find(t => t.id === activeTab);
+    if (!meta || !meta.siteSection) return;
+    try {
+      liveIframe.contentWindow.postMessage(
+        { type: 'rr-preview-scroll', sectionId: meta.siteSection },
+        window.location.origin
+      );
+    } catch {}
+  }
+
+  function commitUndoSnapshotNow() {
     if (!siteData) return;
+    const currentJson = JSON.stringify(siteData);
+    if (currentJson !== lastCommittedUndoJson) {
+      if (lastCommittedUndoJson) {
+        undoStack.push(lastCommittedUndoJson);
+        if (undoStack.length > 30) undoStack.shift();
+      }
+      lastCommittedUndoJson = currentJson;
+      updateUndoButtons();
+    }
+  }
+
+  function markDirty(immediateUndo = false) {
+    if (!siteData) return;
+    syncDynamicBrandHeaders(siteData);
     hasUnsaved = JSON.stringify(siteData) !== savedSnapshot;
     if (hasUnsaved) {
       updateStatusUi('dirty', 'Есть несохранённые правки');
     } else {
       updateStatusUi('clean', 'Изменений нет');
     }
+
+    clearTimeout(undoRecordTimer);
+    if (immediateUndo) {
+      commitUndoSnapshotNow();
+    } else {
+      undoRecordTimer = setTimeout(commitUndoSnapshotNow, 450);
+    }
+
+    scheduleLivePreviewSync();
   }
+
+  function undoLastStep() {
+    if (!undoStack.length) return;
+    const prevJson = undoStack.pop();
+    siteData = JSON.parse(prevJson);
+    lastCommittedUndoJson = prevJson;
+    syncDynamicBrandHeaders(siteData);
+    hasUnsaved = prevJson !== savedSnapshot;
+    updateStatusUi(hasUnsaved ? 'dirty' : 'clean', hasUnsaved ? 'Есть несохранённые правки' : 'Изменений нет');
+    renderTabs();
+    renderPanel(false);
+    pushLivePreviewData();
+  }
+
+  undoBtn.addEventListener('click', undoLastStep);
+  dockUndoBtn.addEventListener('click', undoLastStep);
+
+  // Live Preview Frame Sizing (Desktop 1200px scaled cleanly OR Mobile 390px)
+  function layoutLiveIframe() {
+    if (!livePreviewOpen) return;
+    const stageW = Math.max(300, livePaneStage.clientWidth - 24);
+    const stageH = Math.max(320, livePaneStage.clientHeight - 24);
+    if (livePreviewDevice === 'mobile') {
+      liveFrameBox.classList.add('is-mobile');
+      liveFrameBox.style.width = Math.min(390, stageW) + 'px';
+      liveFrameBox.style.height = stageH + 'px';
+      liveIframe.style.width = '100%';
+      liveIframe.style.height = '100%';
+      liveIframe.style.transform = 'none';
+    } else {
+      liveFrameBox.classList.remove('is-mobile');
+      const virtualW = 1220;
+      const scale = Math.min(1, stageW / virtualW);
+      liveFrameBox.style.width = Math.round(virtualW * scale) + 'px';
+      liveFrameBox.style.height = stageH + 'px';
+      liveIframe.style.width = virtualW + 'px';
+      liveIframe.style.height = Math.round(stageH / scale) + 'px';
+      liveIframe.style.transform = 'scale(' + scale + ')';
+    }
+  }
+
+  function setLivePreviewOpen(open) {
+    livePreviewOpen = Boolean(open);
+    workspaceEl.classList.toggle('is-split', livePreviewOpen);
+    livePane.classList.toggle('hidden', !livePreviewOpen);
+    liveToggleBtn.classList.toggle('is-active', livePreviewOpen);
+    liveToggleBtn.textContent = livePreviewOpen ? 'Скрыть сайт' : 'Предпросмотр сайта';
+
+    if (livePreviewOpen) {
+      if (!liveIframe.getAttribute('src')) {
+        livePreviewLoaded = false;
+        liveIframe.src = '../?preview=1';
+      }
+      requestAnimationFrame(() => {
+        layoutLiveIframe();
+        pushLivePreviewData();
+        scrollLivePreviewToActiveTab();
+      });
+    }
+  }
+
+  liveIframe.addEventListener('load', () => {
+    livePreviewLoaded = true;
+    pushLivePreviewData();
+    setTimeout(scrollLivePreviewToActiveTab, 120);
+  });
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (event.data && event.data.type === 'rr-preview-ready') {
+      livePreviewLoaded = true;
+      pushLivePreviewData();
+    }
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => layoutLiveIframe()).observe(livePaneStage);
+  }
+
+  liveToggleBtn.addEventListener('click', () => setLivePreviewOpen(!livePreviewOpen));
+  document.getElementById('preview-close-btn').addEventListener('click', () => setLivePreviewOpen(false));
+  document.getElementById('preview-scroll-btn').addEventListener('click', scrollLivePreviewToActiveTab);
+
+  document.getElementById('preview-mode-desktop').addEventListener('click', () => {
+    livePreviewDevice = 'desktop';
+    document.getElementById('preview-mode-desktop').classList.add('active');
+    document.getElementById('preview-mode-mobile').classList.remove('active');
+    layoutLiveIframe();
+  });
+  document.getElementById('preview-mode-mobile').addEventListener('click', () => {
+    livePreviewDevice = 'mobile';
+    document.getElementById('preview-mode-mobile').classList.add('active');
+    document.getElementById('preview-mode-desktop').classList.remove('active');
+    layoutLiveIframe();
+  });
 
   function sanitizePreviewUrl(url) {
     if (typeof url !== 'string') return '';
     const trimmed = url.trim();
     if (!trimmed) return '';
-    if (localPreviewMap.has(trimmed)) {
-      return localPreviewMap.get(trimmed);
-    }
+    if (localPreviewMap.has(trimmed)) return localPreviewMap.get(trimmed);
     const lower = trimmed.toLowerCase();
     if (lower.startsWith('javascript:') || lower.startsWith('data:') || lower.startsWith('vbscript:')) {
       return '';
@@ -1773,6 +2047,25 @@ h1,h2{
       return trimmed;
     }
     return '../' + trimmed;
+  }
+
+  function collectUploadedPhotos() {
+    if (!siteData) return [];
+    const seen = new Set();
+    const list = [];
+    const pushIfValid = (url, label) => {
+      const clean = String(url || '').trim();
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      list.push({ url: clean, label });
+    };
+    if (siteData.hero) pushIfValid(siteData.hero.photo, 'Первый экран');
+    if (siteData.about) pushIfValid(siteData.about.photo, 'О руководителе');
+    (siteData.gallery || []).forEach((g, i) => pushIfValid(g.image, g.title || ('Галерея #' + (i + 1))));
+    (siteData.customSections || []).forEach((sec, si) => {
+      (sec.photos || []).forEach((ph, pi) => pushIfValid(ph.image, ph.title || ('Раздел ' + (si + 1) + ', фото ' + (pi + 1))));
+    });
+    return list;
   }
 
   function utf8ToBase64(str) {
@@ -1831,7 +2124,7 @@ h1,h2{
     if (!res.ok) {
       let msg = data.message || ('Ошибка GitHub API (' + res.status + ')');
       if (res.status === 403 && /resource not accessible|personal access token/i.test(msg)) {
-        msg = 'У токена GitHub не хватает прав на изменение файлов. Откройте настройки токена в GitHub (Repository permissions) и выберите «Contents: Read and write».';
+        msg = 'У токена GitHub не хватает прав на изменение файлов. Откройте настройки токена (Repository permissions) и выберите «Contents: Read and write».';
       }
       const err = new Error(msg);
       err.status = res.status;
@@ -1853,18 +2146,14 @@ h1,h2{
       ghHelp.classList.remove('hidden');
       confirmWrap.classList.add('hidden');
       document.getElementById('auth-title').textContent = 'Вход через GitHub';
-      document.getElementById('auth-desc').textContent = 'Редактор работает напрямую с вашим репозиторием на GitHub Pages. Изменения сразу сохраняются в файл сайта.';
+      document.getElementById('auth-desc').textContent = 'Редактор работает напрямую с репозиторием сайта на GitHub Pages. Изменения сразу сохраняются на сайт.';
       document.getElementById('auth-password-label').textContent = 'Токен доступа GitHub (PAT)';
       passInput.placeholder = 'github_pat_... или ghp_...';
       passInput.autocomplete = 'off';
       document.getElementById('auth-submit-btn').textContent = 'Войти и открыть редактор';
 
       let savedCfg = null;
-      try {
-        savedCfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || 'null');
-      } catch {
-        savedCfg = null;
-      }
+      try { savedCfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || 'null'); } catch { savedCfg = null; }
       const detected = detectRepoFromLocation();
       document.getElementById('gh-repo').value = (savedCfg && savedCfg.repoSlug) || detected || '';
       document.getElementById('gh-branch').value = (savedCfg && savedCfg.branch) || 'main';
@@ -1875,14 +2164,14 @@ h1,h2{
       passInput.placeholder = '';
       if (needsSetup) {
         document.getElementById('auth-title').textContent = 'Первый вход: задайте пароль';
-        document.getElementById('auth-desc').textContent = 'Придумайте пароль для входа в редактор (минимум 6 символов). По нему вы сможете менять сайт в любое время.';
+        document.getElementById('auth-desc').textContent = 'Придумайте пароль для входа в редактор (минимум 6 символов). По нему вы сможете обновлять сайт в любое время.';
         document.getElementById('auth-password-label').textContent = 'Новый пароль';
         passInput.autocomplete = 'new-password';
         confirmWrap.classList.remove('hidden');
         document.getElementById('auth-submit-btn').textContent = 'Сохранить пароль и войти';
       } else {
         document.getElementById('auth-title').textContent = 'Вход в редактор';
-        document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты, цены, фотографии и реквизиты на сайте.';
+        document.getElementById('auth-desc').textContent = 'Введите пароль, чтобы редактировать тексты, цены, фотографии и контакты на сайте.';
         document.getElementById('auth-password-label').textContent = 'Пароль';
         passInput.autocomplete = 'current-password';
         confirmWrap.classList.add('hidden');
@@ -1906,9 +2195,7 @@ h1,h2{
             return;
           }
         }
-      } catch {
-        // Fallback to GitHub Pages mode
-      }
+      } catch {}
     }
 
     backendMode = 'github';
@@ -1965,24 +2252,17 @@ h1,h2{
 
         try {
           localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repoSlug: ghRepoSlug, branch: ghBranch }));
-          if (document.getElementById('gh-remember').checked) {
-            localStorage.setItem(GH_TOKEN_KEY, authToken);
-          } else {
-            localStorage.removeItem(GH_TOKEN_KEY);
-          }
+          if (document.getElementById('gh-remember').checked) localStorage.setItem(GH_TOKEN_KEY, authToken);
+          else localStorage.removeItem(GH_TOKEN_KEY);
         } catch {}
 
         document.getElementById('auth-password').value = '';
         await openEditor();
       } catch (err) {
         authToken = null;
-        if (err.status === 401) {
-          showAuthError('Неверный или просроченный токен GitHub.');
-        } else if (err.status === 404) {
-          showAuthError('Репозиторий не найден или у токена нет доступа к нему.');
-        } else {
-          showAuthError(err.message || 'Не удалось подключиться к GitHub.');
-        }
+        if (err.status === 401) showAuthError('Неверный или просроченный токен GitHub.');
+        else if (err.status === 404) showAuthError('Репозиторий не найден или у токена нет доступа к нему.');
+        else showAuthError(err.message || 'Не удалось подключиться к GitHub.');
       } finally {
         btn.disabled = false;
       }
@@ -2043,10 +2323,13 @@ h1,h2{
     }
 
     savedSnapshot = JSON.stringify(siteData);
+    lastCommittedUndoJson = savedSnapshot;
+    undoStack.length = 0;
     hasUnsaved = false;
     collapsedCards.clear();
     collapsedPreviews.clear();
     pendingDeleteIds.clear();
+    syncDynamicBrandHeaders(siteData);
     updateStatusUi('clean', 'Изменений нет');
     authScreen.classList.add('hidden');
     editorScreen.classList.remove('hidden');
@@ -2058,14 +2341,18 @@ h1,h2{
   function discardUnsavedChanges() {
     if (!savedSnapshot || !hasUnsaved) return;
     siteData = JSON.parse(savedSnapshot);
+    lastCommittedUndoJson = savedSnapshot;
+    undoStack.length = 0;
     hasUnsaved = false;
     pendingDeleteIds.clear();
+    syncDynamicBrandHeaders(siteData);
     updateStatusUi('ok', 'Правки отменены');
     setTimeout(() => {
       if (!hasUnsaved) updateStatusUi('clean', 'Изменений нет');
     }, 2600);
     renderTabs();
     renderPanel(true);
+    pushLivePreviewData();
   }
 
   discardBtn.addEventListener('click', discardUnsavedChanges);
@@ -2073,9 +2360,12 @@ h1,h2{
 
   document.getElementById('logout-btn').addEventListener('click', () => {
     closeTour(false);
+    setLivePreviewOpen(false);
     authToken = null;
     siteData = null;
     savedSnapshot = '';
+    lastCommittedUndoJson = '';
+    undoStack.length = 0;
     hasUnsaved = false;
     githubFileSha = '';
     collapsedCards.clear();
@@ -2091,9 +2381,97 @@ h1,h2{
     configureAuthUiForMode();
   });
 
+  function switchTab(tabId, animate = true) {
+    activeTab = tabId;
+    pendingDeleteIds.clear();
+    renderTabs();
+    renderPanel(animate);
+    scrollLivePreviewToActiveTab();
+  }
+
   function renderTabs() {
-    const nav = document.getElementById('tabs');
+    const nav = document.getElementById('sidebar');
     nav.textContent = '';
+
+    // Quick Search box
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'sidebar-search';
+    const inputBox = document.createElement('div');
+    inputBox.className = 'search-input-wrap';
+    const searchInp = document.createElement('input');
+    searchInp.type = 'search';
+    searchInp.className = 'search-input';
+    searchInp.id = 'sidebar-search-input';
+    searchInp.placeholder = 'Найти поле: цена, почта, фото…';
+    searchInp.value = searchQuery;
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'search-clear' + (searchQuery ? '' : ' hidden');
+    clearBtn.textContent = '✕';
+    clearBtn.setAttribute('aria-label', 'Очистить поиск');
+
+    const resultsBox = document.createElement('div');
+    resultsBox.className = 'search-results' + (searchQuery.trim() ? '' : ' hidden');
+
+    function populateSearchResults() {
+      const q = searchQuery.trim().toLowerCase();
+      resultsBox.textContent = '';
+      clearBtn.classList.toggle('hidden', !q);
+      resultsBox.classList.toggle('hidden', !q);
+      if (!q) return;
+
+      const terms = q.split(/\s+/).filter(Boolean);
+      const hits = SEARCH_INDEX.filter(item => {
+        const hay = (item.title + ' ' + item.keys).toLowerCase();
+        return terms.every(t => hay.includes(t));
+      }).slice(0, 6);
+
+      if (!hits.length) {
+        const empty = document.createElement('div');
+        empty.className = 'search-empty';
+        empty.textContent = 'Ничего не найдено';
+        resultsBox.appendChild(empty);
+        return;
+      }
+
+      hits.forEach(hit => {
+        const tabMeta = ALL_TABS.find(t => t.id === hit.tab);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-hit';
+        const st = document.createElement('strong');
+        st.textContent = hit.title;
+        const sp = document.createElement('span');
+        sp.textContent = tabMeta ? (tabMeta.num + '. ' + tabMeta.label) : '';
+        btn.appendChild(st);
+        btn.appendChild(sp);
+        btn.addEventListener('click', () => {
+          searchQuery = '';
+          switchTab(hit.tab, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        resultsBox.appendChild(btn);
+      });
+    }
+
+    searchInp.addEventListener('input', () => {
+      searchQuery = searchInp.value;
+      populateSearchResults();
+    });
+    clearBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInp.value = '';
+      populateSearchResults();
+      searchInp.focus();
+    });
+
+    inputBox.appendChild(searchInp);
+    inputBox.appendChild(clearBtn);
+    searchWrap.appendChild(inputBox);
+    searchWrap.appendChild(resultsBox);
+    nav.appendChild(searchWrap);
+    populateSearchResults();
 
     TAB_GROUPS.forEach(group => {
       const groupEl = document.createElement('div');
@@ -2128,12 +2506,7 @@ h1,h2{
           btn.appendChild(cnt);
         }
 
-        btn.addEventListener('click', () => {
-          activeTab = tab.id;
-          pendingDeleteIds.clear();
-          renderTabs();
-          renderPanel(true);
-        });
+        btn.addEventListener('click', () => switchTab(tab.id, true));
         groupEl.appendChild(btn);
       });
 
@@ -2144,13 +2517,13 @@ h1,h2{
     foot.className = 'sidebar-foot';
     const tip = document.createElement('p');
     tip.className = 'sidebar-tip';
-    tip.textContent = 'Все правки остаются в черновике, пока вы не нажмёте «Сохранить изменения» (или Ctrl+S).';
+    tip.textContent = 'Все правки сохраняются в черновике до нажатия «Сохранить» (Ctrl+S). Отмена шага — Ctrl+Z.';
     foot.appendChild(tip);
     nav.appendChild(foot);
 
     const activeMeta = ALL_TABS.find(t => t.id === activeTab);
     if (activeMeta) {
-      topbarCrumb.textContent = 'Разделы / ' + activeMeta.num + '. ' + activeMeta.label;
+      topbarCrumb.textContent = activeMeta.num + '. ' + activeMeta.label;
     }
   }
 
@@ -2171,9 +2544,9 @@ h1,h2{
     return sec;
   }
 
-  function createPreviewShell(previewKey, captionText, idAttr, compact = false) {
+  function createPreviewShell(previewKey, captionText, idAttr) {
     const box = document.createElement('div');
-    box.className = 'preview-box' + (compact ? ' is-compact' : '') + (collapsedPreviews.has(previewKey) ? ' is-collapsed' : '');
+    box.className = 'preview-box' + (collapsedPreviews.has(previewKey) ? ' is-collapsed' : '');
     if (idAttr) box.id = idAttr;
 
     const top = document.createElement('div');
@@ -2185,16 +2558,16 @@ h1,h2{
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'preview-toggle-btn';
-    toggle.textContent = collapsedPreviews.has(previewKey) ? 'Показать превью' : 'Скрыть превью';
+    toggle.textContent = collapsedPreviews.has(previewKey) ? 'Показать блок' : 'Скрыть блок';
     toggle.addEventListener('click', () => {
       if (collapsedPreviews.has(previewKey)) {
         collapsedPreviews.delete(previewKey);
         box.classList.remove('is-collapsed');
-        toggle.textContent = 'Скрыть превью';
+        toggle.textContent = 'Скрыть блок';
       } else {
         collapsedPreviews.add(previewKey);
         box.classList.add('is-collapsed');
-        toggle.textContent = 'Показать превью';
+        toggle.textContent = 'Показать блок';
       }
     });
 
@@ -2239,7 +2612,7 @@ h1,h2{
     wrap.appendChild(label);
     input.addEventListener('input', () => {
       onChange(input.value);
-      markDirty();
+      markDirty(false);
     });
     wrap.appendChild(input);
 
@@ -2258,7 +2631,7 @@ h1,h2{
             const len = input.value.length;
             counter.textContent = opts.maxSuggest ? (len + ' / ~' + opts.maxSuggest) : (len + ' симв.');
           }
-          markDirty();
+          markDirty(true);
         });
         presetRow.appendChild(pb);
       });
@@ -2294,7 +2667,7 @@ h1,h2{
       const [item] = list.splice(idx, 1);
       list.splice(idx - 1, 0, item);
       pendingDeleteIds.clear();
-      markDirty();
+      markDirty(true);
       if (onAfterChange) onAfterChange();
       else renderPanel();
     });
@@ -2310,7 +2683,7 @@ h1,h2{
       const [item] = list.splice(idx, 1);
       list.splice(idx + 1, 0, item);
       pendingDeleteIds.clear();
-      markDirty();
+      markDirty(true);
       if (onAfterChange) onAfterChange();
       else renderPanel();
     });
@@ -2363,7 +2736,7 @@ h1,h2{
     const img = await new Promise((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error('Файл не похож на корректное изображение JPG, PNG или WEBP'));
+      el.onerror = () => reject(new Error('Файл не похож на изображение JPG, PNG или WEBP'));
       el.src = rawDataUrl;
     });
 
@@ -2383,9 +2756,7 @@ h1,h2{
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return { dataUrl: rawDataUrl, width: w, height: h, compressed: false };
-    }
+    if (!ctx) return { dataUrl: rawDataUrl, width: w, height: h, compressed: false };
     ctx.drawImage(img, 0, 0, targetW, targetH);
 
     const preferPng = file.type === 'image/png' && file.size <= 1.2 * 1024 * 1024;
@@ -2427,12 +2798,45 @@ h1,h2{
     uploadBtn.type = 'button';
     uploadBtn.className = 'btn btn-secondary btn-sm';
 
+    const reuseBtn = document.createElement('button');
+    reuseBtn.type = 'button';
+    reuseBtn.className = 'btn btn-secondary btn-sm';
+    reuseBtn.textContent = 'Из загруженных';
+
     const clearBtn = document.createElement('button');
     clearBtn.type = 'button';
     clearBtn.className = 'btn btn-danger';
-    clearBtn.textContent = 'Вернуть заглушку';
+    clearBtn.textContent = 'Убрать фото';
+
+    const reuseGrid = document.createElement('div');
+    reuseGrid.className = 'photo-reuse-grid hidden';
+
+    function refreshReuseList() {
+      const pool = collectUploadedPhotos().filter(p => p.url !== currentUrl);
+      reuseBtn.classList.toggle('hidden', pool.length === 0);
+      reuseGrid.textContent = '';
+      pool.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'photo-reuse-item';
+        b.title = item.label;
+        const img = document.createElement('img');
+        img.src = sanitizePreviewUrl(item.url);
+        img.alt = item.label;
+        b.appendChild(img);
+        b.addEventListener('click', () => {
+          currentUrl = item.url;
+          onChange(item.url);
+          markDirty(true);
+          updateThumbAndMeta(item.url, 'Выбрано из библиотеки');
+          reuseGrid.classList.add('hidden');
+        });
+        reuseGrid.appendChild(b);
+      });
+    }
 
     function updateThumbAndMeta(url, extraNote = '') {
+      currentUrl = url;
       thumb.textContent = '';
       const previewSrc = sanitizePreviewUrl(url);
       if (previewSrc) {
@@ -2443,16 +2847,21 @@ h1,h2{
         uploadBtn.textContent = 'Заменить фото';
         clearBtn.classList.remove('hidden');
         const shortPath = url.length > 44 ? '…' + url.slice(-36) : url;
-        meta.textContent = (extraNote ? extraNote + ' · ' : '') + 'Загружено фото (' + shortPath + ').';
+        meta.textContent = (extraNote ? extraNote + ' · ' : '') + 'Файл: ' + shortPath;
       } else {
-        thumb.textContent = 'Без фото (заглушка)';
+        thumb.textContent = 'Без фото';
         uploadBtn.textContent = 'Загрузить фото';
         clearBtn.classList.add('hidden');
-        meta.textContent = (orientHint ? orientHint + ' ' : '') + 'Перетащите фото сюда или выберите файл. Большие снимки сожмутся автоматически.';
+        meta.textContent = (orientHint ? orientHint + ' ' : '') + 'Перетащите фото сюда или выберите файл — большие снимки сожмутся автоматически.';
       }
+      refreshReuseList();
     }
 
     updateThumbAndMeta(currentUrl);
+
+    reuseBtn.addEventListener('click', () => {
+      reuseGrid.classList.toggle('hidden');
+    });
 
     async function handleSelectedFile(file) {
       if (!file) return;
@@ -2461,7 +2870,7 @@ h1,h2{
         return;
       }
       uploadBtn.disabled = true;
-      uploadBtn.textContent = 'Обработка и загрузка…';
+      uploadBtn.textContent = 'Загрузка…';
       try {
         const processed = await optimizeImageFile(file);
         const dataUrl = processed.dataUrl;
@@ -2469,9 +2878,7 @@ h1,h2{
 
         if (backendMode === 'github') {
           const match = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
-          if (!match) {
-            throw new Error('Поддерживаются только изображения JPG, PNG или WEBP');
-          }
+          if (!match) throw new Error('Поддерживаются только изображения JPG, PNG или WEBP');
           const mime = match[1];
           const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
           const uid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(16).slice(2));
@@ -2497,15 +2904,13 @@ h1,h2{
             body: JSON.stringify({ dataUrl }),
           });
           const result = await res.json();
-          if (!res.ok || !result.url) {
-            throw new Error(result.error || 'Ошибка загрузки');
-          }
+          if (!res.ok || !result.url) throw new Error(result.error || 'Ошибка загрузки');
           uploadedUrl = result.url;
         }
 
-        updateThumbAndMeta(uploadedUrl, processed.width + '×' + processed.height + (processed.compressed ? ', оптимизировано' : ''));
-        markDirty();
         onChange(uploadedUrl);
+        updateThumbAndMeta(uploadedUrl, processed.width + '×' + processed.height + (processed.compressed ? ', оптимизировано' : ''));
+        markDirty(true);
       } catch (err) {
         showSaveStatus('err', err.message || 'Не удалось загрузить фото');
         updateThumbAndMeta(currentUrl);
@@ -2517,9 +2922,9 @@ h1,h2{
 
     uploadBtn.addEventListener('click', () => fileInput.click());
     clearBtn.addEventListener('click', () => {
-      updateThumbAndMeta('');
-      markDirty();
       onChange('');
+      updateThumbAndMeta('');
+      markDirty(true);
     });
     fileInput.addEventListener('change', () => {
       const file = fileInput.files && fileInput.files[0];
@@ -2540,9 +2945,11 @@ h1,h2{
 
     controls.appendChild(fileInput);
     controls.appendChild(uploadBtn);
+    controls.appendChild(reuseBtn);
     controls.appendChild(clearBtn);
     right.appendChild(controls);
     right.appendChild(meta);
+    right.appendChild(reuseGrid);
     box.appendChild(thumb);
     box.appendChild(right);
     wrap.appendChild(box);
@@ -2698,7 +3105,7 @@ h1,h2{
     const headerText = document.createElement('div');
     headerText.className = 'panel-header-text';
     const eyebrow = document.createElement('span');
-    eyebrow.className = 'panel-eyebrow num';
+    eyebrow.className = 'panel-eyebrow';
     eyebrow.textContent = 'Раздел ' + activeMeta.num + ' из 10';
     const h2 = document.createElement('h2');
     const desc = document.createElement('p');
@@ -2713,7 +3120,7 @@ h1,h2{
     const helpThisTabBtn = document.createElement('button');
     helpThisTabBtn.type = 'button';
     helpThisTabBtn.className = 'btn btn-secondary btn-sm';
-    helpThisTabBtn.textContent = 'Как устроен раздел?';
+    helpThisTabBtn.textContent = 'Подсказка по разделу';
     helpThisTabBtn.addEventListener('click', () => startTourAtTab(activeTab));
     headerActions.appendChild(helpThisTabBtn);
 
@@ -2723,15 +3130,157 @@ h1,h2{
     const fields = document.createElement('div');
     fields.className = 'fields';
 
+    // 00. OVERVIEW DASHBOARD
+    if (activeTab === 'overview') {
+      h2.textContent = 'Обзор и готовность сайта';
+      desc.textContent = 'Быстрая проверка наполнения, частые сценарии редактирования и живой просмотр сайта для ПК и смартфона.';
+
+      const brand = siteData.brand || {};
+      const hero = siteData.hero || {};
+      const about = siteData.about || {};
+      const gallery = Array.isArray(siteData.gallery) ? siteData.gallery : [];
+      const reviews = Array.isArray(siteData.reviews) ? siteData.reviews : [];
+      const contacts = siteData.contactsSection || {};
+      const legal = siteData.legal || {};
+
+      const heroHasPhoto = Boolean(String(hero.photo || '').trim());
+      const aboutHasPhoto = Boolean(String(about.photo || '').trim());
+      const galLoaded = gallery.filter(g => Boolean(String(g.image || '').trim())).length;
+      const totalPhotoSlots = 2 + gallery.length;
+      const filledPhotoSlots = (heroHasPhoto ? 1 : 0) + (aboutHasPhoto ? 1 : 0) + galLoaded;
+      const templateReviews = reviews.filter(r => /здесь размещается/i.test(r.text || '')).length;
+      const hasBasicContacts = Boolean(String(brand.name || '').trim() && String(brand.phone || '').trim() && String(brand.address || '').trim());
+      const hasEmailJs = Boolean(String(contacts.emailjsServiceId || '').trim() && String(contacts.emailjsTemplateId || '').trim() && String(contacts.emailjsPublicKey || '').trim());
+      const hasLegal = Boolean(String(legal.email || '').trim() && String(legal.operator || '').trim());
+
+      const subStatus = makeSubsection('Состояние разделов сайта', 'Нажмите «Открыть» справа от любого пункта, чтобы сразу перейти к редактированию.');
+      const table = document.createElement('div');
+      table.className = 'checklist-table';
+
+      [
+        {
+          title: 'Шапка, телефон и главный заголовок',
+          meta: (brand.name || 'Без названия') + ' · ' + (brand.phone || 'Телефон не указан'),
+          ok: hasBasicContacts && Boolean(String(hero.title || '').trim()),
+          statusText: hasBasicContacts ? 'Заполнено' : 'Проверьте поля',
+          tab: 'hero',
+        },
+        {
+          title: 'Фотографии на сайте',
+          meta: 'Загружено ' + filledPhotoSlots + ' из ' + totalPhotoSlots + ' (портреты и галерея)',
+          ok: filledPhotoSlots === totalPhotoSlots && totalPhotoSlots > 0,
+          statusText: filledPhotoSlots === 0 ? 'Стоят заглушки' : (filledPhotoSlots < totalPhotoSlots ? 'Частично загружены' : 'Все загружены'),
+          tab: galLoaded < gallery.length ? 'gallery' : 'hero',
+        },
+        {
+          title: 'Отзывы клиентов',
+          meta: templateReviews > 0 ? ('Осталось заготовок: ' + templateReviews + ' из ' + reviews.length) : ('Опубликовано отзывов: ' + reviews.length),
+          ok: reviews.length > 0 && templateReviews === 0,
+          statusText: templateReviews > 0 ? 'Есть шаблоны' : (reviews.length ? 'Готово' : 'Пусто'),
+          tab: 'reviews',
+        },
+        {
+          title: 'Почта, форма заявок и политика',
+          meta: (legal.email || 'Email не указан') + ' · ' + (hasEmailJs ? 'EmailJS подключён' : 'EmailJS не настроен'),
+          ok: hasEmailJs && hasLegal,
+          statusText: (hasEmailJs && hasLegal) ? 'Настроено' : 'Нужна настройка',
+          tab: 'contacts',
+        },
+      ].forEach(row => {
+        const el = document.createElement('div');
+        el.className = 'check-row';
+        const main = document.createElement('div');
+        main.className = 'check-row-main';
+        const t = document.createElement('span');
+        t.className = 'check-row-title';
+        t.textContent = row.title;
+        const m = document.createElement('span');
+        m.className = 'check-row-meta num';
+        m.textContent = row.meta;
+        main.appendChild(t);
+        main.appendChild(m);
+
+        const right = document.createElement('div');
+        right.className = 'check-row-right';
+        const st = document.createElement('span');
+        st.className = 'status-label ' + (row.ok ? 'ok' : 'warn');
+        st.textContent = row.statusText;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-secondary btn-sm';
+        btn.textContent = 'Открыть';
+        btn.addEventListener('click', () => switchTab(row.tab, true));
+        right.appendChild(st);
+        right.appendChild(btn);
+
+        el.appendChild(main);
+        el.appendChild(right);
+        table.appendChild(el);
+      });
+      subStatus.appendChild(table);
+      fields.appendChild(subStatus);
+
+      const subQuick = makeSubsection('Частые задачи', 'Выберите действие — редактор сразу откроет нужный экран.');
+      const qGrid = document.createElement('div');
+      qGrid.className = 'quick-actions-grid';
+
+      [
+        {
+          title: 'Посмотреть живой сайт (ПК / Телефон)',
+          desc: 'Открывает сайт рядом с редактором — все правки видны сразу до сохранения.',
+          action: () => setLivePreviewOpen(true),
+        },
+        {
+          title: 'Обновить услуги и цены',
+          desc: 'Поменять стоимость в карточках, порядок услуг и описание форматов.',
+          action: () => switchTab('services', true),
+        },
+        {
+          title: 'Загрузить фотографии',
+          desc: 'Перетащить фото с компьютера или телефона — размер сожмётся автоматически.',
+          action: () => switchTab('gallery', true),
+        },
+        {
+          title: 'Добавить новый раздел на сайт',
+          desc: 'Создать текстовое объявление, таблицу тарифов или подборку дипломов.',
+          action: () => switchTab('custom', true),
+        },
+        {
+          title: 'Изменить телефон, почту или соцсети',
+          desc: 'Обновить контакты, форму обратной связи и реквизиты компании.',
+          action: () => switchTab('contacts', true),
+        },
+        {
+          title: 'Скачать резервную копию (.json)',
+          desc: 'Сохранить все текущие тексты и ссылки на компьютер перед крупными правками.',
+          action: () => downloadBackupJson(),
+        },
+      ].forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quick-action-btn';
+        const st = document.createElement('strong');
+        st.textContent = item.title;
+        const sp = document.createElement('span');
+        sp.textContent = item.desc;
+        b.appendChild(st);
+        b.appendChild(sp);
+        b.addEventListener('click', item.action);
+        qGrid.appendChild(b);
+      });
+      subQuick.appendChild(qGrid);
+      fields.appendChild(subQuick);
+    }
+
     // 01. HERO & HEADER
     if (activeTab === 'hero') {
       h2.textContent = 'Первый экран и шапка сайта';
-      desc.textContent = 'Название студии, телефон в шапке, главный заголовок с выделенным словом, кнопка записи и портрет руководителя.';
+      desc.textContent = 'Название бренда, телефон в шапке, главный заголовок с выделенным словом, кнопка и портрет.';
       siteData.brand = siteData.brand || {};
       siteData.hero = siteData.hero || {};
       siteData.contactsSection = siteData.contactsSection || {};
 
-      const { box: preview, stage } = createPreviewShell('hero', 'Предварительный просмотр первого экрана', 'preview-hero');
+      const { box: preview, stage } = createPreviewShell('hero', 'Мини-превью первого экрана', 'preview-hero');
 
       const pBar = document.createElement('div');
       pBar.className = 'preview-hero-bar';
@@ -2786,18 +3335,18 @@ h1,h2{
       accentWarn.appendChild(accentFixBtn);
 
       function refreshHeroPreview() {
-        pBrand.textContent = siteData.brand.name || 'РАЗВИТИЕ РЯДОМ';
+        pBrand.textContent = siteData.brand.name || 'НАЗВАНИЕ САЙТА';
         pPhone.textContent = (siteData.brand.phone || '') + (siteData.brand.address ? ' · ' + siteData.brand.address : '');
         pKicker.textContent = siteData.hero.kicker || '';
         pSub.textContent = siteData.hero.subtitle || '';
-        pBtn.textContent = siteData.hero.button || 'Подобрать занятия';
+        pBtn.textContent = siteData.hero.button || 'Связаться';
         pName.textContent = siteData.hero.personName || '';
         pRole.textContent = siteData.hero.personRole || '';
-        setPhotoPreviewInto(pPhotoFrame, siteData.hero.photo, 'Заглушка портрета');
+        setPhotoPreviewInto(pPhotoFrame, siteData.hero.photo, 'Заглушка фото');
         const matched = renderHighlightedSerif(pTitle, siteData.hero.title, siteData.hero.accentWord);
         const hasAccent = Boolean(String(siteData.hero.accentWord || '').trim());
         if (hasAccent && !matched) {
-          accentWarnText.textContent = 'Слово «' + siteData.hero.accentWord + '» не найдено в заголовке — курсив не применится.';
+          accentWarnText.textContent = 'Слово «' + siteData.hero.accentWord + '» не найдено в заголовке — выделение курсивом не применится.';
           accentWarn.classList.remove('hidden');
         } else {
           accentWarn.classList.add('hidden');
@@ -2808,7 +3357,7 @@ h1,h2{
         const words = String(siteData.hero.title || '').trim().split(/\s+/).filter(Boolean);
         if (!words.length) return;
         siteData.hero.accentWord = words[words.length - 1];
-        markDirty();
+        markDirty(true);
         renderPanel();
       });
 
@@ -2817,18 +3366,18 @@ h1,h2{
       stage.appendChild(accentWarn);
       fields.appendChild(preview);
 
-      const subBrand = makeSubsection('Шапка и общие контакты', 'Показывается в самом верху страницы и автоматически дублируется в контактах.');
+      const subBrand = makeSubsection('Шапка и основные контакты', 'Отображаются вверху страницы и автоматически дублируются в блоке контактов.');
       subBrand.appendChild(makeRow(
-        makeField('Название студии в шапке', siteData.brand.name, v => { siteData.brand.name = v; refreshHeroPreview(); }),
+        makeField('Название компании / бренда в шапке', siteData.brand.name, v => { siteData.brand.name = v; refreshHeroPreview(); }),
         makeField('Телефон на сайте', siteData.brand.phone, v => {
           siteData.brand.phone = v;
           const cleanDigits = v.replace(/[^\d+]/g, '');
           if (cleanDigits) siteData.brand.phoneHref = 'tel:' + cleanDigits;
           refreshHeroPreview();
-        }, { hint: 'Кнопка звонка сформируется автоматически' })
+        }, { hint: 'Ссылка для звонка с мобильного создаётся автоматически' })
       ));
       subBrand.appendChild(makeRow(
-        makeField('Адрес студии', siteData.brand.address, v => {
+        makeField('Адрес', siteData.brand.address, v => {
           siteData.brand.address = v;
           siteData.contactsSection.mapAddress = v;
           refreshHeroPreview();
@@ -2837,22 +3386,22 @@ h1,h2{
       ));
       fields.appendChild(subBrand);
 
-      const subText = makeSubsection('Главный заголовок и кнопка', 'Первое сообщение, которое видят родители при открытии сайта.');
+      const subText = makeSubsection('Главный заголовок и кнопка', 'Первое сообщение, которое видят посетители при открытии страницы.');
       subText.appendChild(makeRow(
         makeField('Строка над заголовком', siteData.hero.kicker, v => { siteData.hero.kicker = v; refreshHeroPreview(); }),
-        makeField('Выделенное слово (курсивом и цветом)', siteData.hero.accentWord, v => { siteData.hero.accentWord = v; refreshHeroPreview(); }, { hint: 'Должно точно повторять слово из заголовка ниже' })
+        makeField('Выделенное слово (курсивом)', siteData.hero.accentWord, v => { siteData.hero.accentWord = v; refreshHeroPreview(); }, { hint: 'Должно точно совпадать со словом из заголовка ниже' })
       ));
       subText.appendChild(makeField('Главный заголовок', siteData.hero.title, v => { siteData.hero.title = v; refreshHeroPreview(); }, { maxSuggest: 70 }));
       subText.appendChild(makeField('Подзаголовок под заголовком', siteData.hero.subtitle, v => { siteData.hero.subtitle = v; refreshHeroPreview(); }, { multiline: true, maxSuggest: 180 }));
       subText.appendChild(makeField('Текст главной кнопки', siteData.hero.button, v => { siteData.hero.button = v; refreshHeroPreview(); }));
       fields.appendChild(subText);
 
-      const subPhoto = makeSubsection('Портрет на первом экране', 'Если фото ещё не загружено, на сайте показывается аккуратная карточка с вашими именем и специализацией.');
+      const subPhoto = makeSubsection('Изображение на первом экране', 'Если фото не загружено, сайт показывает аккуратную карточку с именем и специализацией.');
       subPhoto.appendChild(makeRow(
-        makeField('Подпись под фото (ФИО)', siteData.hero.personName, v => { siteData.hero.personName = v; refreshHeroPreview(); }),
-        makeField('Должность / специализация', siteData.hero.personRole, v => { siteData.hero.personRole = v; refreshHeroPreview(); })
+        makeField('Имя / название на карточке', siteData.hero.personName, v => { siteData.hero.personName = v; refreshHeroPreview(); }),
+        makeField('Роль / специализация', siteData.hero.personRole, v => { siteData.hero.personRole = v; refreshHeroPreview(); })
       ));
-      subPhoto.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; refreshHeroPreview(); }, 'Рекомендуется вертикальный или квадратный портрет.'));
+      subPhoto.appendChild(makePhotoControl('Фотография на первом экране', siteData.hero.photo, v => { siteData.hero.photo = v; refreshHeroPreview(); }, 'Рекомендуется портрет или квадратное фото.'));
       fields.appendChild(subPhoto);
 
       refreshHeroPreview();
@@ -2860,11 +3409,11 @@ h1,h2{
 
     // 02. STATS
     if (activeTab === 'stats') {
-      h2.textContent = 'Опыт в цифрах';
+      h2.textContent = 'Показатели в цифрах';
       desc.textContent = 'Три ключевых показателя сразу под первым экраном — формируют первое доверие.';
       siteData.stats = siteData.stats || {};
 
-      const { box: preview, stage } = createPreviewShell('stats', 'Предварительный просмотр строки цифр', 'preview-stats');
+      const { box: preview, stage } = createPreviewShell('stats', 'Мини-превью показателей', 'preview-stats');
       const pGrid = document.createElement('div');
       pGrid.className = 'preview-stats-grid';
       const statCells = [1, 2, 3].map(() => {
@@ -2892,7 +3441,7 @@ h1,h2{
       [1, 2, 3].forEach(idx => {
         const sub = makeSubsection('Показатель ' + idx);
         sub.appendChild(makeRow(
-          makeField('Цифра ' + idx, siteData.stats['stat' + idx + '_num'], v => { siteData.stats['stat' + idx + '_num'] = v; refreshStatsPreview(); }, { placeholder: 'Например: 17+' }),
+          makeField('Цифра ' + idx, siteData.stats['stat' + idx + '_num'], v => { siteData.stats['stat' + idx + '_num'] = v; refreshStatsPreview(); }, { placeholder: 'Например: 10+' }),
           makeField('Подпись ' + idx, siteData.stats['stat' + idx + '_text'], v => { siteData.stats['stat' + idx + '_text'] = v; refreshStatsPreview(); })
         ));
         fields.appendChild(sub);
@@ -2903,15 +3452,15 @@ h1,h2{
 
     // 03. SERVICES
     if (activeTab === 'services') {
-      h2.textContent = 'Направления работы';
-      desc.textContent = 'Карточки услуг: меняйте порядок стрелками ↑↓, дублируйте или добавляйте цену «от … ₽» и график прямо в карточку.';
+      h2.textContent = 'Услуги и направления';
+      desc.textContent = 'Карточки услуг: меняйте порядок стрелками ↑↓, дублируйте, добавляйте цену и график прямо в карточку.';
       siteData.servicesSection = siteData.servicesSection || {};
       siteData.services = Array.isArray(siteData.services) ? siteData.services : [];
 
       const cardKeys = siteData.services.map((_, i) => 'srv_' + i);
       appendBatchCollapseButtons(headerActions, cardKeys);
 
-      const { box: preview, stage } = createPreviewShell('services', 'Предварительный просмотр раздела «Направления»', 'preview-services');
+      const { box: preview, stage } = createPreviewShell('services', 'Мини-превью раздела услуг', 'preview-services');
       const pKicker = document.createElement('span');
       pKicker.className = 'preview-kicker';
       const pTitle = document.createElement('h4');
@@ -2928,43 +3477,35 @@ h1,h2{
 
       function refreshServicesPreview() {
         pKicker.textContent = siteData.servicesSection.kicker || '';
-        pTitle.textContent = siteData.servicesSection.title || 'Направления работы';
+        pTitle.textContent = siteData.servicesSection.title || 'Услуги и направления';
         pSub.textContent = siteData.servicesSection.subtitle || '';
         pCards.textContent = '';
         if (!siteData.services.length) {
           const emptyP = document.createElement('p');
           emptyP.className = 'preview-sub';
-          emptyP.textContent = 'Карточек направлений пока нет — добавьте первую ниже.';
+          emptyP.textContent = 'Карточек пока нет — добавьте первую ниже.';
           pCards.appendChild(emptyP);
           return;
         }
         siteData.services.forEach((srv, idx) => {
-          const iconChar = srv.icon === 'chat' ? '💬' : srv.icon === 'heart' ? '♡' : '↗';
+          const iconChar = srv.icon === 'chat' ? 'Диалог' : srv.icon === 'heart' ? 'Поддержка' : 'Развитие';
           const card = document.createElement('div');
           card.className = 'preview-mini-card';
           const ic = document.createElement('span');
           ic.className = 'preview-mini-icon';
-          ic.textContent = iconChar;
+          ic.textContent = String(idx + 1).padStart(2, '0') + ' · ' + iconChar;
           const h5 = document.createElement('h5');
-          h5.textContent = srv.title || ('Направление ' + (idx + 1));
+          h5.textContent = srv.title || ('Услуга ' + (idx + 1));
           const p = document.createElement('p');
           p.textContent = srv.description || '';
           card.appendChild(ic);
           card.appendChild(h5);
           card.appendChild(p);
-          if (srv.price || srv.schedule) {
+          const metaParts = [srv.price, srv.schedule].filter(Boolean);
+          if (metaParts.length) {
             const metaRow = document.createElement('div');
             metaRow.className = 'preview-mini-meta';
-            if (srv.price) {
-              const s = document.createElement('span');
-              s.textContent = srv.price;
-              metaRow.appendChild(s);
-            }
-            if (srv.schedule) {
-              const s = document.createElement('span');
-              s.textContent = srv.schedule;
-              metaRow.appendChild(s);
-            }
+            metaRow.textContent = metaParts.join(' · ');
             card.appendChild(metaRow);
           }
           if (srv.link_text) {
@@ -2985,13 +3526,13 @@ h1,h2{
       subHead.appendChild(makeField('Пояснение рядом с заголовком', siteData.servicesSection.subtitle, v => { siteData.servicesSection.subtitle = v; refreshServicesPreview(); }, { multiline: true }));
       fields.appendChild(subHead);
 
-      const subList = makeSubsection('Список направлений (' + siteData.services.length + ')', 'Нажмите на заголовок карточки, чтобы свернуть или раскрыть её.');
+      const subList = makeSubsection('Список карточек (' + siteData.services.length + ')', 'Нажмите на строку карточки, чтобы свернуть или раскрыть поля.');
 
       siteData.services.forEach((srv, idx) => {
         const cardKey = 'srv_' + idx;
         const summaryParts = [srv.price, srv.schedule].filter(Boolean);
         const cardUi = createCollapsibleCard(cardKey, {
-          title: 'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
+          title: 'Услуга ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
           subtitle: summaryParts.length ? summaryParts.join(' · ') : 'Без цены и графика в карточке',
         });
 
@@ -3003,9 +3544,9 @@ h1,h2{
         copyBtn.textContent = 'Копия';
         copyBtn.addEventListener('click', () => {
           const clone = JSON.parse(JSON.stringify(srv));
-          clone.title = (clone.title || 'Направление') + ' (копия)';
+          clone.title = (clone.title || 'Услуга') + ' (копия)';
           siteData.services.splice(idx + 1, 0, clone);
-          markDirty();
+          markDirty(true);
           renderTabs();
           renderPanel();
         });
@@ -3013,7 +3554,7 @@ h1,h2{
 
         appendSafeDeleteButton(cardUi.actions, 'del_srv_' + idx, 'Удалить', () => {
           siteData.services.splice(idx, 1);
-          markDirty();
+          markDirty(true);
           renderTabs();
           renderPanel();
         });
@@ -3021,25 +3562,25 @@ h1,h2{
         const updateCardAndPreview = () => {
           const parts = [srv.price, srv.schedule].filter(Boolean);
           cardUi.setHeader(
-            'Направление ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
+            'Услуга ' + (idx + 1) + (srv.title ? ' — ' + srv.title : ''),
             parts.length ? parts.join(' · ') : 'Без цены и графика в карточке'
           );
           refreshServicesPreview();
         };
 
         cardUi.body.appendChild(makeRow(
-          makeField('Название направления', srv.title, v => { srv.title = v; updateCardAndPreview(); }),
-          makeField('Текст ссылки внизу', srv.link_text, v => { srv.link_text = v; refreshServicesPreview(); }, { placeholder: 'Узнать подробнее', presets: ['Узнать подробнее', 'Обсудить ситуацию', 'Записаться'] })
+          makeField('Название услуги / направления', srv.title, v => { srv.title = v; updateCardAndPreview(); }),
+          makeField('Текст кнопки внизу', srv.link_text, v => { srv.link_text = v; refreshServicesPreview(); }, { placeholder: 'Узнать подробнее', presets: ['Узнать подробнее', 'Обсудить задачу', 'Записаться'] })
         ));
         cardUi.body.appendChild(makeField('Описание', srv.description, v => { srv.description = v; refreshServicesPreview(); }, { multiline: true, maxSuggest: 160 }));
         cardUi.body.appendChild(makeRow(
-          makeField('Стоимость в карточке (необязательно)', srv.price, v => { srv.price = v; updateCardAndPreview(); }, {
-            placeholder: 'Например: от 800 ₽',
-            hint: 'Оставьте пустым, если цены в отдельном разделе',
-            presets: ['от 800 ₽', 'от 1 000 ₽', 'по запросу', { label: 'Очистить', value: '' }],
+          makeField('Стоимость (необязательно)', srv.price, v => { srv.price = v; updateCardAndPreview(); }, {
+            placeholder: 'Например: от 900 ₽',
+            hint: 'Оставьте пустым, если прайс в отдельном разделе',
+            presets: ['от 900 ₽', 'от 1 500 ₽', 'по запросу', { label: 'Очистить', value: '' }],
           }),
-          makeField('График в карточке (необязательно)', srv.schedule, v => { srv.schedule = v; updateCardAndPreview(); }, {
-            placeholder: 'Например: Будни 15:00–19:00',
+          makeField('График / длительность (необязательно)', srv.schedule, v => { srv.schedule = v; updateCardAndPreview(); }, {
+            placeholder: 'Например: По записи',
             presets: ['Будни 15:00–19:00', 'По записи', { label: 'Очистить', value: '' }],
           })
         ));
@@ -3053,9 +3594,9 @@ h1,h2{
         iconSwitch.className = 'type-switch cols-3';
         const currentIcon = srv.icon || (idx === 1 ? 'chat' : idx === 2 ? 'heart' : 'arrow');
         [
-          { id: 'arrow', label: '↗ Развитие' },
-          { id: 'chat', label: '💬 Диалог' },
-          { id: 'heart', label: '♡ Поддержка' },
+          { id: 'arrow', label: '↗ Стрелка' },
+          { id: 'chat', label: 'Диалог' },
+          { id: 'heart', label: 'Поддержка' },
         ].forEach(opt => {
           const b = document.createElement('button');
           b.type = 'button';
@@ -3063,7 +3604,7 @@ h1,h2{
           b.textContent = opt.label;
           b.addEventListener('click', () => {
             srv.icon = opt.id;
-            markDirty();
+            markDirty(true);
             renderPanel();
           });
           iconSwitch.appendChild(b);
@@ -3077,17 +3618,17 @@ h1,h2{
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.className = 'btn btn-add';
-      addBtn.textContent = '+ Добавить направление';
+      addBtn.textContent = '+ Добавить карточку услуги';
       addBtn.addEventListener('click', () => {
         siteData.services.push({
           icon: 'arrow',
           title: 'Новое направление',
-          description: 'Короткое понятное описание формата занятий и чем он помогает ребёнку.',
+          description: 'Короткое понятное описание услуги и результата для клиента.',
           price: '',
           schedule: '',
           link_text: 'Узнать подробнее',
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3099,11 +3640,11 @@ h1,h2{
 
     // 04. ABOUT
     if (activeTab === 'about') {
-      h2.textContent = 'О руководителе';
-      desc.textContent = 'Рассказ о Марине Алексеевой, портретная фотография и два ключевых факта.';
+      h2.textContent = 'О руководителе или команде';
+      desc.textContent = 'Рассказ о специалисте или компании, портретная фотография и два ключевых факта.';
       siteData.about = siteData.about || {};
 
-      const { box: preview, stage } = createPreviewShell('about', 'Предварительный просмотр блока «О руководителе»', 'preview-about');
+      const { box: preview, stage } = createPreviewShell('about', 'Мини-превью блока «О нас / О руководителе»', 'preview-about');
       const aGrid = document.createElement('div');
       aGrid.className = 'preview-about-grid';
 
@@ -3156,37 +3697,37 @@ h1,h2{
         aText.textContent = siteData.about.text || '';
         aName.textContent = siteData.about.personName || '';
         aRole.textContent = siteData.about.personRole || '';
-        setPhotoPreviewInto(aPhoto, siteData.about.photo, 'Портрет руководителя');
+        setPhotoPreviewInto(aPhoto, siteData.about.photo, 'Портрет');
         factEls[0].st.textContent = siteData.about.fact1_title || 'Факт 1';
         factEls[0].sp.textContent = siteData.about.fact1_text || '';
         factEls[1].st.textContent = siteData.about.fact2_title || 'Факт 2';
         factEls[1].sp.textContent = siteData.about.fact2_text || '';
       }
 
-      const subText = makeSubsection('Заголовок и рассказ о руководителе');
+      const subText = makeSubsection('Заголовок и текст раздела');
       subText.appendChild(makeRow(
         makeField('Надзаголовок', siteData.about.kicker, v => { siteData.about.kicker = v; refreshAboutPreview(); }),
         makeField('Заголовок блока', siteData.about.title, v => { siteData.about.title = v; refreshAboutPreview(); })
       ));
-      subText.appendChild(makeField('Текст о руководителе', siteData.about.text, v => { siteData.about.text = v; refreshAboutPreview(); }, { multiline: true, showCount: true }));
+      subText.appendChild(makeField('Основной текст', siteData.about.text, v => { siteData.about.text = v; refreshAboutPreview(); }, { multiline: true, showCount: true }));
       fields.appendChild(subText);
 
       const subPhoto = makeSubsection('Портрет и подпись на карточке');
       subPhoto.appendChild(makeRow(
-        makeField('Имя на плашке у фото', siteData.about.personName, v => { siteData.about.personName = v; refreshAboutPreview(); }),
-        makeField('Подпись под именем', siteData.about.personRole, v => { siteData.about.personRole = v; refreshAboutPreview(); })
+        makeField('Имя / название у фото', siteData.about.personName, v => { siteData.about.personName = v; refreshAboutPreview(); }),
+        makeField('Должность / подпись', siteData.about.personRole, v => { siteData.about.personRole = v; refreshAboutPreview(); })
       ));
-      subPhoto.appendChild(makePhotoControl('Фотография в разделе «О руководителе»', siteData.about.photo, v => { siteData.about.photo = v; refreshAboutPreview(); }, 'Рекомендуется спокойный портрет руководителя.'));
+      subPhoto.appendChild(makePhotoControl('Фотография в разделе', siteData.about.photo, v => { siteData.about.photo = v; refreshAboutPreview(); }, 'Рекомендуется портрет или фотография команды.'));
       fields.appendChild(subPhoto);
 
-      const subFacts = makeSubsection('Два факта под текстом', 'Короткие опоры для родителей: стаж и формат занятий.');
+      const subFacts = makeSubsection('Два опорных факта под текстом', 'Короткие тезисы: например, стаж и формат работы.');
       subFacts.appendChild(makeRow(
-        makeField('Блок 1: заголовок', siteData.about.fact1_title, v => { siteData.about.fact1_title = v; refreshAboutPreview(); }),
-        makeField('Блок 1: текст', siteData.about.fact1_text, v => { siteData.about.fact1_text = v; refreshAboutPreview(); })
+        makeField('Факт 1: заголовок', siteData.about.fact1_title, v => { siteData.about.fact1_title = v; refreshAboutPreview(); }),
+        makeField('Факт 1: текст', siteData.about.fact1_text, v => { siteData.about.fact1_text = v; refreshAboutPreview(); })
       ));
       subFacts.appendChild(makeRow(
-        makeField('Блок 2: заголовок', siteData.about.fact2_title, v => { siteData.about.fact2_title = v; refreshAboutPreview(); }),
-        makeField('Блок 2: текст', siteData.about.fact2_text, v => { siteData.about.fact2_text = v; refreshAboutPreview(); })
+        makeField('Факт 2: заголовок', siteData.about.fact2_title, v => { siteData.about.fact2_title = v; refreshAboutPreview(); }),
+        makeField('Факт 2: текст', siteData.about.fact2_text, v => { siteData.about.fact2_text = v; refreshAboutPreview(); })
       ));
       fields.appendChild(subFacts);
 
@@ -3195,11 +3736,11 @@ h1,h2{
 
     // 05. APPROACH
     if (activeTab === 'approach') {
-      h2.textContent = 'Наш подход';
-      desc.textContent = 'Большая цитата с выделенной фразой и три принципа работы в мини-группах.';
+      h2.textContent = 'Подход и принципы';
+      desc.textContent = 'Крупная цитата с выделенной фразой и нумерованный список из трёх принципов работы.';
       siteData.approach = siteData.approach || {};
 
-      const { box: preview, stage } = createPreviewShell('approach', 'Предварительный просмотр раздела «Наш подход»', 'preview-approach');
+      const { box: preview, stage } = createPreviewShell('approach', 'Мини-превью раздела «Подход»', 'preview-approach');
       const pKicker = document.createElement('span');
       pKicker.className = 'preview-kicker';
       const pQuote = document.createElement('h4');
@@ -3253,7 +3794,7 @@ h1,h2{
       subQuote.appendChild(makeField('Поясняющий текст', siteData.approach.text, v => { siteData.approach.text = v; refreshQuotePreview(); }, { multiline: true }));
       fields.appendChild(subQuote);
 
-      const subPoints = makeSubsection('Три принципа работы', 'Отображаются нумерованным списком 01, 02, 03.');
+      const subPoints = makeSubsection('Три принципа работы', 'Отображаются списком 01, 02, 03.');
       subPoints.appendChild(makeField('01 · Первый принцип', siteData.approach.point1, v => { siteData.approach.point1 = v; refreshQuotePreview(); }));
       subPoints.appendChild(makeField('02 · Второй принцип', siteData.approach.point2, v => { siteData.approach.point2 = v; refreshQuotePreview(); }));
       subPoints.appendChild(makeField('03 · Третий принцип', siteData.approach.point3, v => { siteData.approach.point3 = v; refreshQuotePreview(); }));
@@ -3264,15 +3805,15 @@ h1,h2{
 
     // 06. GALLERY
     if (activeTab === 'gallery') {
-      h2.textContent = 'Фотографии занятий';
-      desc.textContent = 'Заголовки галереи, примечание о согласиях родителей и карточки с фотографиями.';
+      h2.textContent = 'Фотогалерея';
+      desc.textContent = 'Заголовки галереи, примечание и карточки с фотографиями.';
       siteData.gallerySection = siteData.gallerySection || {};
       siteData.gallery = siteData.gallery || [];
 
       const cardKeys = siteData.gallery.map((_, i) => 'gal_' + i);
       appendBatchCollapseButtons(headerActions, cardKeys);
 
-      const { box: preview, stage } = createPreviewShell('gallery', 'Предварительный просмотр галереи на сайте', 'preview-gallery');
+      const { box: preview, stage } = createPreviewShell('gallery', 'Мини-превью фотогалереи', 'preview-gallery');
       const pKicker = document.createElement('span');
       pKicker.className = 'preview-kicker';
       const pTitle = document.createElement('h4');
@@ -3295,7 +3836,7 @@ h1,h2{
 
       function refreshGalleryPreview() {
         pKicker.textContent = siteData.gallerySection.kicker || '';
-        pTitle.textContent = siteData.gallerySection.title || 'Фотографии занятий';
+        pTitle.textContent = siteData.gallerySection.title || 'Фотогалерея';
         pSub.textContent = siteData.gallerySection.subtitle || '';
         pNote.textContent = siteData.gallerySection.note || '';
         pVkBtn.textContent = siteData.gallerySection.vkButtonText ? (siteData.gallerySection.vkButtonText + ' →') : '';
@@ -3339,7 +3880,7 @@ h1,h2{
       const uploadedCount = siteData.gallery.filter(x => x.image).length;
       const subCards = makeSubsection(
         'Карточки галереи (' + siteData.gallery.length + ')',
-        'Загружено реальных фото: ' + uploadedCount + ' из ' + siteData.gallery.length + '. Если фото ещё нет, на сайте показывается аккуратная карточка с подписью.'
+        'Загружено реальных фото: ' + uploadedCount + ' из ' + siteData.gallery.length + '.'
       );
 
       siteData.gallery.forEach((item, idx) => {
@@ -3353,7 +3894,7 @@ h1,h2{
         appendMoveControls(cardUi.actions, siteData.gallery, idx);
         appendSafeDeleteButton(cardUi.actions, 'del_gal_' + idx, 'Удалить', () => {
           siteData.gallery.splice(idx, 1);
-          markDirty();
+          markDirty(true);
           renderTabs();
           renderPanel();
         });
@@ -3365,7 +3906,7 @@ h1,h2{
             cardUi.setHeader('Фото ' + (idx + 1) + (v ? ' — ' + v : ''), item.category || 'Без категории');
             refreshGalleryPreview();
           }),
-          makeField('Категория (маленький ярлык)', item.category, v => {
+          makeField('Категория (ярлык)', item.category, v => {
             item.category = v;
             cardUi.setHeader('Фото ' + (idx + 1) + (item.title ? ' — ' + item.title : ''), v || 'Без категории');
             refreshGalleryPreview();
@@ -3385,12 +3926,12 @@ h1,h2{
       addBtn.textContent = '+ Добавить фотографию';
       addBtn.addEventListener('click', () => {
         siteData.gallery.push({
-          title: 'Новое фото занятия',
-          category: 'Занятия в студии',
+          title: 'Новое фото',
+          category: 'Рабочий процесс',
           image: '',
-          alt: 'Занятия в студии Развитие рядом',
+          alt: 'Фотография из галереи',
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3402,15 +3943,15 @@ h1,h2{
 
     // 07. REVIEWS
     if (activeTab === 'reviews') {
-      h2.textContent = 'Отзывы родителей';
-      desc.textContent = 'Заголовки раздела и реальные отзывы из сообщества ВКонтакте без изменения смысла.';
+      h2.textContent = 'Отзывы клиентов';
+      desc.textContent = 'Заголовки раздела и реальные отзывы без изменения смысла.';
       siteData.reviewsSection = siteData.reviewsSection || {};
       siteData.reviews = siteData.reviews || [];
 
       const cardKeys = siteData.reviews.map((_, i) => 'rev_' + i);
       appendBatchCollapseButtons(headerActions, cardKeys);
 
-      const { box: preview, stage } = createPreviewShell('reviews', 'Предварительный просмотр блока отзывов', 'preview-reviews');
+      const { box: preview, stage } = createPreviewShell('reviews', 'Мини-превью блока отзывов', 'preview-reviews');
       const pKicker = document.createElement('span');
       pKicker.className = 'preview-kicker';
       const pTitle = document.createElement('h4');
@@ -3430,7 +3971,7 @@ h1,h2{
 
       function refreshReviewsPreview() {
         pKicker.textContent = siteData.reviewsSection.kicker || '';
-        pTitle.textContent = siteData.reviewsSection.title || 'Отзывы родителей';
+        pTitle.textContent = siteData.reviewsSection.title || 'Отзывы клиентов';
         pSub.textContent = siteData.reviewsSection.subtitle || '';
         pVk.textContent = siteData.reviewsSection.vkLinkText ? (siteData.reviewsSection.vkLinkText + ' →') : '';
         pCards.textContent = '';
@@ -3443,7 +3984,7 @@ h1,h2{
           q.textContent = txt ? ('«' + (txt.length > 135 ? txt.slice(0, 135) + '…' : txt) + '»') : '«Текст отзыва пока не заполнен»';
           const a = document.createElement('span');
           a.className = 'preview-rev-author';
-          a.textContent = rev.author || 'Родитель ученика';
+          a.textContent = rev.author || 'Клиент';
           const s = document.createElement('span');
           s.className = 'preview-rev-src';
           s.textContent = rev.source || '';
@@ -3458,7 +3999,7 @@ h1,h2{
       if (templateCount > 0) {
         const warn = document.createElement('div');
         warn.className = 'inline-alert info';
-        warn.textContent = 'Сейчас в списке ' + templateCount + ' шаблон(а) отзыва (текст начинается с «Здесь размещается…»). Замените их на реальные отзывы родителей, когда будете готовы.';
+        warn.textContent = 'Сейчас в списке ' + templateCount + ' шаблон(а) отзыва (текст начинается с «Здесь размещается…»). Замените их на реальные отзывы, когда будете готовы.';
         fields.appendChild(warn);
       }
 
@@ -3485,7 +4026,7 @@ h1,h2{
         appendMoveControls(cardUi.actions, siteData.reviews, idx);
         appendSafeDeleteButton(cardUi.actions, 'del_rev_' + idx, 'Удалить', () => {
           siteData.reviews.splice(idx, 1);
-          markDirty();
+          markDirty(true);
           renderTabs();
           renderPanel();
         });
@@ -3498,8 +4039,8 @@ h1,h2{
 
         cardUi.body.appendChild(makeField('Текст отзыва', rev.text, v => { rev.text = v; updateCardAndPreview(); }, { multiline: true, showCount: true }));
         cardUi.body.appendChild(makeRow(
-          makeField('Имя родителя', rev.author, v => { rev.author = v; updateCardAndPreview(); }),
-          makeField('Источник', rev.source, v => { rev.source = v; refreshReviewsPreview(); }, { presets: ['Источник: ВКонтакте', 'Личный отзыв родителя'] })
+          makeField('Имя автора', rev.author, v => { rev.author = v; updateCardAndPreview(); }),
+          makeField('Источник', rev.source, v => { rev.source = v; refreshReviewsPreview(); }, { presets: ['Источник: ВКонтакте', 'Личный отзыв', 'Яндекс.Карты'] })
         ));
         subList.appendChild(cardUi.card);
       });
@@ -3511,10 +4052,10 @@ h1,h2{
       addBtn.addEventListener('click', () => {
         siteData.reviews.push({
           text: '',
-          author: 'Родитель ученика',
+          author: 'Имя клиента',
           source: 'Источник: ВКонтакте',
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3524,10 +4065,10 @@ h1,h2{
       refreshReviewsPreview();
     }
 
-    // 08. CUSTOM SECTIONS (Universal Builder + Per-Section Live Preview)
+    // 08. CUSTOM SECTIONS
     if (activeTab === 'custom') {
       h2.textContent = 'Дополнительные разделы';
-      desc.textContent = 'Универсальный конструктор блоков: добавляйте на страницу объявления, цены в карточках, график, дипломы или подборки фотографий.';
+      desc.textContent = 'Универсальный конструктор блоков: добавляйте текстовые объявления, таблицы цен в карточках или подборки фотографий и документов.';
       siteData.customSections = siteData.customSections || [];
       siteData.brand = siteData.brand || {};
 
@@ -3540,7 +4081,7 @@ h1,h2{
         const emptyTitle = document.createElement('strong');
         emptyTitle.textContent = 'Дополнительных разделов пока нет';
         const emptyText = document.createElement('p');
-        emptyText.textContent = 'Выберите ниже подходящий формат: текстовый блок с кнопкой (например, график и объявление), сетку карточек (цены «от … ₽», тарифы, ответы на вопросы) или галерею (фото, дипломы).';
+        emptyText.textContent = 'Выберите подходящий формат ниже: текстовый блок с кнопкой, сетку карточек (прайс, тарифы, FAQ) или фотогалерею (дипломы, примеры работ).';
         empty.appendChild(emptyTitle);
         empty.appendChild(emptyText);
         fields.appendChild(empty);
@@ -3569,17 +4110,15 @@ h1,h2{
         appendMoveControls(cardUi.actions, siteData.customSections, idx);
         appendSafeDeleteButton(cardUi.actions, 'del_cust_' + idx, 'Удалить', () => {
           siteData.customSections.splice(idx, 1);
-          markDirty();
+          markDirty(true);
           renderTabs();
           renderPanel();
         });
 
-        // Live preview inside this custom section
         const { box: secPrev, stage: secStage } = createPreviewShell(
           'cust_prev_' + idx,
-          'Живой предпросмотр раздела ' + (idx + 1),
-          idx === 0 ? 'preview-custom' : '',
-          true
+          'Мини-превью раздела ' + (idx + 1),
+          idx === 0 ? 'preview-custom' : ''
         );
 
         function refreshCustomSectionPreview() {
@@ -3611,9 +4150,7 @@ h1,h2{
               if (it.badge) {
                 const meta = document.createElement('div');
                 meta.className = 'preview-mini-meta';
-                const sp = document.createElement('span');
-                sp.textContent = it.badge;
-                meta.appendChild(sp);
+                meta.textContent = it.badge;
                 c.appendChild(meta);
               }
               const h5 = document.createElement('h5');
@@ -3695,7 +4232,7 @@ h1,h2{
             if (opt.id === 'cards' && !sec.items.length) {
               sec.items.push({ title: 'Название позиции', badge: 'от … ₽', text: 'Краткое описание формата или условий.' });
             }
-            markDirty();
+            markDirty(true);
             renderPanel();
           });
           typeSwitch.appendChild(btn);
@@ -3739,7 +4276,7 @@ h1,h2{
             appendMoveControls(subActions, sec.items, cIdx);
             appendSafeDeleteButton(subActions, 'del_citem_' + idx + '_' + cIdx, 'Убрать', () => {
               sec.items.splice(cIdx, 1);
-              markDirty();
+              markDirty(true);
               renderPanel();
             });
             subHead.appendChild(subTitle);
@@ -3753,8 +4290,8 @@ h1,h2{
                 refreshCustomSectionPreview();
               }),
               makeField('Цена или метка (необязательно)', item.badge, v => { item.badge = v; refreshCustomSectionPreview(); }, {
-                placeholder: 'Например: от 800 ₽',
-                presets: ['от 800 ₽', 'от 1 000 ₽', '2026 г.', { label: 'Очистить', value: '' }],
+                placeholder: 'Например: от 900 ₽',
+                presets: ['от 900 ₽', 'от 1 500 ₽', 'по записи', { label: 'Очистить', value: '' }],
               })
             ));
             sub.appendChild(makeField('Описание карточки', item.text, v => { item.text = v; refreshCustomSectionPreview(); }, { multiline: true }));
@@ -3767,7 +4304,7 @@ h1,h2{
           addItemBtn.textContent = '+ Добавить карточку в этот раздел';
           addItemBtn.addEventListener('click', () => {
             sec.items.push({ title: 'Новая позиция', badge: 'от … ₽', text: '' });
-            markDirty();
+            markDirty(true);
             renderPanel();
           });
           itemsWrap.appendChild(addItemBtn);
@@ -3790,7 +4327,7 @@ h1,h2{
             appendMoveControls(subActions, sec.photos, pIdx);
             appendSafeDeleteButton(subActions, 'del_cphoto_' + idx + '_' + pIdx, 'Убрать', () => {
               sec.photos.splice(pIdx, 1);
-              markDirty();
+              markDirty(true);
               renderPanel();
             });
             subHead.appendChild(subTitle);
@@ -3806,7 +4343,7 @@ h1,h2{
               }),
               makeField('Рубрика / год (необязательно)', photo.category, v => { photo.category = v; refreshCustomSectionPreview(); })
             ));
-            sub.appendChild(makePhotoControl('Файл фотографии или скана', photo.image, v => {
+            sub.appendChild(makePhotoControl('Файл изображения', photo.image, v => {
               photo.image = v;
               refreshCustomSectionPreview();
             }));
@@ -3816,10 +4353,10 @@ h1,h2{
           const addPhotoBtn = document.createElement('button');
           addPhotoBtn.type = 'button';
           addPhotoBtn.className = 'btn btn-add';
-          addPhotoBtn.textContent = '+ Добавить фото или диплом';
+          addPhotoBtn.textContent = '+ Добавить фото или документ';
           addPhotoBtn.addEventListener('click', () => {
             sec.photos.push({ title: '', category: '', image: '', alt: '' });
-            markDirty();
+            markDirty(true);
             renderPanel();
           });
           photosWrap.appendChild(addPhotoBtn);
@@ -3832,7 +4369,7 @@ h1,h2{
           hint: 'Выберите быстрый переход или вставьте свою ссылку',
           presets: [
             { label: 'Форма записи (#contacts)', value: '#contacts' },
-            { label: 'Направления (#services)', value: '#services' },
+            { label: 'Услуги (#services)', value: '#services' },
             ...(siteData.brand.vkUrl ? [{ label: 'ВКонтакте', value: siteData.brand.vkUrl }] : []),
             ...(siteData.brand.maxUrl ? [{ label: 'MAX', value: siteData.brand.maxUrl }] : []),
           ],
@@ -3853,15 +4390,15 @@ h1,h2{
       addInfoBtn.addEventListener('click', () => {
         siteData.customSections.push({
           type: 'info',
-          kicker: 'Набор в мини-группу',
-          title: 'График и формат занятий',
-          text: 'Занятия проходят по будням с 15:00 до 19:00 в удобное для семьи время.',
-          ctaText: 'Уточнить наличие мест',
+          kicker: 'Важная информация',
+          title: 'График и формат работы',
+          text: 'Краткое сообщение для посетителей с удобной кнопкой перехода к форме заявки.',
+          ctaText: 'Уточнить детали',
           ctaHref: '#contacts',
           photos: [],
           items: [],
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3873,18 +4410,18 @@ h1,h2{
       addCardsBtn.addEventListener('click', () => {
         siteData.customSections.push({
           type: 'cards',
-          kicker: 'Стоимость занятий',
-          title: 'Понятные условия обучения',
-          text: 'Итоговый формат подбирается после знакомства с ребёнком.',
-          ctaText: 'Подобрать формат',
+          kicker: 'Стоимость',
+          title: 'Тарифы и форматы',
+          text: 'Подберём подходящий вариант под вашу задачу.',
+          ctaText: 'Обсудить задачу',
           ctaHref: '#contacts',
           photos: [],
           items: [
-            { title: 'Подготовка к школе (мини-группа)', badge: 'от … ₽', text: 'Занятия для детей 5–7 лет по будням с 15:00 до 19:00.' },
-            { title: 'Диагностика нейропсихолога', badge: 'от … ₽', text: 'Индивидуальная встреча и понятные рекомендации для родителей.' },
+            { title: 'Базовый формат', badge: 'от … ₽', text: 'Краткое описание условий.' },
+            { title: 'Индивидуальный формат', badge: 'от … ₽', text: 'Персональная работа по согласованному графику.' },
           ],
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3896,18 +4433,18 @@ h1,h2{
       addPhotoSecBtn.addEventListener('click', () => {
         siteData.customSections.push({
           type: 'photos',
-          kicker: 'Квалификация',
-          title: 'Дипломы и сертификаты',
-          text: 'Подтверждение педагогического и нейропсихологического образования.',
+          kicker: 'Документы и кадры',
+          title: 'Сертификаты и дипломы',
+          text: 'Подтверждение квалификации и опыта.',
           ctaText: '',
           ctaHref: '#contacts',
           photos: [
-            { title: 'Диплом специалиста', category: 'Образование', image: '', alt: 'Диплом специалиста' },
-            { title: 'Сертификат повышения квалификации', category: 'Курсы', image: '', alt: 'Сертификат повышения квалификации' },
+            { title: 'Документ 1', category: 'Образование', image: '', alt: 'Документ 1' },
+            { title: 'Документ 2', category: 'Квалификация', image: '', alt: 'Документ 2' },
           ],
           items: [],
         });
-        markDirty();
+        markDirty(true);
         renderTabs();
         renderPanel();
       });
@@ -3921,12 +4458,12 @@ h1,h2{
     // 09. CONTACTS, EMAILJS, LEGAL & MAP
     if (activeTab === 'contacts') {
       h2.textContent = 'Контакты, заявки и политика';
-      desc.textContent = 'Ссылки на мессенджеры и соцсети, тексты формы записи, приём заявок на почту, карта и юридические реквизиты.';
+      desc.textContent = 'Ссылки на мессенджеры, форма записи, отправка заявок на почту, адрес на карте и реквизиты.';
       siteData.brand = siteData.brand || {};
       siteData.contactsSection = siteData.contactsSection || {};
       siteData.legal = siteData.legal || {};
 
-      const { box: preview, stage } = createPreviewShell('contacts', 'Предварительный просмотр контактов, кнопок и подвала', 'preview-contacts');
+      const { box: preview, stage } = createPreviewShell('contacts', 'Мини-превью контактов и реквизитов', 'preview-contacts');
       const pGrid = document.createElement('div');
       pGrid.className = 'preview-contacts-grid';
 
@@ -3939,7 +4476,7 @@ h1,h2{
       const pSub = document.createElement('p');
       pSub.className = 'preview-sub';
       const pSocials = document.createElement('div');
-      pSocials.className = 'preview-social-row';
+      pSocials.className = 'preview-sub';
       pLeft.appendChild(pKicker);
       pLeft.appendChild(pTitle);
       pLeft.appendChild(pSub);
@@ -3977,29 +4514,23 @@ h1,h2{
         pFormSub.textContent = siteData.contactsSection.formSubtitle || '';
         pFormBtn.textContent = siteData.contactsSection.submitButton || 'Отправить';
 
-        pSocials.textContent = '';
-        [
+        const activeSocials = [
           { name: 'ВКонтакте', url: siteData.brand.vkUrl },
           { name: 'MAX', url: siteData.brand.maxUrl },
           { name: 'Instagram', url: siteData.brand.instagramUrl },
-        ].forEach(soc => {
-          const chip = document.createElement('span');
-          const active = Boolean(String(soc.url || '').trim());
-          chip.className = 'preview-social-chip' + (active ? '' : ' is-hidden-site');
-          chip.textContent = active ? soc.name : (soc.name + ' (скрыта)');
-          pSocials.appendChild(chip);
-        });
+        ].map(s => (String(s.url || '').trim() ? s.name : (s.name + ' (скрыта)')));
+        pSocials.textContent = 'Кнопки связи: ' + activeSocials.join(' · ');
 
-        pLegalLine.textContent = 'Политика конфиденциальности: ' + (siteData.legal.operator || '—') + (siteData.legal.inn ? ' · ИНН ' + siteData.legal.inn : '') + (siteData.legal.email ? ' · ' + siteData.legal.email : '');
+        pLegalLine.textContent = 'Email и реквизиты: ' + (siteData.legal.email || '—') + ' · ' + (siteData.legal.operator || '—') + (siteData.legal.inn ? ' · ИНН ' + siteData.legal.inn : '');
         pFooterLine.textContent = 'Подвал: ' + (siteData.brand.footerText || '—') + ' · Карта: ' + (siteData.contactsSection.mapAddress || '—');
       }
 
-      const subSocial = makeSubsection('Мессенджеры и соцсети', 'Отображаются в блоке контактов и подвале. Пустая ссылка автоматически скрывает кнопку.');
+      const subSocial = makeSubsection('Мессенджеры и соцсети', 'Отображаются в блоке контактов и подвале. Если оставить ссылку пустой, кнопка скроется с сайта.');
       subSocial.appendChild(makeRow(
         makeField('Ссылка на ВКонтакте', siteData.brand.vkUrl, v => { siteData.brand.vkUrl = v.trim(); refreshContactsPreview(); }, { type: 'url' }),
-        makeField('Ссылка на MAX', siteData.brand.maxUrl, v => { siteData.brand.maxUrl = v.trim(); refreshContactsPreview(); }, { type: 'url' })
+        makeField('Ссылка на MAX / Telegram', siteData.brand.maxUrl, v => { siteData.brand.maxUrl = v.trim(); refreshContactsPreview(); }, { type: 'url' })
       ));
-      subSocial.appendChild(makeField('Ссылка на Instagram (необязательно)', siteData.brand.instagramUrl, v => { siteData.brand.instagramUrl = v.trim(); refreshContactsPreview(); }, { type: 'url', hint: 'Если очистить и сохранить — кнопка Instagram исчезнет с сайта' }));
+      subSocial.appendChild(makeField('Ссылка на Instagram (необязательно)', siteData.brand.instagramUrl, v => { siteData.brand.instagramUrl = v.trim(); refreshContactsPreview(); }, { type: 'url', hint: 'Если очистить и сохранить — кнопка исчезнет с сайта' }));
       fields.appendChild(subSocial);
 
       const subForm = makeSubsection('Тексты блока контактов и формы записи');
@@ -4015,7 +4546,7 @@ h1,h2{
       subForm.appendChild(makeField('Подзаголовок формы записи', siteData.contactsSection.formSubtitle, v => { siteData.contactsSection.formSubtitle = v; refreshContactsPreview(); }));
       fields.appendChild(subForm);
 
-      const subEmail = makeSubsection('Приём заявок с сайта на электронную почту (EmailJS)', 'Когда родитель отправляет форму, письмо сразу приходит на подключённую почту.');
+      const subEmail = makeSubsection('Приём заявок с сайта на почту (EmailJS)', 'Когда посетитель отправляет форму, письмо сразу приходит на подключённый почтовый ящик.');
       subEmail.appendChild(makeRow(
         makeField('EmailJS Service ID', siteData.contactsSection.emailjsServiceId, v => { siteData.contactsSection.emailjsServiceId = v.trim(); }, { hint: 'Например: service_xxxxxxx' }),
         makeField('EmailJS Template ID', siteData.contactsSection.emailjsTemplateId, v => { siteData.contactsSection.emailjsTemplateId = v.trim(); }, { hint: 'Например: template_xxxxxxx' })
@@ -4025,13 +4556,13 @@ h1,h2{
       const ejHelp = document.createElement('details');
       ejHelp.className = 'help-box';
       const ejSum = document.createElement('summary');
-      ejSum.textContent = 'Как перевести заявки на свой почтовый ящик (пошагово)';
+      ejSum.textContent = 'Как настроить приём заявок на свою почту (пошагово)';
       const ejList = document.createElement('ol');
       [
         'Зарегистрируйтесь бесплатно на сайте emailjs.com.',
         'В разделе Email Services нажмите Add New Service и подключите свой ящик (Mail.ru, Yandex или Gmail) — скопируйте Service ID.',
         'В Email Templates создайте шаблон с переменными {{name}}, {{phone}}, {{direction}}, {{message}} и укажите свою почту в поле To Email — скопируйте Template ID.',
-        'В разделе Account откройте General, скопируйте Public Key, вставьте все три значения выше и нажмите «Сохранить изменения».'
+        'В разделе Account откройте General, скопируйте Public Key, вставьте все три значения выше и нажмите «Сохранить изменения».',
       ].forEach(txt => {
         const li = document.createElement('li');
         li.textContent = txt;
@@ -4042,13 +4573,13 @@ h1,h2{
       subEmail.appendChild(ejHelp);
       fields.appendChild(subEmail);
 
-      const subLegal = makeSubsection('Реквизиты в Политике конфиденциальности', 'Автоматически подставляются на страницу /privacy.html.');
+      const subLegal = makeSubsection('Почта и юридические реквизиты', 'Email обновляется сразу на главной странице в контактах и в Политике конфиденциальности (/privacy.html).');
       subLegal.appendChild(makeRow(
-        makeField('Оператор (ФИО и статус)', siteData.legal.operator, v => { siteData.legal.operator = v; refreshContactsPreview(); }),
+        makeField('Оператор (ФИО / ИП / ООО)', siteData.legal.operator, v => { siteData.legal.operator = v; refreshContactsPreview(); }),
         makeField('ИНН', siteData.legal.inn, v => { siteData.legal.inn = v.trim(); refreshContactsPreview(); })
       ));
       subLegal.appendChild(makeRow(
-        makeField('Email для обращений по персональным данным', siteData.legal.email, v => { siteData.legal.email = v.trim(); refreshContactsPreview(); }),
+        makeField('Email для связи и обращений', siteData.legal.email, v => { siteData.legal.email = v.trim(); refreshContactsPreview(); }),
         makeField('Дата обновления Политики', siteData.legal.updatedAt, v => { siteData.legal.updatedAt = v; }, {
           presets: [{
             label: 'Поставить сегодняшнюю дату',
@@ -4072,8 +4603,8 @@ h1,h2{
         makeField('Ссылка «Открыть карту»', siteData.contactsSection.mapUrl, v => { siteData.contactsSection.mapUrl = v; }, { type: 'url' }),
         makeField('Подпись под картой', siteData.contactsSection.mapFooterText, v => { siteData.contactsSection.mapFooterText = v; })
       ));
-      advBody.appendChild(makeField('Ссылка виджета Яндекс.Карт (iframe src)', siteData.contactsSection.mapEmbedUrl, v => { siteData.contactsSection.mapEmbedUrl = v; }, { type: 'url', hint: 'Меняйте только при переезде студии на другой адрес' }));
-      advBody.appendChild(makeField('Текст копирайта в самом низу сайта (подвал)', siteData.brand.footerText, v => { siteData.brand.footerText = v; refreshContactsPreview(); }));
+      advBody.appendChild(makeField('Ссылка виджета Яндекс.Карт (iframe src)', siteData.contactsSection.mapEmbedUrl, v => { siteData.contactsSection.mapEmbedUrl = v; }, { type: 'url', hint: 'Меняйте только при переезде на другой адрес' }));
+      advBody.appendChild(makeField('Текст копирайта внизу сайта (подвал)', siteData.brand.footerText, v => { siteData.brand.footerText = v; refreshContactsPreview(); }));
       advMap.appendChild(advSum);
       advMap.appendChild(advBody);
       fields.appendChild(advMap);
@@ -4084,9 +4615,9 @@ h1,h2{
     // 10. SECURITY & BACKUP
     if (activeTab === 'security') {
       h2.textContent = 'Доступ и резервная копия';
-      desc.textContent = 'Подключение для публикации, скачивание резервной копии сайта и восстановление из JSON-файла.';
+      desc.textContent = 'Скачивание резервной копии сайта, восстановление из файла и настройки доступа.';
 
-      const subBackup = makeSubsection('Резервная копия содержимого (content.json)', 'Сохраните файл с текстами и настройками себе на компьютер или загрузите прошлую копию.');
+      const subBackup = makeSubsection('Резервная копия содержимого (content.json)', 'Сохраните файл с текстами и настройками на компьютер или восстановите из прошлой копии.');
       const backupRow = document.createElement('div');
       backupRow.className = 'add-row';
 
@@ -4117,13 +4648,13 @@ h1,h2{
           const text = await file.text();
           const parsed = JSON.parse(text);
           if (!parsed || typeof parsed !== 'object' || !parsed.hero || !parsed.brand) {
-            throw new Error('Файл не похож на резервную копию сайта «Развитие рядом».');
+            throw new Error('Выбранный файл не является корректной резервной копией сайта.');
           }
           siteData = parsed;
-          markDirty();
+          markDirty(true);
           renderTabs();
           importStatus.className = 'notice ok';
-          importStatus.textContent = 'Копия загружена в черновик. Нажмите «Сохранить изменения», чтобы опубликовать её на сайте.';
+          importStatus.textContent = 'Копия загружена в черновик. Нажмите «Сохранить изменения», чтобы опубликовать её.';
         } catch (err) {
           importStatus.className = 'notice err';
           importStatus.textContent = err.message || 'Не удалось прочитать JSON-файл.';
@@ -4163,7 +4694,7 @@ h1,h2{
       } else if (envConfigured) {
         const note = document.createElement('div');
         note.className = 'notice ok';
-        note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD). Чтобы изменить его, обновите настройку на хостинге.';
+        note.textContent = 'Пароль задан в настройках сервера (переменная ADMIN_PASSWORD).';
         subAccess.appendChild(note);
       } else {
         const statusMsg = document.createElement('div');
@@ -4217,9 +4748,7 @@ h1,h2{
               }),
             });
             const data = await res.json();
-            if (!res.ok) {
-              throw new Error(data.error || 'Не удалось сменить пароль');
-            }
+            if (!res.ok) throw new Error(data.error || 'Не удалось сменить пароль');
             curInp.value = '';
             newInp.value = '';
             statusMsg.className = 'notice ok';
@@ -4252,10 +4781,7 @@ h1,h2{
       prevBtn.className = 'btn btn-secondary btn-sm';
       prevBtn.textContent = '← ' + prevTab.num + '. ' + prevTab.label;
       prevBtn.addEventListener('click', () => {
-        activeTab = prevTab.id;
-        pendingDeleteIds.clear();
-        renderTabs();
-        renderPanel(true);
+        switchTab(prevTab.id, true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       pager.appendChild(prevBtn);
@@ -4269,10 +4795,7 @@ h1,h2{
       nextBtn.className = 'btn btn-secondary btn-sm';
       nextBtn.textContent = nextTab.num + '. ' + nextTab.label + ' →';
       nextBtn.addEventListener('click', () => {
-        activeTab = nextTab.id;
-        pendingDeleteIds.clear();
-        renderTabs();
-        renderPanel(true);
+        switchTab(nextTab.id, true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       pager.appendChild(nextBtn);
@@ -4336,9 +4859,7 @@ h1,h2{
           body: JSON.stringify(siteData),
         });
         const result = await res.json();
-        if (!res.ok) {
-          throw new Error(result.error || 'Ошибка сохранения');
-        }
+        if (!res.ok) throw new Error(result.error || 'Ошибка сохранения');
         siteData = result.data;
         savedSnapshot = JSON.stringify(siteData);
         hasUnsaved = false;
@@ -4359,18 +4880,19 @@ h1,h2{
 
   function downloadBackupJson() {
     if (!siteData) return;
+    const dateStamp = new Date().toISOString().slice(0, 10);
     const blob = new Blob([JSON.stringify(siteData, null, 2) + '\n'], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'content.json';
+    a.download = 'site-content-' + dateStamp + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   }
 
-  // Comprehensive 13-Step Sequential Onboarding Tour Across Every Section
+  // Interactive 14-Step Onboarding Tour
   const tourLayer = document.getElementById('tour-layer');
   const tourBackdrop = document.getElementById('tour-backdrop');
   const tourSpotlight = document.getElementById('tour-spotlight');
@@ -4386,50 +4908,59 @@ h1,h2{
 
   let tourActive = false;
   let tourIndex = 0;
-  let tourSavedTab = 'hero';
+  let tourSavedTab = 'overview';
 
   const TOUR_STEPS = [
     {
       title: 'Безопасный режим черновика',
-      desc: 'Все изменения сначала хранятся только у вас в браузере. Пока вы не нажмёте «Сохранить изменения», посетители видят прежний сайт — можно смело всё проверять.',
+      desc: 'Все правки сначала хранятся только у вас в браузере. Пока вы не нажмёте «Сохранить изменения», посетители видят прежний сайт.',
       points: [
-        'Вверху всегда виден статус: «Изменений нет» или «Есть несохранённые правки».',
-        'Кнопка «Отменить правки» сразу откатит черновик к последнему сохранённому варианту.',
+        'В шапке виден текущий статус изменений и кнопка «Шаг назад» (Ctrl+Z).',
+        'Кнопка «Отменить всё» сразу откатит черновик к последнему сохранённому варианту.',
       ],
-      tip: 'В каждом разделе сверху есть кнопка «Как устроен раздел?» — она открывает обучение сразу на нужном месте.',
+      tip: 'В каждом разделе есть кнопка «Подсказка по разделу» — она откроет обучение сразу на нужном месте.',
       target: () => document.querySelector('.topbar-left'),
       tab: null,
     },
     {
-      title: 'Навигация по всем 10 разделам сайта',
-      desc: 'Меню слева повторяет структуру страницы сверху вниз: от первого экрана и цифр до контактов и резервной копии.',
+      title: 'Живой предпросмотр сайта (ПК и Телефон)',
+      desc: 'Нажмите «Предпросмотр сайта», чтобы открыть реальную копию вашего сайта прямо рядом с полями и проверять вид на компьютере и смартфоне.',
       points: [
-        'Справа от карточных разделов показывается количество добавленных элементов.',
-        'Перелистывать разделы по порядку можно и кнопками «←» и «→» в самом низу страницы.',
+        'Любое изменение текста, цены или фотографии отражается в окне предпросмотра мгновенно — ещё до публикации.',
+        'Кнопка «К разделу» автоматически прокрутит предпросмотр к тому блоку, который вы сейчас редактируете.',
       ],
       tip: null,
-      target: () => document.getElementById('tabs'),
-      tab: 'hero',
+      target: () => document.getElementById('live-preview-toggle-btn'),
+      tab: null,
+    },
+    {
+      title: 'Быстрый поиск и навигация слева',
+      desc: 'Если не помните, в каком разделе лежит телефон, цена, почта или карта — просто введите слово в поиск вверху меню.',
+      points: [
+        'Меню повторяет структуру сайта сверху вниз: от обзора и первого экрана до контактов и копии.',
+        'Начинайте с экрана «00. Обзор и чеклист» — он подсказывает, где ещё остались заглушки или шаблоны.',
+      ],
+      tip: null,
+      target: () => document.getElementById('sidebar'),
+      tab: 'overview',
     },
     {
       title: 'Раздел 01 · Первый экран и шапка',
-      desc: 'Главное впечатление от сайта: шапка с телефоном и адресом, крупный заголовок, кнопка записи и портрет руководителя.',
+      desc: 'Название компании, телефон, адрес, главный заголовок с курсивным акцентом, кнопка и главное фото.',
       points: [
-        'Сверху работает живой предпросмотр — любые правки видны мгновенно.',
-        'Если выделенное курсивом слово не совпадёт с заголовком, редактор подскажет и предложит исправить в один клик.',
-        'Телефон автоматически превращается в рабочую ссылку для звонка с мобильного.',
+        'Если выделенное слово не совпадает с заголовком, редактор подскажет и предложит исправить в один клик.',
+        'Телефон автоматически превращается в кликабельную ссылку для звонка.',
       ],
-      tip: 'Портретную фотографию можно выбрать кнопкой или просто перетащить в рамку загрузки.',
+      tip: 'Фотографию можно выбрать кнопкой или просто перетащить мышкой.',
       target: () => document.getElementById('preview-hero') || document.getElementById('panel-body'),
       tab: 'hero',
       previewKey: 'hero',
     },
     {
-      title: 'Раздел 02 · Опыт в цифрах',
-      desc: 'Три ключевые цифры сразу под первым экраном («17+», «500+», «20 000+»), которые быстро объясняют опыт студии.',
+      title: 'Раздел 02 · Показатели в цифрах',
+      desc: 'Три ключевых показателя под первым экраном, которые быстро показывают опыт и масштаб работы.',
       points: [
-        'Предпросмотр показывает, как три колонки выглядят рядом друг с другом.',
-        'Подписи старайтесь держать короткими — 2–4 слова смотрятся аккуратнее всего.',
+        'Старайтесь держать подписи короткими — 2–4 слова выглядят аккуратнее всего.',
       ],
       tip: null,
       target: () => document.getElementById('preview-stats') || document.getElementById('panel-body'),
@@ -4437,12 +4968,11 @@ h1,h2{
       previewKey: 'stats',
     },
     {
-      title: 'Раздел 03 · Направления работы',
-      desc: 'Карточки основных форматов занятий для детей и консультаций для родителей.',
+      title: 'Раздел 03 · Услуги и направления',
+      desc: 'Карточки основных услуг: меняйте порядок стрелками ↑↓, дублируйте похожие и указывайте стоимость при необходимости.',
       points: [
-        'Порядок карточек меняется стрелками ↑↓, похожую карточку можно размножить кнопкой «Копия».',
-        'При желании добавьте цену (например, «от 800 ₽») и график прямо внутрь карточки — или оставьте пустыми, если цены указаны в отдельном блоке.',
-        'Удаление срабатывает только после подтверждения «Точно удалить» — случайно ничего не сотрётся.',
+        'Удаление срабатывает только после повторного подтверждения «Точно удалить».',
+        'Поля цены и графика необязательны — если цены в отдельном блоке, их можно оставить пустыми.',
       ],
       tip: null,
       target: () => document.getElementById('preview-services') || document.getElementById('panel-body'),
@@ -4450,11 +4980,10 @@ h1,h2{
       previewKey: 'services',
     },
     {
-      title: 'Раздел 04 · О руководителе',
-      desc: 'Личный рассказ о Марине Алексеевой, фотография и два опорных факта — опыт и формат мини-групп.',
+      title: 'Раздел 04 · О руководителе / команде',
+      desc: 'Рассказ о специалисте или компании, портретная фотография и два ключевых факта рядом с текстом.',
       points: [
-        'На живом предпросмотре сразу видно, как портрет сочетается с текстом и плашками «Опыт» и «Формат».',
-        'Если фото ещё не загружено, сайт показывает аккуратную именную карточку.',
+        'Загруженные в других разделах фотографии можно переиспользовать через кнопку «Из загруженных».',
       ],
       tip: null,
       target: () => document.getElementById('preview-about') || document.getElementById('panel-body'),
@@ -4462,11 +4991,10 @@ h1,h2{
       previewKey: 'about',
     },
     {
-      title: 'Раздел 05 · Наш подход',
-      desc: 'Крупная цитата студии с выделенной цветом фразой и нумерованный список из трёх принципов работы.',
+      title: 'Раздел 05 · Подход и принципы',
+      desc: 'Крупная цитата с выделенной фразой и нумерованный список из трёх принципов работы 01, 02, 03.',
       points: [
-        'Предпросмотр сразу подсветит оранжевым нужную фразу внутри цитаты и проверит точное совпадение букв.',
-        'Принципы 01, 02 и 03 удобно редактировать по одному под цитатой.',
+        'Редактор автоматически проверяет, найдена ли выделяемая фраза внутри текста цитаты.',
       ],
       tip: null,
       target: () => document.getElementById('preview-approach') || document.getElementById('panel-body'),
@@ -4474,12 +5002,10 @@ h1,h2{
       previewKey: 'approach',
     },
     {
-      title: 'Раздел 06 · Фотографии занятий',
-      desc: 'Живая галерея с подписью к каждому фото, категорией, примечанием о согласиях родителей и ссылкой на ВКонтакте.',
+      title: 'Раздел 06 · Фотогалерея',
+      desc: 'Фотографии с подписями и категориями. Большие снимки с телефона оптимизируются автоматически перед загрузкой.',
       points: [
-        'Над полями показана вся сетка фотографий — видно, где уже загружены реальные кадры, а где стоит заглушка.',
         'Сворачивайте карточки кнопкой «Свернуть все» и меняйте порядок стрелками ↑↓.',
-        'Большие снимки с телефона редактор автоматически уменьшит до нужного размера перед отправкой.',
       ],
       tip: null,
       target: () => document.getElementById('preview-gallery') || document.getElementById('panel-body'),
@@ -4487,11 +5013,10 @@ h1,h2{
       previewKey: 'gallery',
     },
     {
-      title: 'Раздел 07 · Отзывы родителей',
-      desc: 'Раздел с отзывами из сообщества ВКонтакте или от родителей учеников.',
+      title: 'Раздел 07 · Отзывы клиентов',
+      desc: 'Раздел с отзывами. Если в списке остались заготовки («Здесь размещается…»), сверху появится мягкое напоминание.',
       points: [
-        'Если среди отзывов остались временные шаблоны («Здесь размещается…»), сверху появится мягкое напоминание.',
-        'Для удобства заполнения поля источника есть быстрые кнопки «Источник: ВКонтакте» и «Личный отзыв родителя».',
+        'Для поля источника есть готовые быстрые кнопки.',
       ],
       tip: null,
       target: () => document.getElementById('preview-reviews') || document.getElementById('panel-body'),
@@ -4500,36 +5025,32 @@ h1,h2{
     },
     {
       title: 'Раздел 08 · Дополнительные разделы',
-      desc: 'Универсальный конструктор, которым можно расширять сайт без программиста — у каждого блока внутри есть свой живой предпросмотр.',
+      desc: 'Универсальный конструктор для расширения сайта без программиста: текстовые объявления, карточки с ценами или галерея дипломов.',
       points: [
-        '«Текстовый блок» — для графика работы (будни 15:00–19:00), объявлений или набора в группы.',
-        '«Карточки / цены» — для таблицы цен «от … ₽», абонементов, тарифов или частых вопросов.',
-        '«Фото / дипломы» — для отдельной подборки дипломов, сертификатов или снимков кабинета.',
+        'Для кнопки внизу раздела можно выбрать готовый якорь (#contacts, #services) или ссылку на соцсеть.',
       ],
-      tip: 'Для кнопки внизу раздела не нужно знать адреса — выберите готовый переход на форму записи, ВКонтакте или MAX.',
+      tip: null,
       target: () => document.getElementById('preview-custom') || document.querySelector('.add-row') || document.getElementById('panel-body'),
       tab: 'custom',
       ensureFirstCustomOpen: true,
     },
     {
-      title: 'Раздел 09 · Контакты, заявки и Политика',
-      desc: 'Управление мессенджерами, формой обратной связи, приёмом заявок на почту и юридическими реквизитами.',
+      title: 'Раздел 09 · Контакты, заявки и политика',
+      desc: 'Ссылки на мессенджеры, тексты формы заявки, ключи EmailJS для доставки писем, карта Яндекса и юридические реквизиты.',
       points: [
-        'Если очистить ссылку на Instagram, кнопка автоматически скроется с сайта (видно на предпросмотре).',
-        'Ключи EmailJS отвечают за отправку заявок на вашу почту (внутри есть пошаговая памятка).',
-        'ФИО, ИНН и email автоматически обновляют страницу Политики конфиденциальности.',
+        'Указанный Email автоматически подставляется и в контакты на главной странице, и в Политику конфиденциальности.',
+        'Если очистить ссылку на Instagram, кнопка автоматически скроется с сайта.',
       ],
-      tip: 'Редко используемые настройки карты Яндекса и текста подвала убраны в свёрнутый блок внизу.',
+      tip: null,
       target: () => document.getElementById('preview-contacts') || document.getElementById('panel-body'),
       tab: 'contacts',
       previewKey: 'contacts',
     },
     {
       title: 'Раздел 10 · Доступ и резервная копия',
-      desc: 'Здесь можно скачать файл со всем содержимым сайта на компьютер (content.json) и в любой момент загрузить его обратно.',
+      desc: 'Скачивание полного файла настроек (content.json) на компьютер, восстановление из копии и управление доступом.',
       points: [
-        'При работе на GitHub Pages здесь показаны подключённый репозиторий и кнопка удаления сохранённого токена.',
-        'На собственном сервере в этом же разделе меняется пароль входа в редактор.',
+        'Делайте резервную копию перед большими изменениями на сайте.',
       ],
       tip: null,
       target: () => document.getElementById('panel-body'),
@@ -4537,10 +5058,10 @@ h1,h2{
     },
     {
       title: 'Публикация изменений на сайт',
-      desc: 'Когда всё проверено на предпросмотре, нажмите «Сохранить изменения» вверху (или на нижней панели, или клавиши Ctrl+S).',
+      desc: 'Когда всё проверено в предпросмотре, нажмите «Сохранить изменения» вверху или клавиши Ctrl+S.',
       points: [
         'На GitHub Pages изменения появляются на основном сайте примерно через 30–60 секунд.',
-        'Вернуться к этому обучению можно в любой момент по кнопке «Полное обучение» в шапке.',
+        'Открыть это обучение повторно можно в любой момент кнопкой «Обучение» в шапке.',
       ],
       tip: null,
       target: () => document.getElementById('save-btn'),
@@ -4575,20 +5096,12 @@ h1,h2{
       const popH = Math.min(popRect.height || 300, vh - 28);
 
       let popTop = rect.bottom + 16;
-      if (popTop + popH > vh - 14) {
-        popTop = rect.top - popH - 16;
-      }
-      if (popTop < 14) {
-        popTop = Math.max(14, Math.min(vh - popH - 14, rect.top + 14));
-      }
+      if (popTop + popH > vh - 14) popTop = rect.top - popH - 16;
+      if (popTop < 14) popTop = Math.max(14, Math.min(vh - popH - 14, rect.top + 14));
 
       let popLeft = rect.left;
-      if (rect.width > vw * 0.52 && rect.left > 240) {
-        popLeft = Math.max(14, rect.left - popW - 20);
-      }
-      if (popLeft + popW > vw - 14) {
-        popLeft = vw - popW - 14;
-      }
+      if (rect.width > vw * 0.52 && rect.left > 240) popLeft = Math.max(14, rect.left - popW - 20);
+      if (popLeft + popW > vw - 14) popLeft = vw - popW - 14;
       popLeft = Math.max(14, popLeft);
 
       tourPopover.style.top = popTop + 'px';
@@ -4614,14 +5127,8 @@ h1,h2{
       needsRender = true;
     }
     if (step.ensureFirstCustomOpen) {
-      if (collapsedCards.has('cust_0')) {
-        collapsedCards.delete('cust_0');
-        needsRender = true;
-      }
-      if (collapsedPreviews.has('cust_prev_0')) {
-        collapsedPreviews.delete('cust_prev_0');
-        needsRender = true;
-      }
+      if (collapsedCards.has('cust_0')) { collapsedCards.delete('cust_0'); needsRender = true; }
+      if (collapsedPreviews.has('cust_prev_0')) { collapsedPreviews.delete('cust_prev_0'); needsRender = true; }
     }
 
     if (step.tab && activeTab !== step.tab) {
@@ -4664,7 +5171,7 @@ h1,h2{
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     requestAnimationFrame(() => positionTourStep());
-    setTimeout(() => positionTourStep(), 280);
+    setTimeout(() => positionTourStep(), 260);
   }
 
   function startTour(startIndex = 0) {
@@ -4689,43 +5196,29 @@ h1,h2{
       try { localStorage.setItem(TOUR_DONE_KEY, 'done'); } catch {}
     }
     if (tourSavedTab && activeTab !== tourSavedTab) {
-      activeTab = tourSavedTab;
-      renderTabs();
-      renderPanel(true);
+      switchTab(tourSavedTab, true);
     }
   }
 
   function maybeStartFirstVisitTour() {
     let done = false;
-    try {
-      done = localStorage.getItem(TOUR_DONE_KEY) === 'done';
-    } catch {
-      done = false;
-    }
-    if (!done) {
-      setTimeout(() => startTour(0), 240);
-    }
+    try { done = localStorage.getItem(TOUR_DONE_KEY) === 'done'; } catch { done = false; }
+    if (!done) setTimeout(() => startTour(0), 240);
   }
 
   document.getElementById('tour-restart-btn').addEventListener('click', () => startTour(0));
   document.getElementById('tour-close-btn').addEventListener('click', () => closeTour(true));
   document.getElementById('tour-skip-btn').addEventListener('click', () => closeTour(true));
   tourPrevBtn.addEventListener('click', () => {
-    if (tourIndex > 0) {
-      tourIndex--;
-      renderTourStep();
-    }
+    if (tourIndex > 0) { tourIndex--; renderTourStep(); }
   });
   tourNextBtn.addEventListener('click', () => {
-    if (tourIndex < TOUR_STEPS.length - 1) {
-      tourIndex++;
-      renderTourStep();
-    } else {
-      closeTour(true);
-    }
+    if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTourStep(); }
+    else closeTour(true);
   });
   window.addEventListener('resize', () => {
     if (tourActive) positionTourStep();
+    if (livePreviewOpen) layoutLiveIframe();
   });
   window.addEventListener('scroll', () => {
     if (tourActive) positionTourStep();
@@ -4740,6 +5233,14 @@ h1,h2{
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && siteData && authToken) {
       e.preventDefault();
       saveAllChanges();
+      return;
+    }
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && tag !== 'input' && tag !== 'textarea' && siteData && authToken) {
+      if (undoStack.length) {
+        e.preventDefault();
+        undoLastStep();
+      }
     }
   });
   window.addEventListener('beforeunload', (e) => {
