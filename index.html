@@ -6,6 +6,7 @@
 <meta name="description" content="Развитие рядом — студия дополнительного образования в Ярославле. Подготовка к школе в Ярославле, детский нейропсихолог, подготовка к школе во Фрунзенском районе, поддержка родителей.">
 <meta name="keywords" content="Подготовка к школе в Ярославле, Детский нейропсихолог, Подготовка к школе во Фрунзенском районе, Развитие рядом Ярославль, Марина Алексеева">
 <meta name="theme-color" content="#193E50">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <title>Развитие рядом — подготовка к школе в Ярославле и поддержка детского нейропсихолога</title>
 
 <!-- Open Graph -->
@@ -991,9 +992,21 @@ textarea:focus-visible{
 }
 .reviews-cta{
   margin-top:26px;
-  text-align:right;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.reviews-toggle{
+  min-height:44px;
+  padding:0 20px;
+}
+.reviews-toggle[hidden]{
+  display:none;
 }
 .reviews-cta a{
+  margin-left:auto;
   font-size:14px;
   font-weight:700;
   color:var(--blue);
@@ -1689,6 +1702,7 @@ textarea:focus-visible{
       <div class="review-grid" id="reviews-container"></div>
 
       <div class="reviews-cta">
+        <button type="button" class="btn btn-light reviews-toggle" id="reviews-toggle" aria-controls="reviews-container" aria-expanded="false" hidden></button>
         <a id="reviews-vk-link" href="https://vk.ru/razvitieryadom" target="_blank" rel="noopener">Все отзывы в сообществе ВКонтакте →</a>
       </div>
     </div>
@@ -2139,10 +2153,32 @@ textarea:focus-visible{
     });
   }
 
+  const REVIEWS_INITIAL_COUNT = 6;
+  let reviewsExpanded = false;
+  let cachedReviews = [];
+
+  function pluralizeReviews(count) {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'отзыв';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'отзыва';
+    return 'отзывов';
+  }
+
   function renderReviews(reviews) {
+    cachedReviews = Array.isArray(reviews) ? reviews : [];
+    if (cachedReviews.length <= REVIEWS_INITIAL_COUNT) {
+      reviewsExpanded = false;
+    }
+
     const container = document.getElementById('reviews-container');
     container.textContent = '';
-    (reviews || []).forEach(review => {
+
+    const visibleReviews = reviewsExpanded
+      ? cachedReviews
+      : cachedReviews.slice(0, REVIEWS_INITIAL_COUNT);
+
+    visibleReviews.forEach(review => {
       const card = document.createElement('article');
       card.className = 'review';
 
@@ -2167,6 +2203,28 @@ textarea:focus-visible{
       card.appendChild(meta);
 
       container.appendChild(card);
+    });
+
+    const toggleBtn = document.getElementById('reviews-toggle');
+    if (toggleBtn) {
+      const hiddenCount = cachedReviews.length - REVIEWS_INITIAL_COUNT;
+      if (hiddenCount > 0) {
+        toggleBtn.hidden = false;
+        toggleBtn.setAttribute('aria-expanded', String(reviewsExpanded));
+        toggleBtn.textContent = reviewsExpanded
+          ? 'Свернуть отзывы'
+          : `Показать ещё ${hiddenCount} ${pluralizeReviews(hiddenCount)}`;
+      } else {
+        toggleBtn.hidden = true;
+      }
+    }
+  }
+
+  const reviewsToggleBtn = document.getElementById('reviews-toggle');
+  if (reviewsToggleBtn) {
+    reviewsToggleBtn.addEventListener('click', () => {
+      reviewsExpanded = !reviewsExpanded;
+      renderReviews(cachedReviews);
     });
   }
 
