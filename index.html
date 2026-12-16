@@ -955,31 +955,82 @@ textarea:focus-visible{
 
 /* Reviews */
 .reviews{background:var(--surface)}
+.reviews-carousel{position:relative}
 .review-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
+  display:flex;
+  align-items:stretch;
   gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:4px 0 18px;
+  margin-bottom:-10px;
+}
+.review-grid::-webkit-scrollbar{display:none}
+.review-grid.has-expanded{align-items:flex-start}
+.review-grid:focus-visible{
+  outline:2px solid var(--orange);
+  outline-offset:6px;
+  border-radius:24px;
 }
 .review{
+  flex:0 0 calc((100% - 40px) / 3);
+  min-width:0;
   background:var(--white);
   border:1px solid var(--line);
   border-radius:22px;
   padding:28px;
-  min-height:240px;
+  min-height:280px;
   display:flex;
   flex-direction:column;
+  scroll-snap-align:start;
+  scroll-snap-stop:normal;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.review:hover{
+  border-color:#D5D1C7;
+  box-shadow:0 12px 24px -10px rgba(25,62,80,.09);
 }
 .stars{
   color:var(--orange);
   font-size:13px;
   letter-spacing:2px;
 }
-.review p{
+.review-text{
   font-size:15px;
   line-height:1.7;
-  margin-top:16px;
+  margin:16px 0 0;
   color:var(--body);
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:10;
+  overflow:hidden;
 }
+.review.is-expanded .review-text{
+  display:block;
+  -webkit-line-clamp:unset;
+  overflow:visible;
+}
+.review-more{
+  align-self:flex-start;
+  margin-top:10px;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  border-bottom:1px dashed var(--orange);
+  transition:color .2s ease, border-color .2s ease;
+}
+.review-more:hover{
+  color:var(--orange-hover);
+  border-bottom-color:var(--orange-hover);
+}
+.review-more[hidden]{display:none}
 .review-meta{
   margin-top:auto;
   padding-top:20px;
@@ -991,19 +1042,78 @@ textarea:focus-visible{
   font-weight:800;
 }
 .reviews-cta{
-  margin-top:26px;
+  margin-top:24px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:16px;
+  gap:16px 24px;
   flex-wrap:wrap;
 }
-.reviews-toggle{
-  min-height:44px;
-  padding:0 20px;
+.reviews-controls{
+  display:flex;
+  align-items:center;
+  gap:16px;
 }
-.reviews-toggle[hidden]{
-  display:none;
+.reviews-controls[hidden]{display:none}
+.reviews-arrows{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.reviews-arrow{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--blue);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, opacity .2s ease;
+}
+.reviews-arrow:hover:not(:disabled){
+  border-color:var(--blue);
+  background:var(--blue);
+  color:var(--white);
+  transform:translateY(-1px);
+}
+.reviews-arrow:disabled{
+  opacity:.38;
+  cursor:default;
+}
+.reviews-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.reviews-dot{
+  position:relative;
+  width:8px;
+  height:8px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:#D3CFC6;
+  cursor:pointer;
+  transition:width .25s ease, background .2s ease;
+}
+.reviews-dot::before{
+  content:"";
+  position:absolute;
+  inset:-10px -4px;
+}
+.reviews-dot:hover{background:#A9A59B}
+.reviews-dot[aria-current="true"]{
+  width:24px;
+  background:var(--orange);
+}
+.reviews-counter{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
 .reviews-cta a{
   margin-left:auto;
@@ -1453,7 +1563,9 @@ textarea:focus-visible{
   .service-grid{gap:14px}
   .service-card{padding:22px 20px 24px}
   .service-card h3{font-size:19px}
-  .review-grid,.custom-cards-grid,.custom-cards-grid.cols-2{grid-template-columns:1fr}
+  .custom-cards-grid,.custom-cards-grid.cols-2{grid-template-columns:1fr}
+  .review-grid{gap:16px}
+  .review{flex:0 0 calc((100% - 16px) / 2);padding:24px}
   .custom-photo-grid,.custom-photo-grid.cols-2{grid-template-columns:repeat(2,1fr)}
   .section-head{display:block}
   .section-head p{margin-top:14px}
@@ -1488,6 +1600,11 @@ textarea:focus-visible{
   .float-badge #stat2-num{font-size:19px}
   .float-badge #stat2-text{font-size:10px;max-width:76px}
   .portrait-label{left:18px;bottom:18px}
+  .review-grid{gap:12px}
+  .review{flex:0 0 88%;padding:22px;min-height:260px}
+  .review-text{-webkit-line-clamp:9}
+  .reviews-cta{margin-top:20px}
+  .reviews-cta a{margin-left:0}
   .about-photo{min-height:460px}
   .section,.contact{padding:64px 0}
   .trust-grid{grid-template-columns:1fr}
@@ -1699,10 +1816,22 @@ textarea:focus-visible{
         <p id="reviews-subtitle">Отзывы родителей из сообщества студии «Развитие рядом» публикуются с сохранением смысла и полученными согласиями.</p>
       </div>
 
-      <div class="review-grid" id="reviews-container"></div>
+      <div class="reviews-carousel" id="reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Отзывы родителей">
+        <div class="review-grid" id="reviews-container" tabindex="0"></div>
+      </div>
 
       <div class="reviews-cta">
-        <button type="button" class="btn btn-light reviews-toggle" id="reviews-toggle" aria-controls="reviews-container" aria-expanded="false" hidden></button>
+        <div class="reviews-controls" id="reviews-controls" hidden>
+          <div class="reviews-arrows">
+            <button type="button" class="reviews-arrow" id="reviews-prev" aria-label="Предыдущие отзывы">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="reviews-arrow" id="reviews-next" aria-label="Следующие отзывы">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="reviews-dots" id="reviews-dots" aria-label="Страницы отзывов"></div>
+        </div>
         <a id="reviews-vk-link" href="https://vk.ru/razvitieryadom" target="_blank" rel="noopener">Все отзывы в сообществе ВКонтакте →</a>
       </div>
     </div>
@@ -2153,34 +2282,152 @@ textarea:focus-visible{
     });
   }
 
-  const REVIEWS_INITIAL_COUNT = 6;
-  let reviewsExpanded = false;
-  let cachedReviews = [];
+  let reviewsScrollRaf = 0;
 
-  function pluralizeReviews(count) {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (mod10 === 1 && mod100 !== 11) return 'отзыв';
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'отзыва';
-    return 'отзывов';
+  function getReviewsPerPage() {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 1060) return 2;
+    return 3;
+  }
+
+  function getReviewPageOffsets(container) {
+    const cards = Array.from(container.children);
+    const perPage = getReviewsPerPage();
+    if (!cards.length) return [];
+    const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
+    const baseOffset = cards[0].offsetLeft;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const offsets = [];
+    for (let p = 0; p < totalPages; p++) {
+      const card = cards[Math.min(p * perPage, cards.length - 1)];
+      offsets.push(Math.min(Math.max(0, card.offsetLeft - baseOffset), maxScroll));
+    }
+    return offsets;
+  }
+
+  function getCurrentReviewPage(container, offsets) {
+    if (offsets.length <= 1) return 0;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    if (container.scrollLeft <= 2) return 0;
+    if (container.scrollLeft >= maxScroll - 2) return offsets.length - 1;
+    let closest = 0;
+    let minDiff = Infinity;
+    offsets.forEach((pos, idx) => {
+      const diff = Math.abs(container.scrollLeft - pos);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    return closest;
+  }
+
+  function goToReviewPage(page) {
+    const container = document.getElementById('reviews-container');
+    if (!container) return;
+    const offsets = getReviewPageOffsets(container);
+    if (!offsets.length) return;
+    const target = Math.max(0, Math.min(page, offsets.length - 1));
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    container.scrollTo({
+      left: offsets[target],
+      behavior: reducedMotion ? 'auto' : 'smooth'
+    });
+  }
+
+  function updateReviewsControls(forceRebuild) {
+    const container = document.getElementById('reviews-container');
+    const controls = document.getElementById('reviews-controls');
+    const prevBtn = document.getElementById('reviews-prev');
+    const nextBtn = document.getElementById('reviews-next');
+    const dotsWrap = document.getElementById('reviews-dots');
+    if (!container || !controls || !prevBtn || !nextBtn || !dotsWrap) return;
+
+    const offsets = getReviewPageOffsets(container);
+    const totalPages = offsets.length;
+    if (totalPages <= 1) {
+      controls.hidden = true;
+      return;
+    }
+
+    controls.hidden = false;
+    const currentPage = getCurrentReviewPage(container, offsets);
+    prevBtn.disabled = currentPage <= 0;
+    nextBtn.disabled = currentPage >= totalPages - 1;
+
+    const useCounter = totalPages > 9;
+    const modeKey = `${totalPages}:${useCounter ? 'c' : 'd'}`;
+    if (forceRebuild || dotsWrap.dataset.mode !== modeKey) {
+      dotsWrap.textContent = '';
+      dotsWrap.dataset.mode = modeKey;
+      if (useCounter) {
+        const counter = document.createElement('span');
+        counter.className = 'reviews-counter';
+        dotsWrap.appendChild(counter);
+      } else {
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'reviews-dot';
+          dot.setAttribute('aria-label', `Показать отзывы, страница ${i + 1} из ${totalPages}`);
+          dot.addEventListener('click', () => goToReviewPage(i));
+          dotsWrap.appendChild(dot);
+        }
+      }
+    }
+
+    if (useCounter) {
+      const counter = dotsWrap.querySelector('.reviews-counter');
+      if (counter) counter.textContent = `${currentPage + 1} / ${totalPages}`;
+    } else {
+      Array.from(dotsWrap.children).forEach((dot, idx) => {
+        if (idx === currentPage) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+    }
+  }
+
+  function updateReviewClamps() {
+    const container = document.getElementById('reviews-container');
+    if (!container) return;
+    let anyExpanded = false;
+    container.querySelectorAll('.review').forEach(card => {
+      const p = card.querySelector('.review-text');
+      const btn = card.querySelector('.review-more');
+      if (!p || !btn) return;
+      if (card.classList.contains('is-expanded')) {
+        anyExpanded = true;
+        btn.hidden = false;
+        btn.textContent = 'Свернуть';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        const overflowing = p.scrollHeight > p.clientHeight + 2;
+        btn.hidden = !overflowing;
+        btn.textContent = 'Читать полностью';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    container.classList.toggle('has-expanded', anyExpanded);
   }
 
   function renderReviews(reviews) {
-    cachedReviews = Array.isArray(reviews) ? reviews : [];
-    if (cachedReviews.length <= REVIEWS_INITIAL_COUNT) {
-      reviewsExpanded = false;
-    }
-
+    const list = Array.isArray(reviews) ? reviews : [];
     const container = document.getElementById('reviews-container');
+    const prevCount = container.children.length;
+    const prevScroll = container.scrollLeft;
+
     container.textContent = '';
+    container.classList.remove('has-expanded');
 
-    const visibleReviews = reviewsExpanded
-      ? cachedReviews
-      : cachedReviews.slice(0, REVIEWS_INITIAL_COUNT);
-
-    visibleReviews.forEach(review => {
+    list.forEach((review, idx) => {
       const card = document.createElement('article');
       card.className = 'review';
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-roledescription', 'slide');
+      card.setAttribute('aria-label', `Отзыв ${idx + 1} из ${list.length}`);
 
       const stars = document.createElement('div');
       stars.className = 'stars';
@@ -2189,8 +2436,21 @@ textarea:focus-visible{
       card.appendChild(stars);
 
       const p = document.createElement('p');
+      p.className = 'review-text';
       p.textContent = review.text;
       card.appendChild(p);
+
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'review-more';
+      moreBtn.textContent = 'Читать полностью';
+      moreBtn.setAttribute('aria-expanded', 'false');
+      moreBtn.hidden = true;
+      moreBtn.addEventListener('click', () => {
+        card.classList.toggle('is-expanded');
+        updateReviewClamps();
+      });
+      card.appendChild(moreBtn);
 
       const meta = document.createElement('div');
       meta.className = 'review-meta';
@@ -2205,28 +2465,71 @@ textarea:focus-visible{
       container.appendChild(card);
     });
 
-    const toggleBtn = document.getElementById('reviews-toggle');
-    if (toggleBtn) {
-      const hiddenCount = cachedReviews.length - REVIEWS_INITIAL_COUNT;
-      if (hiddenCount > 0) {
-        toggleBtn.hidden = false;
-        toggleBtn.setAttribute('aria-expanded', String(reviewsExpanded));
-        toggleBtn.textContent = reviewsExpanded
-          ? 'Свернуть отзывы'
-          : `Показать ещё ${hiddenCount} ${pluralizeReviews(hiddenCount)}`;
-      } else {
-        toggleBtn.hidden = true;
-      }
-    }
-  }
+    const prevBehavior = container.style.scrollBehavior;
+    container.style.scrollBehavior = 'auto';
+    container.scrollLeft = (prevCount === list.length && prevScroll > 0) ? prevScroll : 0;
+    container.style.scrollBehavior = prevBehavior;
 
-  const reviewsToggleBtn = document.getElementById('reviews-toggle');
-  if (reviewsToggleBtn) {
-    reviewsToggleBtn.addEventListener('click', () => {
-      reviewsExpanded = !reviewsExpanded;
-      renderReviews(cachedReviews);
+    requestAnimationFrame(() => {
+      updateReviewClamps();
+      updateReviewsControls(true);
     });
   }
+
+  (function initReviewsCarousel() {
+    const container = document.getElementById('reviews-container');
+    const prevBtn = document.getElementById('reviews-prev');
+    const nextBtn = document.getElementById('reviews-next');
+    if (!container || !prevBtn || !nextBtn) return;
+
+    let reviewsResizeRaf = 0;
+
+    prevBtn.addEventListener('click', () => {
+      const offsets = getReviewPageOffsets(container);
+      goToReviewPage(getCurrentReviewPage(container, offsets) - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const offsets = getReviewPageOffsets(container);
+      goToReviewPage(getCurrentReviewPage(container, offsets) + 1);
+    });
+
+    container.addEventListener('scroll', () => {
+      if (reviewsScrollRaf) return;
+      reviewsScrollRaf = requestAnimationFrame(() => {
+        reviewsScrollRaf = 0;
+        updateReviewsControls(false);
+      });
+    }, { passive: true });
+
+    container.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const offsets = getReviewPageOffsets(container);
+        goToReviewPage(getCurrentReviewPage(container, offsets) - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const offsets = getReviewPageOffsets(container);
+        goToReviewPage(getCurrentReviewPage(container, offsets) + 1);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (reviewsResizeRaf) return;
+      reviewsResizeRaf = requestAnimationFrame(() => {
+        reviewsResizeRaf = 0;
+        updateReviewClamps();
+        updateReviewsControls(true);
+      });
+    }, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        updateReviewClamps();
+        updateReviewsControls(false);
+      });
+    }
+  })();
 
   function renderCustomSections(sections) {
     const container = document.getElementById('custom-sections-container');
