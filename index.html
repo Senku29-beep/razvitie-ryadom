@@ -12,7 +12,8 @@
 <!-- Open Graph -->
 <meta property="og:title" content="Развитие рядом — подготовка к школе в Ярославле">
 <meta property="og:description" content="Занятия для детей 5–7 лет в мини-группах, диагностика и поддержка детского нейропсихолога во Фрунзенском районе Ярославля.">
-<meta property="og:image" content="logo.jpg">
+<meta property="og:image" content="https://senku29-beep.github.io/razvitie-ryadom/logo.jpg">
+<meta property="og:url" content="https://senku29-beep.github.io/razvitie-ryadom/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 
@@ -572,9 +573,10 @@ textarea:focus-visible{
   z-index:1;
   font-family:"Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight:800;
-  font-size:22px;
-  line-height:1.24;
-  letter-spacing:-.02em;
+  font-size:19px;
+  line-height:1.3;
+  letter-spacing:.02em;
+  text-transform:uppercase;
   margin-top:24px;
   color:var(--blue);
 }
@@ -1535,6 +1537,13 @@ textarea:focus-visible{
   flex-wrap:wrap;
 }
 .footer-links a:hover{color:var(--blue)}
+.footer-note{
+  margin-top:12px;
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--muted);
+  opacity:.85;
+}
 
 /* Responsive */
 @media(max-width:1060px){
@@ -1563,7 +1572,7 @@ textarea:focus-visible{
   .hero-frame{left:18px}
   .service-grid{gap:14px}
   .service-card{padding:22px 20px 24px}
-  .service-card h3{font-size:19px}
+  .service-card h3{font-size:16.5px}
   .custom-cards-grid,.custom-cards-grid.cols-2{grid-template-columns:1fr}
   .review-grid{gap:16px}
   .review{flex:0 0 calc((100% - 16px) / 2);padding:24px}
@@ -1908,7 +1917,7 @@ textarea:focus-visible{
             <div class="alternative-links">
               <a id="link-vk" href="https://vk.ru/razvitieryadom" target="_blank" rel="noopener">ВКонтакте</a>
               <a id="link-max" href="https://max.ru/join/IFEm73pmlnZJiNwKORY5CoIMdl4fGCEydq06lV0MHKo" target="_blank" rel="noopener">MAX</a>
-              <a id="link-instagram" href="https://www.instagram.com/razvitieryadom" target="_blank" rel="noopener">Instagram</a>
+              <a id="link-instagram" href="https://www.instagram.com/razvitieryadom" target="_blank" rel="noopener">Instagram*</a>
             </div>
           </div>
         </div>
@@ -1952,6 +1961,7 @@ textarea:focus-visible{
       <a href="admin/">Редактор сайта</a>
     </div>
   </div>
+  <div class="container footer-note" id="meta-footnote">*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</div>
 </footer>
 
 <!-- Lightbox для галереи -->
@@ -2783,6 +2793,7 @@ textarea:focus-visible{
 
       const safeIg = sanitizeUrl(data.brand.instagramUrl || '');
       const igEl = document.getElementById('link-instagram');
+      const metaNoteEl = document.getElementById('meta-footnote');
       if (igEl) {
         if (safeIg) {
           igEl.href = safeIg;
@@ -2790,6 +2801,9 @@ textarea:focus-visible{
         } else {
           igEl.style.display = 'none';
         }
+      }
+      if (metaNoteEl) {
+        metaNoteEl.style.display = safeIg ? '' : 'none';
       }
     }
 
