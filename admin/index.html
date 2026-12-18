@@ -2090,6 +2090,9 @@ h1,h2{
 
   function detectRepoFromLocation() {
     const host = window.location.hostname.toLowerCase();
+    if (host === 'razvitieryadom.ru' || host === 'www.razvitieryadom.ru') {
+      return 'senku29-beep/razvitie-ryadom';
+    }
     if (!host.endsWith('.github.io')) return '';
     const owner = host.slice(0, -'.github.io'.length);
     if (!owner) return '';
