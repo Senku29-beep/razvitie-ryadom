@@ -1874,9 +1874,6 @@ textarea:focus-visible{
           <div class="form-subtitle" id="form-subtitle">Оставьте контакты — ответим лично и подскажем удобный формат встречи.</div>
 
           <form id="contact-form" novalidate>
-            <input type="hidden" name="access_key" value="3a112853-778f-4540-ae40-5328e29787fd">
-            <input type="hidden" name="subject" value="Новая заявка с сайта «Развитие рядом»">
-            <input type="hidden" name="from_name" value="Сайт Развитие рядом">
 
             <div class="form-row">
               <label class="field-label">
@@ -1988,14 +1985,18 @@ textarea:focus-visible{
 
 <script>
 (function() {
+  if (window.parent === window && !window.location.hash && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }
   const menu = document.getElementById('menu');
   const nav = document.getElementById('nav');
   let activeLightboxItems = [];
   let currentSlide = 0;
   let emailjsConfig = {
-    serviceId: '',
-    templateId: '',
-    publicKey: '',
+    serviceId: 'service_3a7siza',
+    templateId: 'template_fsml9av',
+    publicKey: 'lFEYmkIpZjJQiikbK',
   };
 
   function setMenuOpen(open) {
@@ -2914,9 +2915,14 @@ textarea:focus-visible{
         mapIframe.src = safeMapEmbed;
       }
       document.getElementById('map-footer-text').textContent = String(data.contactsSection.mapFooterText ?? '');
-      emailjsConfig.serviceId = String(data.contactsSection.emailjsServiceId || '').trim();
-      emailjsConfig.templateId = String(data.contactsSection.emailjsTemplateId || '').trim();
-      emailjsConfig.publicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
+      const nextServiceId = String(data.contactsSection.emailjsServiceId || '').trim();
+      const nextTemplateId = String(data.contactsSection.emailjsTemplateId || '').trim();
+      const nextPublicKey = String(data.contactsSection.emailjsPublicKey || '').trim();
+      if (nextServiceId && nextTemplateId && nextPublicKey) {
+        emailjsConfig.serviceId = nextServiceId;
+        emailjsConfig.templateId = nextTemplateId;
+        emailjsConfig.publicKey = nextPublicKey;
+      }
     }
 
     if (data.legal) {
@@ -3020,45 +3026,33 @@ textarea:focus-visible{
     statusEl.textContent = '';
 
     try {
-      if (emailjsConfig.serviceId && emailjsConfig.templateId && emailjsConfig.publicKey) {
-        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: emailjsConfig.serviceId,
-            template_id: emailjsConfig.templateId,
-            user_id: emailjsConfig.publicKey,
-            template_params: {
-              name,
-              from_name: name,
-              phone,
-              direction: direction || 'Не выбрано',
-              message,
-              title: 'Новая заявка с сайта «Развитие рядом»',
-              submitted_at: new Date().toLocaleString('ru-RU'),
-            },
-          }),
-        });
-        if (!response.ok) {
-          const errText = await response.text().catch(() => '');
-          throw new Error(errText || 'Ошибка отправки EmailJS');
-        }
-        showStatus('success', 'Спасибо! Ваша заявка отправлена. Марина Алексеева свяжется с вами в ближайшее время.');
-        form.reset();
-      } else {
-        const formData = new FormData(form);
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData
-        });
-        const result = await response.json();
-        if (response.ok && result.success) {
-          showStatus('success', 'Спасибо! Ваша заявка отправлена. Марина Алексеева свяжется с вами в ближайшее время.');
-          form.reset();
-        } else {
-          throw new Error(result.message || 'Ошибка отправки');
-        }
+      if (!emailjsConfig.serviceId || !emailjsConfig.templateId || !emailjsConfig.publicKey) {
+        throw new Error('EmailJS не настроен');
       }
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: emailjsConfig.serviceId,
+          template_id: emailjsConfig.templateId,
+          user_id: emailjsConfig.publicKey,
+          template_params: {
+            name,
+            from_name: name,
+            phone,
+            direction: direction || 'Не выбрано',
+            message,
+            title: 'Новая заявка с сайта «Развитие рядом»',
+            submitted_at: new Date().toLocaleString('ru-RU'),
+          },
+        }),
+      });
+      if (!response.ok) {
+        const errText = await response.text().catch(() => '');
+        throw new Error(errText || 'Ошибка отправки EmailJS');
+      }
+      showStatus('success', 'Спасибо! Ваша заявка отправлена. Марина Алексеева свяжется с вами в ближайшее время.');
+      form.reset();
     } catch (err) {
       showStatus('error', 'Не удалось отправить форму сейчас. Пожалуйста, позвоните по номеру +7 910 375-91-92 или напишите во ВКонтакте / MAX.');
     } finally {
